@@ -608,8 +608,8 @@
           </div>
         </div>
 
-        <!-- Bottom Sticky Budget Bar -->
-        <div class="absolute bottom-0 left-0 right-0 bg-[#0F172A] border-t border-slate-800 p-3 px-4 flex justify-between items-center z-20 shadow-2xl">
+        <!-- Bottom Sticky Budget Bar (shown only on Step 3) -->
+        <div id="calcBottomStickyBar" class="hidden absolute bottom-0 left-0 right-0 bg-[#0F172A] border-t border-slate-800 p-3 px-4 flex justify-between items-center z-20 shadow-2xl">
           <div>
             <div class="text-[10px] text-slate-400">আনুমানিক মোট বাজেট</div>
             <div id="bottomBarTotal" class="text-sm font-black text-amber-400 tracking-tight">৳ ২৫,৮২,০০০</div>
@@ -2430,6 +2430,7 @@
       const pctEl = document.getElementById('calcPercent');
       if (subEl) subEl.innerText = subs[step];
       if (pctEl) pctEl.innerText = pcts[step];
+      document.getElementById('calcBottomStickyBar')?.classList.toggle('hidden', step !== 3);
     }
 
     function setLengthUnit(u) {
