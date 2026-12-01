@@ -360,7 +360,7 @@
                   <button type="button" onclick="setInputMode('house_area')" id="imode-house_area"
                     class="py-1 px-2 rounded-lg text-[10px] font-bold border border-slate-200 bg-white text-slate-700">📐 বাড়ির মাপ</button>
                   <button type="button" onclick="setInputMode('land_area')" id="imode-land_area"
-                    class="py-1 px-2 rounded-lg text-[10px] font-bold border border-teal-700 bg-teal-700 text-white">✓ 🗺️ জমির মাপ</button>
+                    class="py-1 px-2 rounded-lg text-[10px] font-bold border border-teal-700 bg-teal-700 text-white">🗺️ জমির মাপ</button>
                   <button type="button" onclick="setInputMode('rooms')" id="imode-rooms"
                     class="py-1 px-2 rounded-lg text-[10px] font-bold border border-slate-200 bg-white text-slate-700">🚪 শুধু রুম সংখ্যা</button>
                   <button type="button" onclick="setInputMode('dxf')" id="imode-dxf"
@@ -375,6 +375,37 @@
                 <label class="block text-[10px] font-extrabold text-slate-800">প্রতি তলার বিল্ডিং এরিয়া (sft)</label>
                 <input id="inpHouseArea" type="number" value="966" oninput="updateDetailedCalculation()"
                   class="w-full bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
+              </div>
+
+              <div id="panel-rooms" class="hidden space-y-2">
+                <div class="text-[10px] font-extrabold text-slate-800">রুম সংখ্যা অনুযায়ী আনুমানিক মাপ</div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div>
+                    <label class="block text-[8.5px] font-bold text-slate-500 mb-0.5">বেডরুম</label>
+                    <input id="inpRoomsOnlyBeds" type="number" value="2" min="1" max="12" oninput="syncRoomsOnlyToStep2()"
+                      class="w-full bg-slate-100 border border-slate-200 rounded-md px-1.5 py-1 text-xs font-bold text-slate-900" />
+                  </div>
+                  <div>
+                    <label class="block text-[8.5px] font-bold text-slate-500 mb-0.5">টয়লেট</label>
+                    <input id="inpRoomsOnlyToilets" type="number" value="2" min="1" max="12" oninput="syncRoomsOnlyToStep2()"
+                      class="w-full bg-slate-100 border border-slate-200 rounded-md px-1.5 py-1 text-xs font-bold text-slate-900" />
+                  </div>
+                  <div>
+                    <label class="block text-[8.5px] font-bold text-slate-500 mb-0.5">ড্রয়িং-ডাইনিং</label>
+                    <input id="inpRoomsOnlyDraw" type="number" value="1" min="0" max="6" oninput="syncRoomsOnlyToStep2()"
+                      class="w-full bg-slate-100 border border-slate-200 rounded-md px-1.5 py-1 text-xs font-bold text-slate-900" />
+                  </div>
+                  <div>
+                    <label class="block text-[8.5px] font-bold text-slate-500 mb-0.5">রান্নাঘর</label>
+                    <input id="inpRoomsOnlyKitchen" type="number" value="1" min="0" max="4" oninput="syncRoomsOnlyToStep2()"
+                      class="w-full bg-slate-100 border border-slate-200 rounded-md px-1.5 py-1 text-xs font-bold text-slate-900" />
+                  </div>
+                  <div>
+                    <label class="block text-[8.5px] font-bold text-slate-500 mb-0.5">বারান্দা</label>
+                    <input id="inpRoomsOnlyVeranda" type="number" value="1" min="0" max="8" oninput="syncRoomsOnlyToStep2()"
+                      class="w-full bg-slate-100 border border-slate-200 rounded-md px-1.5 py-1 text-xs font-bold text-slate-900" />
+                  </div>
+                </div>
               </div>
 
               <div id="panel-dxf" class="hidden space-y-1.5">
@@ -2466,7 +2497,24 @@
       });
       document.getElementById('panel-house_area')?.classList.toggle('hidden', im !== 'house_area');
       document.getElementById('panel-land_area')?.classList.toggle('hidden', im !== 'land_area');
+      document.getElementById('panel-rooms')?.classList.toggle('hidden', im !== 'rooms');
       document.getElementById('panel-dxf')?.classList.toggle('hidden', im !== 'dxf');
+      updateDetailedCalculation();
+    }
+
+    function syncRoomsOnlyToStep2() {
+      const pairs = [
+        ['inpRoomsOnlyBeds', 'inpBedrooms'],
+        ['inpRoomsOnlyToilets', 'inpToilets'],
+        ['inpRoomsOnlyDraw', 'inpDrawDin'],
+        ['inpRoomsOnlyKitchen', 'inpKitchen'],
+        ['inpRoomsOnlyVeranda', 'inpVeranda'],
+      ];
+      pairs.forEach(([src, dst]) => {
+        const s = document.getElementById(src);
+        const d = document.getElementById(dst);
+        if (s && d) d.value = s.value;
+      });
       updateDetailedCalculation();
     }
 
