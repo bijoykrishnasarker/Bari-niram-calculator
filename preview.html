@@ -574,10 +574,26 @@
               <div>
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">ফাউন্ডেশন</div>
                 <div class="grid grid-cols-4 gap-1">
-                  <button type="button" onclick="setFoundationType('auto')" id="fnd-auto" class="py-1 px-1 rounded-full text-[9px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">✓ অটো</button>
+                  <button type="button" onclick="setFoundationType('auto')" id="fnd-auto" class="py-1 px-1 rounded-full text-[9px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">অটো</button>
                   <button type="button" onclick="setFoundationType('open')" id="fnd-open" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">খোলা ফুটিং</button>
                   <button type="button" onclick="setFoundationType('mat')" id="fnd-mat" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">ম্যাট</button>
                   <button type="button" onclick="setFoundationType('pile')" id="fnd-pile" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">পাইল</button>
+                </div>
+              </div>
+
+              <!-- Foundation & Column Detail Inputs (directly below ফাউন্ডেশন) -->
+              <div class="bg-slate-50 rounded-xl p-2 border border-slate-200 space-y-1.5">
+                <div class="text-[9.5px] font-extrabold text-slate-700">ফাউন্ডেশন ও কলাম ডিটেইল (ফাঁকা = অটো)</div>
+                <div class="grid grid-cols-3 gap-1.5 text-[8.5px]">
+                  <div><label class="text-slate-500 font-bold">কলামের ফাঁক (ft)</label><input id="ovColSpan" type="number" placeholder="12" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">ফুটিং মাপ (ft)</label><input id="ovFootingSize" type="number" placeholder="5" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">ভবিষ্যতে আরও তলা</label><input id="ovFutureFloors" type="number" placeholder="0" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">কলাম a (in)</label><input id="ovColA" type="number" placeholder="12" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">কলাম b (in)</label><input id="ovColB" type="number" placeholder="15" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">ম্যাটের পুরুত্ব (in)</label><input id="ovMatThick" type="number" placeholder="24" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">পাইলের সংখ্যা</label><input id="ovPileCount" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">পাইলের দৈর্ঘ্য (ft)</label><input id="ovPileLen" type="number" placeholder="45" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">পাইল ৳/rft</label><input id="ovPileRate" type="number" placeholder="650" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                 </div>
               </div>
 
@@ -657,15 +673,6 @@
                   <div><label class="text-slate-500 font-bold">সিভিল লেবার</label><input id="ovCivilLab" type="number" placeholder="২৯০" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                   <div><label class="text-slate-500 font-bold">ইলেক. মাল</label><input id="ovElecMat" type="number" placeholder="১৩৫" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                   <div><label class="text-slate-500 font-bold">প্লাম্ব. মাল</label><input id="ovPlumbMat" type="number" placeholder="১১০" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">কলামের ফাঁক (ft)</label><input id="ovColSpan" type="number" placeholder="12" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">ফুটিং মাপ (ft)</label><input id="ovFootingSize" type="number" placeholder="5" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">ভবিষ্যতে আরও তলা</label><input id="ovFutureFloors" type="number" placeholder="0" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">কলাম a (in)</label><input id="ovColA" type="number" placeholder="12" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">কলাম b (in)</label><input id="ovColB" type="number" placeholder="15" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">ম্যাটের পুরুত্ব (in)</label><input id="ovMatThick" type="number" placeholder="24" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">পাইলের সংখ্যা</label><input id="ovPileCount" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">পাইলের দৈর্ঘ্য (ft)</label><input id="ovPileLen" type="number" placeholder="45" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">পাইল ৳/rft</label><input id="ovPileRate" type="number" placeholder="650" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                   <div><label class="text-slate-500 font-bold">প্রতি লিফট ৳</label><input id="rate-lift" type="number" placeholder="1800000" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                 </div>
               </div>
