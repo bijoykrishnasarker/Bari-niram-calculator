@@ -472,17 +472,6 @@
               <div id="areaSummaryLine" class="text-[10px] font-extrabold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg px-2.5 py-1">
                 মোট ক্ষেত্রফল: ৯৬৬ sft প্রতি তলায় · ১ তলা = ৯৬৬ sft মোট বিল্ডিং এরিয়া
               </div>
-
-              <div>
-                <label id="floorsLabel" class="block text-[10px] font-extrabold text-slate-800 mb-0.5">কয় তলা</label>
-                <input id="inpFloors" type="number" min="1" max="20" value="1" oninput="updateDetailedCalculation()"
-                  class="w-full bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
-              </div>
-
-              <div id="floorLimitWarning" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-2 text-[10px] text-amber-900 space-y-1">
-                <div>ইটের দেয়াল বা টিনশেডে বেজমেন্ট আর ২ তলার বেশি হয় না। বেশি তলা লাগলে RCC বাড়ি বেছে নিন, মাপ আগের মতোই থাকবে।</div>
-                <button type="button" onclick="setBuildingType('rcc')" class="px-2.5 py-0.5 rounded-full bg-teal-700 text-white font-bold text-[9.5px]">RCC-তে যান</button>
-              </div>
             </div>
 
             <button type="button" onclick="setStudioStep(2)"
@@ -495,6 +484,17 @@
           <!-- ================= STEP 2: PLAN, QUALITY & INCLUSIONS ================= -->
           <div id="studioStep2" class="hidden space-y-2.5">
             <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs space-y-2">
+              <div>
+                <label id="floorsLabel" class="block text-[10px] font-extrabold text-slate-800 mb-0.5">কয় তলা</label>
+                <input id="inpFloors" type="number" min="1" max="20" value="1" oninput="updateDetailedCalculation()"
+                  class="w-full bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
+              </div>
+
+              <div id="floorLimitWarning" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-2 text-[10px] text-amber-900 space-y-1">
+                <div>ইটের দেয়াল বা টিনশেডে বেজমেন্ট আর ২ তলার বেশি হয় না। বেশি তলা লাগলে RCC বাড়ি বেছে নিন, মাপ আগের মতোই থাকবে।</div>
+                <button type="button" onclick="setBuildingType('rcc'); setStudioStep(1);" class="px-2.5 py-0.5 rounded-full bg-teal-700 text-white font-bold text-[9.5px]">RCC-তে যান</button>
+              </div>
+
               <div class="text-[10px] font-extrabold text-slate-800">প্রতি তলায় কয়টা পরিবার/ফ্ল্যাট</div>
               <div class="grid grid-cols-5 gap-1">
                 <button type="button" onclick="setFlatsPerFloor('auto')" id="flats-auto" class="py-1 px-1 rounded-full text-[9px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">✓ অটো</button>
