@@ -2845,7 +2845,7 @@
 
       let perFloorArea = 966;
       if (studioState.inputMode === 'house_area') {
-        perFloorArea = Math.max(100, Math.round(numOrNull('inpHouseArea') || 966));
+        perFloorArea = Math.max(50, Math.round(numOrNull('inpHouseArea') ?? 966));
       } else if (studioState.inputMode === 'dxf' && studioState.dxfAreaSqFt) {
         perFloorArea = studioState.dxfAreaSqFt;
       } else if (studioState.inputMode === 'rooms') {
@@ -2857,14 +2857,26 @@
         const ver = numOrNull('inpVeranda') ?? 1;
         perFloorArea = Math.round((beds * 145 + tlt * 42 + drw * 220 + kit * 80 + ver * 35 + 110) * fl);
       } else {
-        perFloorArea = Math.round(Math.max(10, landL - frontFt - backFt) * Math.max(10, landW - sideFt * 2));
+        const rawBuildable = Math.max(4, landL - frontFt - backFt) * Math.max(4, landW - sideFt * 2);
+        const farFactor = studioState.farRule === 'setback_far' && studioState.areaZone === 'rajuk_city' ? 1.0 : studioState.farRule === 'setback_far' ? 0.96 : 1.0;
+        perFloorArea = Math.round(rawBuildable * farFactor);
       }
 
       const totalBuiltUp = perFloorArea * floors;
       const flats = studioState.flatsPerFloor === 'auto' ? (perFloorArea >= 1450 ? 2 : 1) : studioState.flatsPerFloor;
       const beds = numOrNull('inpBedrooms') ?? (perFloorArea / flats >= 900 ? 3 : 2);
       const toilets = numOrNull('inpToilets') ?? Math.max(1, beds);
-      const cols = numOrNull('inpColumns') ?? (studioState.buildingType === 'rcc' ? Math.max(6, Math.round(perFloorArea / 80)) : 0);
+      const drawDin = numOrNull('inpDrawDin') ?? 1;
+      const kitchens = numOrNull('inpKitchen') ?? 1;
+      const verandas = numOrNull('inpVeranda') ?? 1;
+      const autoCols = studioState.buildingType === 'rcc' ? Math.max(6, Math.round(perFloorArea / 80)) : 0;
+      const cols = numOrNull('inpColumns') ?? autoCols;
+
+      const floorHeightFt = numOrNull('ovFloorH') ?? 10;
+      const slabThickIn = numOrNull('ovSlabIn') ?? 5;
+      const heightFactor = floorHeightFt / 10;
+      const slabThickFactor = slabThickIn / 5;
+      const colFactor = autoCols > 0 && cols > 0 ? cols / autoCols : 1;
 
       const qMult = studioState.quality === 'economy' ? 0.86 : studioState.quality === 'premium' ? 1.28 : 1.0;
       const structFactor = studioState.buildingType === 'rcc' ? 1.0 : studioState.buildingType === 'brick_slab' ? 0.72 : 0.35;
@@ -2881,27 +2893,32 @@
       const rWTiles = numOrNull('rate-wtiles') ?? Math.round(95 * qMult);
       const rPaint = numOrNull('rate-paint') ?? Math.round(32 * qMult);
 
-      const cementBags = Math.round(totalBuiltUp * 0.42 * structFactor * slabMult);
-      const rodKg = studioState.buildingType === 'tin_semi' ? Math.round(totalBuiltUp * 0.6) : Math.round(totalBuiltUp * (studioState.buildingType === 'rcc' ? 4.2 : 2.1) * slabMult);
-      const bricksPcs = studioState.buildingType === 'tin_semi' ? Math.round(totalBuiltUp * 6) : Math.round(totalBuiltUp * 14);
-      const sylhetCft = Math.round(totalBuiltUp * 0.75 * structFactor);
-      const localCft = Math.round(totalBuiltUp * 1.15);
-      const khoaCft = Math.round(totalBuiltUp * 1.1 * structFactor * slabMult);
-      const fTilesSft = Math.round(totalBuiltUp * (studioState.buildingType === 'tin_semi' ? 0.45 : 0.82));
-      const wTilesSft = Math.round(toilets * flats * floors * 115 + flats * floors * 40);
-      const paintSft = Math.round(totalBuiltUp * (studioState.buildingType === 'tin_semi' ? 1.2 : 2.6));
+      const cementBags = Math.round(totalBuiltUp * 0.42 * structFactor * slabMult * (0.65 + 0.35 * slabThickFactor) * (0.85 + 0.15 * heightFactor));
+      const rodKg = studioState.buildingType === 'tin_semi'
+        ? Math.round(totalBuiltUp * 0.6)
+        : Math.round(totalBuiltUp * (studioState.buildingType === 'rcc' ? 4.2 : 2.1) * slabMult * (0.6 + 0.4 * slabThickFactor) * (0.8 + 0.2 * colFactor));
+      const bricksPcs = studioState.buildingType === 'tin_semi'
+        ? Math.round(totalBuiltUp * 6 * heightFactor)
+        : Math.round(totalBuiltUp * 14 * heightFactor + (drawDin + kitchens) * flats * floors * 350);
+      const sylhetCft = Math.round(totalBuiltUp * 0.75 * structFactor * (0.7 + 0.3 * slabThickFactor));
+      const localCft = Math.round(totalBuiltUp * 1.15 * heightFactor);
+      const khoaCft = Math.round(totalBuiltUp * 1.1 * structFactor * slabMult * (0.65 + 0.35 * slabThickFactor));
+      const fTilesSft = Math.round((totalBuiltUp * (studioState.buildingType === 'tin_semi' ? 0.45 : 0.82)) + verandas * flats * floors * 25);
+      const wTilesSft = Math.round(toilets * flats * floors * 115 + kitchens * flats * floors * 65 + flats * floors * 30);
+      const paintSft = Math.round(totalBuiltUp * (studioState.buildingType === 'tin_semi' ? 1.2 : 2.6) * heightFactor);
 
       const civilLab = (numOrNull('ovCivilLab') ?? Math.round((studioState.buildingType === 'rcc' ? 290 : studioState.buildingType === 'brick_slab' ? 220 : 130) * qMult)) * totalBuiltUp;
       const shutterCost = studioState.withRoofSlab ? Math.round(totalBuiltUp * 85 * structFactor) : 0;
 
-      const foundationCost = Math.round((cementBags * 0.25 * rCement + rodKg * 0.28 * rRod + khoaCft * 0.35 * rKhoa + localCft * 0.35 * rLocal + civilLab * 0.22) * (studioState.buildingType === 'tin_semi' ? 0.5 : 1));
+      const foundationCost = Math.round((cementBags * 0.25 * rCement + rodKg * 0.28 * rRod + khoaCft * 0.35 * rKhoa + localCft * 0.35 * rLocal + civilLab * 0.22) * (studioState.buildingType === 'tin_semi' ? 0.5 : 1) * (0.75 + 0.25 * colFactor));
       const structureCost = Math.round(cementBags * 0.4 * rCement + rodKg * 0.72 * rRod + khoaCft * 0.65 * rKhoa + sylhetCft * 0.5 * rSylhet + shutterCost + civilLab * 0.42);
       const masonryCost = Math.round(bricksPcs * rBrick + cementBags * 0.35 * rCement + sylhetCft * 0.5 * rSylhet + localCft * 0.65 * rLocal + civilLab * 0.36);
 
       const totalDoors = flats * floors;
       const totalToilets = toilets * flats * floors;
-      const winSft = Math.round((beds * totalDoors * 24 + totalDoors * 30) * ((100 - (numOrNull('ovOpenPct') ?? 5)) / 95));
-      const doorsWinCost = Math.round(totalDoors * (numOrNull('rate-mdoor') ?? Math.round(35000 * qMult)) + beds * totalDoors * (numOrNull('rate-rdoor') ?? Math.round(14000 * qMult)) + totalToilets * (numOrNull('rate-tdoor') ?? Math.round(6500 * qMult)) + winSft * (numOrNull('rate-window') ?? Math.round(550 * qMult)) + winSft * (numOrNull('rate-grill') ?? 280));
+      const totalRoomDoors = (beds + kitchens + Math.max(0, drawDin - 1)) * totalDoors;
+      const winSft = Math.round((beds * totalDoors * 24 + drawDin * totalDoors * 28 + verandas * totalDoors * 16) * ((100 - (numOrNull('ovOpenPct') ?? 5)) / 95));
+      const doorsWinCost = Math.round(totalDoors * (numOrNull('rate-mdoor') ?? Math.round(35000 * qMult)) + totalRoomDoors * (numOrNull('rate-rdoor') ?? Math.round(14000 * qMult)) + totalToilets * (numOrNull('rate-tdoor') ?? Math.round(6500 * qMult)) + winSft * (numOrNull('rate-window') ?? Math.round(550 * qMult)) + (winSft + verandas * totalDoors * 22) * (numOrNull('rate-grill') ?? 280));
       const tilesCost = fTilesSft * rFTiles + wTilesSft * rWTiles;
 
       const elecMat = numOrNull('ovElecMat') ?? Math.round(135 * qMult);
