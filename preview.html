@@ -344,13 +344,13 @@
 
               <div>
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">বাড়ির ধরন</div>
-                <div class="flex flex-wrap gap-1">
+                <div class="grid grid-cols-3 gap-1">
                   <button type="button" onclick="setBuildingType('rcc')" id="btype-rcc"
-                    class="px-2 py-1 rounded-full text-[10px] font-bold border border-teal-700 bg-teal-700 text-white">🏢 RCC বাড়ি</button>
+                    class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">🏢 RCC বাড়ি</button>
                   <button type="button" onclick="setBuildingType('brick_slab')" id="btype-brick_slab"
-                    class="px-2 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">🏠 ইটের দেয়ালে ছাদ</button>
+                    class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">🏠 ইট-ছাদ</button>
                   <button type="button" onclick="setBuildingType('tin_semi')" id="btype-tin_semi"
-                    class="px-2 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">🛖 টিনশেড / সেমি-পাকা</button>
+                    class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">🛖 টিনশেড</button>
                 </div>
               </div>
 
@@ -415,25 +415,25 @@
 
                 <div>
                   <div class="text-[9.5px] font-bold text-slate-600 mb-1">ফার (FAR) নিয়ম</div>
-                  <div class="flex flex-wrap gap-1">
+                  <div class="grid grid-cols-3 gap-1">
                     <button type="button" onclick="setFarRule('setback_far')" id="far-setback_far"
-                      class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white">✓ জায়গা ছেড়ে + FAR</button>
+                      class="py-1 px-1 rounded-full text-[9px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">✓ জায়গা+FAR</button>
                     <button type="button" onclick="setFarRule('setback_no_far')" id="far-setback_no_far"
-                      class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700">জায়গা ছেড়ে, FAR ছাড়া</button>
+                      class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">FAR ছাড়া</button>
                     <button type="button" onclick="setFarRule('full_land')" id="far-full_land"
-                      class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700">পুরো জমিতে</button>
+                      class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">পুরো জমিতে</button>
                   </div>
                 </div>
 
                 <div>
                   <div class="text-[9.5px] font-bold text-slate-600 mb-1">এলাকা (কত জায়গা ছাড়তে হবে)</div>
-                  <div class="flex flex-wrap gap-1">
+                  <div class="grid grid-cols-3 gap-1">
                     <button type="button" onclick="setAreaZone('rajuk_city')" id="zone-rajuk_city"
-                      class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white">✓ সিটি কর্পোরেশন / রাজউক</button>
+                      class="py-1 px-1 rounded-full text-[9px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">✓ সিটি / রাজউক</button>
                     <button type="button" onclick="setAreaZone('pourashava')" id="zone-pourashava"
-                      class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700">পৌরসভা</button>
+                      class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">পৌরসভা</button>
                     <button type="button" onclick="setAreaZone('village')" id="zone-village"
-                      class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700">গ্রাম / ইউনিয়ন</button>
+                      class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">গ্রাম / ইউনিয়ন</button>
                   </div>
                 </div>
               </div>
@@ -465,12 +465,12 @@
           <div id="studioStep2" class="hidden space-y-2.5">
             <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs space-y-2">
               <div class="text-[10px] font-extrabold text-slate-800">প্রতি তলায় কয়টা পরিবার/ফ্ল্যাট</div>
-              <div class="flex flex-wrap gap-1">
-                <button type="button" onclick="setFlatsPerFloor('auto')" id="flats-auto" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white">✓ অটো</button>
-                <button type="button" onclick="setFlatsPerFloor(1)" id="flats-1" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700">১ (একক)</button>
-                <button type="button" onclick="setFlatsPerFloor(2)" id="flats-2" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700">২ (ডুপ্লেক্স)</button>
-                <button type="button" onclick="setFlatsPerFloor(3)" id="flats-3" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700">৩ ফ্ল্যাট</button>
-                <button type="button" onclick="setFlatsPerFloor(4)" id="flats-4" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700">৪ ফ্ল্যাট</button>
+              <div class="grid grid-cols-5 gap-1">
+                <button type="button" onclick="setFlatsPerFloor('auto')" id="flats-auto" class="py-1 px-1 rounded-full text-[9px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">✓ অটো</button>
+                <button type="button" onclick="setFlatsPerFloor(1)" id="flats-1" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">১টি</button>
+                <button type="button" onclick="setFlatsPerFloor(2)" id="flats-2" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">২টি</button>
+                <button type="button" onclick="setFlatsPerFloor(3)" id="flats-3" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">৩টি</button>
+                <button type="button" onclick="setFlatsPerFloor(4)" id="flats-4" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">৪টি</button>
               </div>
 
               <div class="bg-slate-50 rounded-xl p-2 border border-slate-200 space-y-1.5">
@@ -485,9 +485,9 @@
                 </div>
               </div>
 
-              <div class="flex gap-1">
-                <button type="button" onclick="setWithRoof(true)" id="roof-yes" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white">✓ ছাদ ঢালাইসহ</button>
-                <button type="button" onclick="setWithRoof(false)" id="roof-no" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700">ছাদ ছাড়া</button>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="setWithRoof(true)" id="roof-yes" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">✓ ছাদ ঢালাইসহ</button>
+                <button type="button" onclick="setWithRoof(false)" id="roof-no" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">ছাদ ছাড়া</button>
               </div>
 
               <div>
