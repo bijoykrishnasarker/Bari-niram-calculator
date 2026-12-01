@@ -325,7 +325,7 @@
         </div>
 
         <!-- Scrollable Wizard Content -->
-        <div class="flex-1 p-3.5 pb-24 overflow-y-auto no-scrollbar">
+        <div class="flex-1 p-3.5 pb-6 overflow-y-auto no-scrollbar">
 
           <!-- ================= STEP 1: LAND & STRUCTURE ================= -->
           <div id="studioStep1" class="space-y-2.5">
@@ -2430,7 +2430,6 @@
       const pctEl = document.getElementById('calcPercent');
       if (subEl) subEl.innerText = subs[step];
       if (pctEl) pctEl.innerText = pcts[step];
-      document.getElementById('calcBottomStickyBar')?.classList.toggle('hidden', step !== 3);
     }
 
     function setLengthUnit(u) {
@@ -2921,6 +2920,7 @@
     }
 
     function openDetailModal() {
+      document.getElementById('calcBottomStickyBar')?.classList.remove('hidden');
       document.getElementById('detailModal').classList.remove('hidden');
     }
 
