@@ -630,31 +630,11 @@
               </div>
             </div>
 
-            <div class="bg-teal-900 text-white rounded-2xl p-3 shadow-sm flex items-center justify-between gap-2">
-              <div>
-                <div class="text-[11px] font-extrabold">📊 সূত্রসহ Excel BOQ টেমপ্লেট</div>
-                <div class="text-[9.5px] text-teal-200">দাম বদলালেই মোট খরচ অটো হিসাব হবে</div>
-              </div>
-              <button type="button" onclick="downloadExcelBoq()" class="px-3 py-1.5 bg-white text-teal-900 font-extrabold text-[10px] rounded-xl shrink-0">Excel নামান</button>
-            </div>
-
             <div class="flex gap-2">
               <button type="button" onclick="setStudioStep(2)" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 px-3 rounded-xl text-xs transition">← পূর্ববর্তী</button>
               <button type="button" onclick="openDetailModal()" class="flex-[1.8] bg-[#D97706] hover:bg-[#B45309] text-white font-extrabold py-2.5 px-3 rounded-xl text-xs shadow-md transition">মোট খরচ ও ড্রয়িং দেখুন ✓</button>
             </div>
           </div>
-        </div>
-
-        <!-- Bottom Sticky Budget Bar (shown only on Step 3) -->
-        <div id="calcBottomStickyBar" class="hidden absolute bottom-0 left-0 right-0 bg-[#0F172A] border-t border-slate-800 p-3 px-4 flex justify-between items-center z-20 shadow-2xl">
-          <div>
-            <div class="text-[10px] text-slate-400">আনুমানিক মোট বাজেট</div>
-            <div id="bottomBarTotal" class="text-sm font-black text-amber-400 tracking-tight">৳ ২৫,৮২,০০০</div>
-          </div>
-          <button type="button" onclick="openDetailModal()"
-            class="bg-[#1E293B] hover:bg-slate-700 border border-slate-600 text-white font-bold text-[11px] py-2 px-3 rounded-xl transition">
-            বিস্তারিত দেখুন →
-          </button>
         </div>
       </div>
 
