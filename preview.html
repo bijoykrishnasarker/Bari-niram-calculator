@@ -1316,10 +1316,10 @@
             </div>
           </div>
           <div id="modal3dSubBar" class="hidden flex items-center justify-between bg-slate-200/70 rounded-lg px-2 py-1">
-            <span class="text-[9px] font-bold text-slate-600">👆 ড্র্যাগ করে ৩৬০° ঘোরান ও জুম করুন</span>
+            <span class="text-[9px] font-bold text-slate-600">👆 ড্র্যাগ করে ঘোরান ও জুম করুন (অটো ঘুরবে না)</span>
             <div class="flex gap-1">
-              <button type="button" onclick="set3dStyle('skeleton')" id="btn3d-skeleton" class="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[9px] font-bold">🦴 স্কেলেটন</button>
-              <button type="button" onclick="set3dStyle('solid')" id="btn3d-solid" class="px-1.5 py-0.5 rounded bg-white text-slate-700 text-[9px] font-bold">🏢 সলিড 3D</button>
+              <button type="button" onclick="set3dStyle('skeleton')" id="btn3d-skeleton" class="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[9px] font-bold">🦴 শুধু পিলার ও তলা</button>
+              <button type="button" onclick="set3dStyle('solid')" id="btn3d-solid" class="px-1.5 py-0.5 rounded bg-white text-slate-700 text-[9px] font-bold">🏢 সলিড</button>
             </div>
           </div>
           <div id="modalSvgContainer" class="w-full h-44 bg-white rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden"></div>
@@ -2598,7 +2598,7 @@
       renderLiveStructureSvg();
     }
 
-    var three3dStyle = 'solid';
+    var three3dStyle = 'skeleton';
     var three3dInstances = {};
 
     function set3dStyle(st) {
@@ -2638,34 +2638,41 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       container.appendChild(renderer.domElement);
 
-      // Lights
-      scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-      const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
-      dirLight.position.set(25, 45, 30);
+      // Realistic architectural lighting
+      scene.add(new THREE.HemisphereLight(0xf8fafc, 0x334155, 0.85));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      dirLight.position.set(28, 50, 32);
       scene.add(dirLight);
+      const fillLight = new THREE.DirectionalLight(0xcbd5e1, 0.35);
+      fillLight.position.set(-24, 20, -18);
+      scene.add(fillLight);
 
-      // Dimensions in 3D units (1 unit = ~1 ft scaled down)
+      // Dimensions in 3D units
       const fl = Math.min(30, Math.max(1, r.floors));
       const bW = Math.max(6, Math.min(14, (r.landWidthFt || 35) * 0.25));
       const bD = Math.max(6, Math.min(16, (r.landLengthFt || 43) * 0.25));
-      const pW = bW + 3.2;
-      const pD = bD + 3.2;
+      const pW = bW + 3.4;
+      const pD = bD + 3.4;
       const floorH = 2.4;
       const totalH = fl * floorH;
 
       const group = new THREE.Group();
 
-      // Plot Ground Base
-      const plotGeo = new THREE.BoxGeometry(pW, 0.2, pD);
-      const plotMat = new THREE.MeshLambertMaterial({ color: 0xdcfce7 });
+      // Ground Grid + Plot Base
+      const gridHelper = new THREE.GridHelper(Math.max(pW, pD) * 1.8, 18, 0x475569, interactive ? 0x1e293b : 0xcbd5e1);
+      gridHelper.position.y = -0.02;
+      group.add(gridHelper);
+
+      const plotGeo = new THREE.BoxGeometry(pW, 0.14, pD);
+      const plotMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.9 });
       const plotMesh = new THREE.Mesh(plotGeo, plotMat);
-      plotMesh.position.y = -0.1;
+      plotMesh.position.y = -0.09;
       group.add(plotMesh);
 
       // Optional Boundary Wall
       if (studioState.includeBoundaryWall) {
-        const wallMat = new THREE.MeshLambertMaterial({ color: 0xea580c });
-        const bh = 1.2, bt = 0.2;
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85 });
+        const bh = 1.1, bt = 0.18;
         const wN = new THREE.Mesh(new THREE.BoxGeometry(pW, bh, bt), wallMat); wN.position.set(0, bh / 2, -pD / 2); group.add(wN);
         const wS1 = new THREE.Mesh(new THREE.BoxGeometry(pW * 0.35, bh, bt), wallMat); wS1.position.set(-pW * 0.325, bh / 2, pD / 2); group.add(wS1);
         const wS2 = new THREE.Mesh(new THREE.BoxGeometry(pW * 0.35, bh, bt), wallMat); wS2.position.set(pW * 0.325, bh / 2, pD / 2); group.add(wS2);
@@ -2673,64 +2680,84 @@
         const wW = new THREE.Mesh(new THREE.BoxGeometry(bt, bh, pD), wallMat); wW.position.set(-pW / 2, bh / 2, 0); group.add(wW);
       }
 
-      // Column Positions
-      const colGridX = [-bW / 2 + 0.25, 0, bW / 2 - 0.25];
-      const colGridZ = [-bD / 2 + 0.25, 0, bD / 2 - 0.25];
-      const colMat = new THREE.MeshLambertMaterial({ color: studioState.buildingType === 'brick_slab' ? 0xb91c1c : 0x334155 });
-      const footMat = new THREE.MeshLambertMaterial({ color: 0x0284c7 });
+      // Column Positions (Perimeter + Interior Grid)
+      const colGridX = [-bW / 2 + 0.22, 0, bW / 2 - 0.22];
+      const colGridZ = [-bD / 2 + 0.22, 0, bD / 2 - 0.22];
+      const colMat = new THREE.MeshStandardMaterial({
+        color: studioState.buildingType === 'brick_slab' ? 0xb45309 : 0x475569,
+        roughness: 0.75,
+        metalness: 0.1,
+      });
+      const footMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 });
 
       colGridX.forEach(cx => {
         colGridZ.forEach(cz => {
-          if (cx === 0 && cz === 0) return;
           // Footing pad
-          const fMesh = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.25, 0.9), footMat);
-          fMesh.position.set(cx, 0.12, cz);
+          const fMesh = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.22, 0.95), footMat);
+          fMesh.position.set(cx, 0.11, cz);
           group.add(fMesh);
-          // Column
-          const cMesh = new THREE.Mesh(new THREE.BoxGeometry(0.35, totalH, 0.35), colMat);
+          // Pillar / Column rising from footing to top slab
+          const cMesh = new THREE.Mesh(new THREE.BoxGeometry(0.36, totalH, 0.36), colMat);
           cMesh.position.set(cx, totalH / 2, cz);
           group.add(cMesh);
         });
       });
 
-      // Floor Slabs & Walls
-      const slabMat = new THREE.MeshLambertMaterial({
-        color: studioState.buildingType === 'brick_slab' ? 0xfca5a5 : 0x0f766e,
+      // Floor Slabs & Tie/Floor Beams (Bare Structural Concrete)
+      const slabMat = new THREE.MeshStandardMaterial({
+        color: studioState.buildingType === 'brick_slab' ? 0xd6d3d1 : 0xcbd5e1,
+        roughness: 0.7,
         transparent: three3dStyle === 'skeleton',
-        opacity: three3dStyle === 'skeleton' ? 0.35 : 1.0,
+        opacity: three3dStyle === 'skeleton' ? 0.82 : 1.0,
       });
+      const beamMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.8 });
+      const edgeMat = new THREE.LineBasicMaterial({ color: 0x334155 });
       const wallColor = studioState.buildingType === 'brick_slab' ? 0xdc2626 : studioState.buildingType === 'tin_semi' ? 0xfef3c7 : 0xf1f5f9;
-      const wallBodyMat = new THREE.MeshLambertMaterial({ color: wallColor });
-      const glassMat = new THREE.MeshLambertMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.75 });
+      const wallBodyMat = new THREE.MeshStandardMaterial({ color: wallColor, roughness: 0.85 });
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 });
+
+      // Grade Beam at ground level (y=0.2)
+      const gbGeo = new THREE.BoxGeometry(bW, 0.18, bD);
+      const gbEdges = new THREE.LineSegments(new THREE.EdgesGeometry(gbGeo), edgeMat);
+      gbEdges.position.set(0, 0.25, 0);
+      group.add(gbEdges);
 
       for (let i = 0; i < fl; i++) {
-        const yBase = i * floorH;
-        // Slab at top of floor
-        const slab = new THREE.Mesh(new THREE.BoxGeometry(bW + 0.3, 0.22, bD + 0.3), slabMat);
-        slab.position.set(0, yBase + floorH, 0);
+        const yTop = (i + 1) * floorH;
+        // Concrete Slab
+        const slabGeo = new THREE.BoxGeometry(bW + 0.18, 0.2, bD + 0.18);
+        const slab = new THREE.Mesh(slabGeo, slabMat);
+        slab.position.set(0, yTop, 0);
         group.add(slab);
+
+        // Crisp structural slab edges
+        const slabWire = new THREE.LineSegments(new THREE.EdgesGeometry(slabGeo), edgeMat);
+        slabWire.position.set(0, yTop, 0);
+        group.add(slabWire);
+
+        // Perimeter Beams under slab
+        const bFront = new THREE.Mesh(new THREE.BoxGeometry(bW, 0.24, 0.22), beamMat); bFront.position.set(0, yTop - 0.18, bD / 2 - 0.22); group.add(bFront);
+        const bBack = new THREE.Mesh(new THREE.BoxGeometry(bW, 0.24, 0.22), beamMat); bBack.position.set(0, yTop - 0.18, -bD / 2 + 0.22); group.add(bBack);
+        const bLeft = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, bD), beamMat); bLeft.position.set(-bW / 2 + 0.22, yTop - 0.18, 0); group.add(bLeft);
+        const bRight = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, bD), beamMat); bRight.position.set(bW / 2 - 0.22, yTop - 0.18, 0); group.add(bRight);
 
         if (three3dStyle === 'solid') {
           const isParking = fl >= 5 && i === 0 && studioState.buildingType === 'rcc';
           if (!isParking) {
-            const body = new THREE.Mesh(new THREE.BoxGeometry(bW - 0.1, floorH - 0.24, bD - 0.1), wallBodyMat);
-            body.position.set(0, yBase + (floorH - 0.24) / 2, 0);
+            const body = new THREE.Mesh(new THREE.BoxGeometry(bW - 0.15, floorH - 0.26, bD - 0.15), wallBodyMat);
+            body.position.set(0, i * floorH + (floorH - 0.26) / 2, 0);
             group.add(body);
-            // Window band
-            const win = new THREE.Mesh(new THREE.BoxGeometry(bW + 0.02, floorH * 0.36, bD * 0.72), glassMat);
-            win.position.set(0, yBase + floorH * 0.55, 0);
+            const win = new THREE.Mesh(new THREE.BoxGeometry(bW - 0.05, floorH * 0.34, bD * 0.7), glassMat);
+            win.position.set(0, i * floorH + floorH * 0.55, 0);
             group.add(win);
-            const winZ = new THREE.Mesh(new THREE.BoxGeometry(bW * 0.72, floorH * 0.36, bD + 0.02), glassMat);
-            winZ.position.set(0, yBase + floorH * 0.55, 0);
-            group.add(winZ);
           }
         }
       }
 
-      // Tin-shed Pitched Roof
+      // Tin-shed Pitched Roof Truss
       if (studioState.buildingType === 'tin_semi') {
         const roofGeo = new THREE.ConeGeometry(Math.max(bW, bD) * 0.78, 2.2, 4);
-        const roofMat = new THREE.MeshLambertMaterial({ color: 0xea580c, wireframe: three3dStyle === 'skeleton' });
+        const roofMat = new THREE.MeshStandardMaterial({ color: 0xea580c, wireframe: three3dStyle === 'skeleton' });
         const roof = new THREE.Mesh(roofGeo, roofMat);
         roof.position.set(0, totalH + 1.1, 0);
         roof.rotation.y = Math.PI / 4;
@@ -2739,9 +2766,9 @@
 
       scene.add(group);
 
-      // Camera positioning based on floor count
+      // Camera positioning based on floor count (Stationary - NO auto-rotate)
       const dist = Math.max(18, totalH * 1.35 + 10);
-      camera.position.set(dist * 0.75, totalH * 0.6 + 8, dist * 0.85);
+      camera.position.set(dist * 0.75, totalH * 0.58 + 7, dist * 0.85);
       camera.lookAt(0, totalH * 0.45, 0);
 
       let controls = null;
@@ -2749,8 +2776,7 @@
         controls = new THREE.OrbitControls(camera, renderer.domElement);
         controls.target.set(0, totalH * 0.45, 0);
         controls.enableDamping = true;
-        controls.autoRotate = true;
-        controls.autoRotateSpeed = interactive ? 1.5 : 2.2;
+        controls.autoRotate = false;
         controls.enableZoom = interactive;
         controls.update();
       }
