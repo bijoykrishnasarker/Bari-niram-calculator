@@ -2674,31 +2674,89 @@
         const bLeft = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, bD), beamMat); bLeft.position.set(-bW / 2 + 0.22, yTop - 0.18, 0); group.add(bLeft);
         const bRight = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, bD), beamMat); bRight.position.set(bW / 2 - 0.22, yTop - 0.18, 0); group.add(bRight);
 
-        // Flat / Unit Partition Beams on Slab
+        // Flat / Unit Partition Beams on Slab (1, 2, 3, 4 Units)
         const unitCount = Math.max(1, r.flats || 1);
-        for (let uIdx = 1; uIdx < unitCount; uIdx++) {
-          const ux = -bW / 2 + (uIdx * bW) / unitCount;
-          const partBeam = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.2, bD - 0.3), beamMat);
-          partBeam.position.set(ux, yTop - 0.12, 0);
-          group.add(partBeam);
+        const divMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.7 });
+        if (unitCount === 2) {
+          const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, bD - 0.3), divMat);
+          b1.position.set(-0.9, yTop - 0.12, 0);
+          group.add(b1);
+          const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, bD - 0.3), divMat);
+          b2.position.set(0.9, yTop - 0.12, 0);
+          group.add(b2);
+        } else if (unitCount === 3) {
+          const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, bD * 0.55), divMat);
+          b1.position.set(-0.9, yTop - 0.12, bD * 0.2);
+          group.add(b1);
+          const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, bD * 0.55), divMat);
+          b2.position.set(0.9, yTop - 0.12, bD * 0.2);
+          group.add(b2);
+          const bCross = new THREE.Mesh(new THREE.BoxGeometry(bW - 0.3, 0.22, 0.16), divMat);
+          bCross.position.set(0, yTop - 0.12, -bD * 0.12);
+          group.add(bCross);
+        } else if (unitCount >= 4) {
+          const bZ1 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, bD - 0.3), divMat);
+          bZ1.position.set(-0.85, yTop - 0.12, 0);
+          group.add(bZ1);
+          const bZ2 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, bD - 0.3), divMat);
+          bZ2.position.set(0.85, yTop - 0.12, 0);
+          group.add(bZ2);
+          const bX = new THREE.Mesh(new THREE.BoxGeometry(bW - 0.3, 0.22, 0.16), divMat);
+          bX.position.set(0, yTop - 0.12, 0);
+          group.add(bX);
         }
 
-        // Visible Balconies / Verandas protruding on each floor (if verandas > 0)
-        const totalBalconies = Math.min(8, (r.verandas || 0) * unitCount);
-        if (totalBalconies > 0 && (i < fl - 1 || fl === 1)) {
+        // Visible Central 3D Staircase (Stepped Treads + Mid-Landing)
+        const stairMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.65 });
+        const stairX = unitCount >= 2 ? 0 : bW * 0.25;
+        const stairZ = unitCount >= 4 ? 0 : -bD * 0.18;
+        const stepCount = 6;
+        const halfH = floorH / 2;
+        const stairYBase = i * floorH;
+        // Flight 1 (going up to mid-landing)
+        for (let s = 0; s < stepCount; s++) {
+          const tread = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.14, 0.34), stairMat);
+          tread.position.set(stairX - 0.35, stairYBase + ((s + 0.5) / stepCount) * halfH, stairZ + 0.7 - s * 0.26);
+          group.add(tread);
+        }
+        // Mid-landing slab
+        const landing = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 0.55), stairMat);
+        landing.position.set(stairX, stairYBase + halfH, stairZ - 0.85);
+        group.add(landing);
+        // Flight 2 (mid-landing to next floor)
+        for (let s = 0; s < stepCount; s++) {
+          const tread = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.14, 0.34), stairMat);
+          tread.position.set(stairX + 0.35, stairYBase + halfH + ((s + 0.5) / stepCount) * halfH, stairZ - 0.65 + s * 0.26);
+          group.add(tread);
+        }
+
+        // Visible Balconies / Verandas protruding on each floor (with corner posts + railing)
+        const perUnitBal = Math.max(0, r.verandas || 0);
+        if (perUnitBal > 0 && (i < fl - 1 || fl === 1)) {
           const balY = i * floorH + 0.08;
           const balMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.75 });
           const railMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.5 });
-          const balW = Math.min(2.2, (bW * 0.75) / Math.max(1, totalBalconies));
-          for (let bIdx = 0; bIdx < totalBalconies; bIdx++) {
-            const bx = -bW / 2 + (bW / (totalBalconies + 1)) * (bIdx + 1);
-            const bz = bD / 2 + 0.55;
+          const frontSlots = unitCount >= 4 ? Math.min(4, perUnitBal * 2) : Math.min(4, perUnitBal * unitCount);
+          const balW = Math.min(2.1, (bW * 0.72) / Math.max(1, frontSlots));
+          const placeBalcony = (bx, bz, dirZ) => {
             const balSlab = new THREE.Mesh(new THREE.BoxGeometry(balW, 0.14, 0.95), balMat);
             balSlab.position.set(bx, balY, bz);
             group.add(balSlab);
-            const balRail = new THREE.Mesh(new THREE.BoxGeometry(balW, 0.55, 0.06), railMat);
-            balRail.position.set(bx, balY + 0.32, bz + 0.44);
+            const balRail = new THREE.Mesh(new THREE.BoxGeometry(balW, 0.52, 0.06), railMat);
+            balRail.position.set(bx, balY + 0.3, bz + dirZ * 0.44);
             group.add(balRail);
+            [-balW / 2 + 0.05, balW / 2 - 0.05].forEach(px => {
+              const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.58, 0.08), colMat);
+              post.position.set(bx + px, balY + 0.3, bz + dirZ * 0.44);
+              group.add(post);
+            });
+          };
+          for (let bIdx = 0; bIdx < frontSlots; bIdx++) {
+            const bx = -bW / 2 + (bW / (frontSlots + 1)) * (bIdx + 1);
+            placeBalcony(bx, bD / 2 + 0.52, 1);
+            if (unitCount >= 3) {
+              placeBalcony(bx, -bD / 2 - 0.52, -1);
+            }
           }
         }
 
@@ -2713,6 +2771,17 @@
             group.add(win);
           }
         }
+      }
+
+      // Rooftop Staircase Headroom (Mumty) for RCC / Brick-Slab
+      if (studioState.buildingType !== 'tin_semi') {
+        const uCnt = Math.max(1, r.flats || 1);
+        const mumty = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.8, 2.1), slabMat);
+        mumty.position.set(uCnt >= 2 ? 0 : bW * 0.25, totalH + 0.9, uCnt >= 4 ? 0 : -bD * 0.18);
+        group.add(mumty);
+        const mumtyWire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.7, 1.8, 2.1)), edgeMat);
+        mumtyWire.position.copy(mumty.position);
+        group.add(mumtyWire);
       }
 
       // Tin-shed Pitched Roof Truss
