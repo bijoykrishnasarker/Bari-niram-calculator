@@ -2888,10 +2888,11 @@
           });
         }
 
-        // Visible Balconies / Verandas protruding on EVERY residential floor up to the top floor
+        // Visible Balconies / Verandas on residential floors (NEVER on the roof slab!)
         const perUnitBal = Math.max(0, r.verandas || 0);
-        if (perUnitBal > 0 && !isGroundParkingFloor) {
-          const balY = i * floorH + floorH - 0.06;
+        const showBalOnThisLevel = perUnitBal > 0 && ((fl === 1 && !r.groundParking && i === 0) || (i >= 1 && i < fl));
+        if (showBalOnThisLevel) {
+          const balY = fl === 1 ? 0.08 : i * floorH + 0.06;
           const balMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.75 });
           const railMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.5 });
           const frontSlots = unitCount >= 4 ? Math.min(4, perUnitBal * 2) : Math.min(4, perUnitBal * unitCount);
@@ -3477,9 +3478,9 @@
             stairsSvg += `<polyline points="${sBot[0]},${sBot[1]} ${sMid[0]},${sMid[1]} ${sTop[0]},${sTop[1]}" fill="none" stroke="#D97706" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`;
           }
 
-          // Protruding Isometric Balconies on front-right edge (v = 1) up to the top floor
-          if (i < fl && perUnitBal > 0 && !isParkingFloor) {
-            const balDy = dy + floorH;
+          // Protruding Isometric Balconies on front-right edge (v = 1) — NEVER on the roof slab!
+          if (perUnitBal > 0 && ((fl === 1 && !r.groundParking && i === 0) || (i >= 1 && i < fl))) {
+            const balDy = fl === 1 ? 0 : dy;
             const bSlots = Math.min(4, perUnitBal * unitCnt);
             for (let b = 0; b < bSlots; b++) {
               const u0 = 0.1 + (b * 0.8) / bSlots;
