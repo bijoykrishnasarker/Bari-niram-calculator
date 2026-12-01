@@ -536,6 +536,51 @@
                 <button type="button" onclick="setGroundParking(true)" id="park-yes" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">🅿️ নিচতলায় পার্কিংসহ</button>
               </div>
 
+              <!-- Basement Count -->
+              <div>
+                <div class="text-[10px] font-extrabold text-slate-800 mb-1">বেজমেন্ট (মাটির নিচে তলা)</div>
+                <div class="grid grid-cols-3 gap-1">
+                  <button type="button" onclick="setBasementCount(0)" id="base-0" class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">✓ বেজমেন্ট নেই</button>
+                  <button type="button" onclick="setBasementCount(1)" id="base-1" class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">১ বেজমেন্ট</button>
+                  <button type="button" onclick="setBasementCount(2)" id="base-2" class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">২ বেজমেন্ট</button>
+                </div>
+              </div>
+
+              <!-- Lift Toggle -->
+              <div>
+                <div class="text-[10px] font-extrabold text-slate-800 mb-1">লিফট (৬ তলা বা বেশি)</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" onclick="setIncludeLift(false)" id="lift-no" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">✓ লিফটের দাম ধরব না</button>
+                  <button type="button" onclick="setIncludeLift(true)" id="lift-yes" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">লিফটের দাম ধরুন</button>
+                </div>
+              </div>
+
+              <!-- Soil Condition & SPT N-Value -->
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-extrabold text-slate-800">মাটির অবস্থা (জানা না থাকলে মাঝারি)</div>
+                <div class="grid grid-cols-3 gap-1">
+                  <button type="button" onclick="setSoilCondition('hard')" id="soil-hard" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">শক্ত / উঁচু জমি</button>
+                  <button type="button" onclick="setSoilCondition('medium')" id="soil-medium" class="py-1 px-1 rounded-full text-[9px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">✓ মাঝারি</button>
+                  <button type="button" onclick="setSoilCondition('soft')" id="soil-soft" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">নরম / নিচু / ভরাট</button>
+                </div>
+                <div>
+                  <label class="block text-[9px] font-bold text-slate-600 mb-0.5">SPT N-মান (জানা থাকলে; না জানলে ফাঁকা)</label>
+                  <input id="inpSptN" type="number" placeholder="৮ থেকে ২০, যেমন ১২" oninput="updateDetailedCalculation()"
+                    class="w-full bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900" />
+                </div>
+              </div>
+
+              <!-- Foundation Type -->
+              <div>
+                <div class="text-[10px] font-extrabold text-slate-800 mb-1">ফাউন্ডেশন</div>
+                <div class="grid grid-cols-4 gap-1">
+                  <button type="button" onclick="setFoundationType('auto')" id="fnd-auto" class="py-1 px-1 rounded-full text-[9px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">✓ অটো</button>
+                  <button type="button" onclick="setFoundationType('open')" id="fnd-open" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">খোলা ফুটিং</button>
+                  <button type="button" onclick="setFoundationType('mat')" id="fnd-mat" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">ম্যাট</button>
+                  <button type="button" onclick="setFoundationType('pile')" id="fnd-pile" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">পাইল</button>
+                </div>
+              </div>
+
               <div>
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">নির্মাণের মান</div>
                 <div class="flex gap-1">
@@ -612,6 +657,16 @@
                   <div><label class="text-slate-500 font-bold">সিভিল লেবার</label><input id="ovCivilLab" type="number" placeholder="২৯০" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                   <div><label class="text-slate-500 font-bold">ইলেক. মাল</label><input id="ovElecMat" type="number" placeholder="১৩৫" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                   <div><label class="text-slate-500 font-bold">প্লাম্ব. মাল</label><input id="ovPlumbMat" type="number" placeholder="১১০" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">কলামের ফাঁক (ft)</label><input id="ovColSpan" type="number" placeholder="12" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">ফুটিং মাপ (ft)</label><input id="ovFootingSize" type="number" placeholder="5" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">ভবিষ্যতে আরও তলা</label><input id="ovFutureFloors" type="number" placeholder="0" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">কলাম a (in)</label><input id="ovColA" type="number" placeholder="12" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">কলাম b (in)</label><input id="ovColB" type="number" placeholder="15" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">ম্যাটের পুরুত্ব (in)</label><input id="ovMatThick" type="number" placeholder="24" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">পাইলের সংখ্যা</label><input id="ovPileCount" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">পাইলের দৈর্ঘ্য (ft)</label><input id="ovPileLen" type="number" placeholder="45" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">পাইল ৳/rft</label><input id="ovPileRate" type="number" placeholder="650" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">প্রতি লিফট ৳</label><input id="rate-lift" type="number" placeholder="1800000" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                 </div>
               </div>
 
@@ -2362,6 +2417,10 @@
       flatsPerFloor: 'auto',
       withRoofSlab: true,
       groundParking: false,
+      basementCount: 0,
+      includeLift: false,
+      soilCondition: 'medium',
+      foundationType: 'auto',
       quality: 'standard',
       includeBoundaryWall: false,
       previewView: 'iso',
@@ -2507,6 +2566,35 @@
       updateDetailedCalculation();
     }
 
+    function setBasementCount(cnt) {
+      if (cnt > 0 && studioState.buildingType !== 'rcc') {
+        alert('ইটের দেয়াল বা টিনশেডে বেজমেন্ট হয় না। বেজমেন্টের জন্য RCC বাড়ি বেছে নিন।');
+        return;
+      }
+      studioState.basementCount = cnt;
+      [0, 1, 2].forEach(k => pillActive(document.getElementById('base-' + k), k === cnt));
+      updateDetailedCalculation();
+    }
+
+    function setIncludeLift(val) {
+      studioState.includeLift = val;
+      pillActive(document.getElementById('lift-yes'), val);
+      pillActive(document.getElementById('lift-no'), !val);
+      updateDetailedCalculation();
+    }
+
+    function setSoilCondition(s) {
+      studioState.soilCondition = s;
+      ['hard', 'medium', 'soft'].forEach(k => pillActive(document.getElementById('soil-' + k), k === s));
+      updateDetailedCalculation();
+    }
+
+    function setFoundationType(f) {
+      studioState.foundationType = f;
+      ['auto', 'open', 'mat', 'pile'].forEach(k => pillActive(document.getElementById('fnd-' + k), k === f));
+      updateDetailedCalculation();
+    }
+
     function setQuality(q) {
       studioState.quality = q;
       calcQuality = q;
@@ -2598,16 +2686,32 @@
 
       const group = new THREE.Group();
 
-      // Ground Grid + Plot Base
+      // Plot Ground Base (y = 0)
       const gridHelper = new THREE.GridHelper(Math.max(pW, pD) * 1.8, 18, 0x475569, interactive ? 0x1e293b : 0xcbd5e1);
       gridHelper.position.y = -0.02;
       group.add(gridHelper);
 
       const plotGeo = new THREE.BoxGeometry(pW, 0.14, pD);
-      const plotMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.9 });
+      const plotMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.9, transparent: true, opacity: (r.basementCount || 0) > 0 ? 0.45 : 1.0 });
       const plotMesh = new THREE.Mesh(plotGeo, plotMat);
       plotMesh.position.y = -0.09;
       group.add(plotMesh);
+
+      // Basement Levels below ground (y < 0)
+      const baseCount = r.basementCount || 0;
+      const baseDepth = baseCount * floorH;
+      if (baseCount > 0) {
+        const baseWallMat = new THREE.MeshStandardMaterial({ color: 0xb45309, transparent: true, opacity: 0.35, roughness: 0.85 });
+        for (let b = 1; b <= baseCount; b++) {
+          const by = -b * floorH;
+          const bSlab = new THREE.Mesh(new THREE.BoxGeometry(bW + 0.25, 0.22, bD + 0.25), baseWallMat);
+          bSlab.position.set(0, by, 0);
+          group.add(bSlab);
+          const bWire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(bW + 0.25, floorH, bD + 0.25)), new THREE.LineBasicMaterial({ color: 0xd97706 }));
+          bWire.position.set(0, by + floorH / 2, 0);
+          group.add(bWire);
+        }
+      }
 
       // Optional Boundary Wall
       if (studioState.includeBoundaryWall) {
@@ -2640,12 +2744,25 @@
       });
       const footMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 });
 
+      const effFoundation = r.effectiveFoundation || 'open';
+      if (effFoundation === 'mat') {
+        const matMesh = new THREE.Mesh(new THREE.BoxGeometry(bW + 0.6, 0.4, bD + 0.6), new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.85 }));
+        matMesh.position.set(0, -baseDepth - 0.2, 0);
+        group.add(matMesh);
+      }
+
       colPositions.forEach(([cx, cz]) => {
         const fMesh = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.22, 0.85), footMat);
-        fMesh.position.set(cx, 0.11, cz);
+        fMesh.position.set(cx, -baseDepth + 0.11, cz);
         group.add(fMesh);
-        const cMesh = new THREE.Mesh(new THREE.BoxGeometry(0.32, totalH, 0.32), colMat);
-        cMesh.position.set(cx, totalH / 2, cz);
+        if (effFoundation === 'pile') {
+          const pileMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 2.8, 8), footMat);
+          pileMesh.position.set(cx, -baseDepth - 1.4, cz);
+          group.add(pileMesh);
+        }
+        const colTotalH = totalH + baseDepth;
+        const cMesh = new THREE.Mesh(new THREE.BoxGeometry(0.32, colTotalH, 0.32), colMat);
+        cMesh.position.set(cx, -baseDepth + colTotalH / 2, cz);
         group.add(cMesh);
       });
 
@@ -2946,11 +3063,37 @@
       const drawDin = numOrNull('inpDrawDin') ?? 1;
       const kitchens = numOrNull('inpKitchen') ?? 1;
       const verandas = numOrNull('inpVeranda') ?? 1;
-      const autoCols = studioState.buildingType === 'rcc' ? Math.max(6, Math.round(perFloorArea / 80)) : 0;
+      const colSpanFt = numOrNull('ovColSpan') ?? 12;
+      const autoCols = studioState.buildingType === 'rcc'
+        ? Math.max(6, Math.round((Math.sqrt(perFloorArea) / Math.max(8, colSpanFt) + 1) ** 2))
+        : 0;
       const cols = numOrNull('inpColumns') ?? autoCols;
+
+      const basementCount = studioState.buildingType === 'rcc' ? (studioState.basementCount || 0) : 0;
+      const futureFloors = numOrNull('ovFutureFloors') ?? 0;
+      const designFloors = floors + futureFloors + basementCount;
+      const sptN = numOrNull('inpSptN');
+      const effectiveSoil = sptN !== null ? (sptN < 8 ? 'soft' : sptN <= 20 ? 'medium' : 'hard') : studioState.soilCondition;
+      const soilMult = effectiveSoil === 'hard' ? 0.9 : effectiveSoil === 'soft' ? 1.25 : 1.0;
+
+      let effectiveFoundation = studioState.foundationType;
+      if (effectiveFoundation === 'auto') {
+        if (designFloors >= 7 || (effectiveSoil === 'soft' && designFloors >= 4)) effectiveFoundation = 'pile';
+        else if (basementCount > 0 || designFloors >= 4 || effectiveSoil === 'soft') effectiveFoundation = 'mat';
+        else effectiveFoundation = 'open';
+      }
 
       const floorHeightFt = numOrNull('ovFloorH') ?? 10;
       const slabThickIn = numOrNull('ovSlabIn') ?? 5;
+      const colAIn = numOrNull('ovColA') ?? (designFloors >= 6 ? 15 : 12);
+      const colBIn = numOrNull('ovColB') ?? (designFloors >= 6 ? 18 : 15);
+      const colSizeFactor = (colAIn * colBIn) / (12 * 15);
+      const footingSizeFt = numOrNull('ovFootingSize') ?? (4.5 + designFloors * 0.35);
+      const matThickIn = numOrNull('ovMatThick') ?? Math.max(18, 16 + designFloors * 1.5);
+      const pileCount = numOrNull('ovPileCount') ?? Math.max(cols * 2, Math.round(perFloorArea / 35));
+      const pileLenFt = numOrNull('ovPileLen') ?? (effectiveSoil === 'soft' ? 60 : 45);
+      const pileRateRft = numOrNull('ovPileRate') ?? 650;
+
       const heightFactor = floorHeightFt / 10;
       const slabThickFactor = slabThickIn / 5;
       const colFactor = autoCols > 0 && cols > 0 ? cols / autoCols : 1;
@@ -2990,8 +3133,20 @@
       const civilLab = (numOrNull('ovCivilLab') ?? Math.round((studioState.buildingType === 'rcc' ? 290 : studioState.buildingType === 'brick_slab' ? 220 : 130) * qMult)) * totalBuiltUp;
       const shutterCost = studioState.withRoofSlab ? Math.round(totalBuiltUp * 85 * structFactor) : 0;
 
-      const foundationCost = Math.round((cementBags * 0.25 * rCement + rodKg * 0.28 * rRod + khoaCft * 0.35 * rKhoa + localCft * 0.35 * rLocal + civilLab * 0.22) * (studioState.buildingType === 'tin_semi' ? 0.5 : 1) * (0.75 + 0.25 * colFactor));
-      const structureCost = Math.round(cementBags * 0.4 * rCement + rodKg * 0.72 * rRod + khoaCft * 0.65 * rKhoa + sylhetCft * 0.5 * rSylhet + shutterCost + civilLab * 0.42);
+      const baseFoundationCost = Math.round((cementBags * 0.25 * rCement + rodKg * 0.28 * rRod + khoaCft * 0.35 * rKhoa + localCft * 0.35 * rLocal + civilLab * 0.22) * (studioState.buildingType === 'tin_semi' ? 0.5 : 1) * (0.75 + 0.25 * colFactor) * soilMult * (1 + futureFloors * 0.08));
+      const openFootingAdj = Math.round(cols * (footingSizeFt * footingSizeFt) * 380);
+      const matFoundationCost = Math.round(perFloorArea * (matThickIn / 12) * 580 + baseFoundationCost * 0.85);
+      const pileFoundationCost = Math.round(pileCount * pileLenFt * pileRateRft + baseFoundationCost * 0.75);
+      const foundationCost = effectiveFoundation === 'pile'
+        ? pileFoundationCost
+        : effectiveFoundation === 'mat'
+          ? matFoundationCost
+          : Math.round(baseFoundationCost + openFootingAdj * 0.25);
+
+      const basementCost = basementCount > 0
+        ? Math.round(basementCount * (perFloorArea * 2150 + (Math.sqrt(perFloorArea) * 4 * 12 * 1450)))
+        : 0;
+      const structureCost = Math.round((cementBags * 0.4 * rCement + rodKg * 0.72 * rRod + khoaCft * 0.65 * rKhoa + sylhetCft * 0.5 * rSylhet + shutterCost + civilLab * 0.42) * (0.85 + 0.15 * colSizeFactor) * (1 + futureFloors * 0.05));
       const masonryCost = Math.round(bricksPcs * rBrick + cementBags * 0.35 * rCement + sylhetCft * 0.5 * rSylhet + localCft * 0.65 * rLocal + civilLab * 0.36);
 
       const totalDoors = flats * floors;
@@ -3010,15 +3165,18 @@
       const paintCost = paintSft * rPaint;
       const tankCost = document.getElementById('incTank')?.checked ? Math.round(120000 * (1 + (floors - 1) * 0.12)) : 0;
       const boundCost = studioState.includeBoundaryWall ? Math.round((landL + landW) * 2 * 1650 + 45000) : 0;
-      const extraCost = (document.getElementById('incTubewell')?.checked ? 145000 : 0) + (document.getElementById('incOutside')?.checked ? Math.round(perFloorArea * 95) : 0) + (document.getElementById('incDesign')?.checked ? 65000 : 0);
+      const liftCost = studioState.includeLift ? (numOrNull('rate-lift') ?? 1800000) : 0;
+      const extraCost = liftCost + (document.getElementById('incTubewell')?.checked ? 145000 : 0) + (document.getElementById('incOutside')?.checked ? Math.round(perFloorArea * 95) : 0) + (document.getElementById('incDesign')?.checked ? 65000 : 0);
 
-      const totalCost = foundationCost + structureCost + masonryCost + doorsWinCost + tilesCost + elecCost + plumbCost + paintCost + tankCost + boundCost + extraCost;
+      const totalCost = foundationCost + basementCost + structureCost + masonryCost + doorsWinCost + tilesCost + elecCost + plumbCost + paintCost + tankCost + boundCost + extraCost;
       const lakhs = (totalCost / 100000).toFixed(2);
+      const crores = (totalCost / 10000000).toFixed(2);
       const showPrices = document.getElementById('togShowPrices')?.checked !== false;
       const showMaterials = document.getElementById('togShowMaterials')?.checked !== false;
 
       const stages = [
-        { title: '১. ফাউন্ডেশন ও মাটি কাটা', amount: foundationCost },
+        { title: `১. ফাউন্ডেশন (${effectiveFoundation === 'pile' ? 'পাইল' : effectiveFoundation === 'mat' ? 'ম্যাট' : 'ফুটিং'})`, amount: foundationCost },
+        { title: '১ক. বেজমেন্ট নির্মাণ', amount: basementCost },
         { title: '২. কলাম, বিম ও ছাদ (স্ট্রাকচার)', amount: structureCost },
         { title: '৩. ইটের গাঁথুনি ও প্লাস্টার', amount: masonryCost },
         { title: '৪. দরজা, জানালা ও গ্রিল', amount: doorsWinCost },
@@ -3053,7 +3211,8 @@
         perFloorArea, totalBuiltUp, floors, landL, landW, frontFt, backFt, sideFt,
         flats, beds, toilets, drawDin, kitchens, verandas, cols,
         groundParking: studioState.groundParking,
-        totalCost, lakhs, stages, materials, installments, showPrices, showMaterials
+        basementCount, effectiveFoundation, includeLift: studioState.includeLift,
+        totalCost, lakhs, crores, stages, materials, installments, showPrices, showMaterials
       };
 
       // Auto-save current draft inputs in localStorage so user inputs persist
@@ -3086,9 +3245,13 @@
       if (sumEl) sumEl.innerText = `মোট ক্ষেত্রফল: ${bnArea} sft প্রতি তলায় · ${bnFloor} তলা = ${bnTotalArea} sft মোট বিল্ডিং এরিয়া`;
 
       const fBadge = document.getElementById('isoFloorBadge');
-      if (fBadge) fBadge.innerText = `🏢 G · মাটির ওপরে ${bnFloor} তলা (${studioState.buildingType === 'rcc' ? 'RCC' : studioState.buildingType === 'brick_slab' ? 'ইট-ছাদ' : 'টিনশেড'})`;
+      const bPrefix = basementCount > 0 ? `B+${basementCount > 1 ? basementCount + '+' : ''}` : '';
+      const gLabel = floors > 1 ? `G+${toBnDigits(floors - 1)}` : 'G';
+      const baseText = basementCount > 0 ? ` + ${toBnDigits(basementCount)} বেজমেন্ট` : '';
+      const parkText = studioState.groundParking ? ' · পার্কিং' : '';
+      if (fBadge) fBadge.innerText = `🏢 ${bPrefix}${gLabel} · ${bnFloor} তলা${baseText}${parkText}`;
       const lEl = document.getElementById('isoTotalLakhs');
-      if (lEl) lEl.innerText = showPrices ? `৳ ${toBnDigits(lakhs)} লাখ` : 'দাম বন্ধ';
+      if (lEl) lEl.innerText = showPrices ? (totalCost >= 10000000 ? `৳ ${toBnDigits(crores)} কোটি` : `৳ ${toBnDigits(lakhs)} লাখ`) : 'দাম বন্ধ';
       const capEl = document.getElementById('isoAreaCaption');
       if (capEl) capEl.innerText = `আইসোমেট্রিক: ${bnArea} sft × ${bnFloor} তলা`;
 
@@ -3164,14 +3327,18 @@
           <text x="80" y="97" font-size="6.5" text-anchor="middle" fill="#475569">${cols}টি কলাম · ${unitCnt} ইউনিট · ${r.verandas || 0} বারান্দা</text>
         </svg>`;
       } else {
-        // Architectural Isometric Structural Skeleton (1 to 30 floors) with Exact Columns, Staircase, Units & Balconies
+        // Architectural Isometric Structural Skeleton (1 to 30 floors + Basement + Mat/Pile)
         const fl = Math.min(30, Math.max(1, r.floors));
+        const baseCnt = r.basementCount || 0;
         const floorH = fl <= 2 ? 18 : fl <= 5 ? 13 : fl <= 10 ? 9 : fl <= 20 ? 6 : 4.2;
         const totalH = fl * floorH;
+        const baseDepthPx = baseCnt * floorH;
+        const effFnd = r.effectiveFoundation || 'open';
+        const fndExtra = effFnd === 'pile' ? 12 : effFnd === 'mat' ? 5 : 4;
         const baseY = 92;
         const topY = baseY - totalH - (studioState.buildingType === 'tin_semi' ? 12 : 8);
         const minY = topY - 18;
-        const vbHeight = 116 - minY;
+        const vbHeight = (116 + baseDepthPx + fndExtra) - minY;
 
         // Isometric basis helpers: u in [0..1] along N->E (width), v in [0..1] along N->W (depth)
         const cx = 80, hw = 40, hd = 14;
@@ -3200,21 +3367,37 @@
           ? 'stroke="#EA580C" stroke-width="1.6"'
           : 'stroke="#16A34A" stroke-width="0.9" stroke-dasharray="3 2"';
 
-        // 2. Foundation Footing Pads
+        // 2. Foundation Footing Pads / Mat / Piles (at bottom of basement or ground)
         const footingColor = studioState.buildingType === 'brick_slab' ? '#B91C1C' : '#0284C7';
         let footings = '';
+        if (effFnd === 'mat') {
+          const mN = isoPt(-0.04, -0.04, -baseDepthPx), mE = isoPt(1.04, -0.04, -baseDepthPx), mS = isoPt(1.04, 1.04, -baseDepthPx), mW = isoPt(-0.04, 1.04, -baseDepthPx);
+          footings += `<polygon points="${mN[0]},${mN[1]} ${mE[0]},${mE[1]} ${mS[0]},${mS[1]} ${mW[0]},${mW[1]}" fill="#92400E" fill-opacity="0.28" stroke="#92400E" stroke-width="1.1"/>`;
+        }
         colPts.forEach(({ pt: [x, y] }) => {
-          footings += `<polygon points="${x},${y + 3} ${x + 3.8},${y + 4.4} ${x},${y + 5.8} ${x - 3.8},${y + 4.4}" fill="${footingColor}" fill-opacity="0.24" stroke="${footingColor}" stroke-width="0.65"/>`;
+          const fy = y + baseDepthPx;
+          footings += `<polygon points="${x},${fy + 2} ${x + 3.8},${fy + 3.4} ${x},${fy + 4.8} ${x - 3.8},${fy + 3.4}" fill="${footingColor}" fill-opacity="0.24" stroke="${footingColor}" stroke-width="0.65"/>`;
+          if (effFnd === 'pile') {
+            footings += `<line x1="${x}" y1="${fy + 4}" x2="${x}" y2="${fy + 14}" stroke="#475569" stroke-width="1" stroke-dasharray="2 1"/>`;
+          }
         });
 
-        // 3. Vertical Structural Columns (Foundation to Roof)
+        // Basement levels below ground (brown/amber outline)
+        let basementSvg = '';
+        for (let b = 1; b <= baseCnt; b++) {
+          const bdy = -b * floorH;
+          const bN = isoPt(0, 0, bdy), bE = isoPt(1, 0, bdy), bS = isoPt(1, 1, bdy), bW = isoPt(0, 1, bdy);
+          basementSvg += `<polygon points="${bN[0]},${bN[1]} ${bE[0]},${bE[1]} ${bS[0]},${bS[1]} ${bW[0]},${bW[1]}" fill="#B45309" fill-opacity="0.18" stroke="#B45309" stroke-width="1"/>`;
+        }
+
+        // 3. Vertical Structural Columns (Foundation/Basement to Roof)
         const colColor = studioState.buildingType === 'brick_slab' ? '#DC2626' : studioState.buildingType === 'tin_semi' ? '#D97706' : '#0F172A';
         let columnsSvg = '';
         colPts.forEach(({ pt: [x, y], u, v }) => {
           const isBack = u < 0.3 && v < 0.3;
           const opacity = isBack ? '0.42' : '0.88';
           const isCorner = (u === 0 || u === 1) && (v === 0 || v === 1);
-          columnsSvg += `<line x1="${x}" y1="${y + 4}" x2="${x}" y2="${y - totalH}" stroke="${colColor}" stroke-width="${isCorner ? '1.15' : '0.8'}" stroke-opacity="${opacity}"/>`;
+          columnsSvg += `<line x1="${x}" y1="${y + baseDepthPx + 3}" x2="${x}" y2="${y - totalH}" stroke="${colColor}" stroke-width="${isCorner ? '1.15' : '0.8'}" stroke-opacity="${opacity}"/>`;
         });
 
         // 4. Floor Slabs, Unit Dividers, Central Staircase & Protruding Balconies
@@ -3316,6 +3499,7 @@
         svg = `<svg viewBox="0 ${minY} 165 ${vbHeight}" class="w-full h-full" preserveAspectRatio="xMidYMid meet">
           <polygon points="${cx},${baseY - 20} ${cx + 56},${baseY} ${cx},${baseY + 20} ${cx - 56},${baseY}" fill="#F0FDF4" fill-opacity="0.7" ${boundStroke}/>
           ${footings}
+          ${basementSvg}
           ${columnsSvg}
           ${slabsSvg}
           ${balconiesSvg}
