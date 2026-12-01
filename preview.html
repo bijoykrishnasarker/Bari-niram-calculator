@@ -526,42 +526,56 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="setWithRoof(true)" id="roof-yes" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">✓ ছাদ ঢালাইসহ</button>
-                <button type="button" onclick="setWithRoof(false)" id="roof-no" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">ছাদ ছাড়া</button>
+            </div>
+
+            <!-- Card 2: Roof, Parking, Basement & Lift -->
+            <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs space-y-2.5">
+              <div class="text-[10.5px] font-black text-teal-800 border-b border-slate-100 pb-1">🏛️ ছাদ, পার্কিং, বেজমেন্ট ও লিফট</div>
+
+              <div>
+                <div class="text-[10px] font-extrabold text-slate-800 mb-1">ছাদের ধরন</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" onclick="setWithRoof(true)" id="roof-yes" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">ছাদ ঢালাইসহ</button>
+                  <button type="button" onclick="setWithRoof(false)" id="roof-no" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">ছাদ ছাড়া</button>
+                </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="setGroundParking(false)" id="park-no" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">✓ নিচতলায় পার্কিং ছাড়া</button>
-                <button type="button" onclick="setGroundParking(true)" id="park-yes" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">🅿️ নিচতলায় পার্কিংসহ</button>
+              <div>
+                <div class="text-[10px] font-extrabold text-slate-800 mb-1">নিচতলায় গাড়ি পার্কিং</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" onclick="setGroundParking(false)" id="park-no" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">পার্কিং ছাড়া</button>
+                  <button type="button" onclick="setGroundParking(true)" id="park-yes" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">🅿️ পার্কিংসহ</button>
+                </div>
               </div>
 
-              <!-- Basement Count -->
               <div>
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">বেজমেন্ট (মাটির নিচে তলা)</div>
                 <div class="grid grid-cols-3 gap-1">
-                  <button type="button" onclick="setBasementCount(0)" id="base-0" class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">✓ বেজমেন্ট নেই</button>
+                  <button type="button" onclick="setBasementCount(0)" id="base-0" class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">বেজমেন্ট নেই</button>
                   <button type="button" onclick="setBasementCount(1)" id="base-1" class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">১ বেজমেন্ট</button>
                   <button type="button" onclick="setBasementCount(2)" id="base-2" class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">২ বেজমেন্ট</button>
                 </div>
               </div>
 
-              <!-- Lift Toggle -->
               <div>
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">লিফট (৬ তলা বা বেশি)</div>
                 <div class="grid grid-cols-2 gap-1.5">
-                  <button type="button" onclick="setIncludeLift(false)" id="lift-no" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">✓ লিফটের দাম ধরব না</button>
+                  <button type="button" onclick="setIncludeLift(false)" id="lift-no" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">লিফটের দাম ধরব না</button>
                   <button type="button" onclick="setIncludeLift(true)" id="lift-yes" class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">লিফটের দাম ধরুন</button>
                 </div>
               </div>
+            </div>
 
-              <!-- Soil Condition & SPT N-Value -->
+            <!-- Card 3: Soil, Foundation & Quality -->
+            <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs space-y-2.5">
+              <div class="text-[10.5px] font-black text-teal-800 border-b border-slate-100 pb-1">🧱 মাটি, ফাউন্ডেশন ও নির্মাণের মান</div>
+
               <div class="space-y-1.5">
                 <div class="text-[10px] font-extrabold text-slate-800">মাটির অবস্থা (জানা না থাকলে মাঝারি)</div>
                 <div class="grid grid-cols-3 gap-1">
                   <button type="button" onclick="setSoilCondition('hard')" id="soil-hard" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">শক্ত / উঁচু জমি</button>
-                  <button type="button" onclick="setSoilCondition('medium')" id="soil-medium" class="py-1 px-1 rounded-full text-[9px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">✓ মাঝারি</button>
-                  <button type="button" onclick="setSoilCondition('soft')" id="soil-soft" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">নরম / নিচু / ভরাট</button>
+                  <button type="button" onclick="setSoilCondition('medium')" id="soil-medium" class="py-1 px-1 rounded-full text-[9px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">মাঝারি</button>
+                  <button type="button" onclick="setSoilCondition('soft')" id="soil-soft" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">নরম / ভরাট</button>
                 </div>
                 <div>
                   <label class="block text-[9px] font-bold text-slate-600 mb-0.5">SPT N-মান (জানা থাকলে; না জানলে ফাঁকা)</label>
@@ -570,7 +584,6 @@
                 </div>
               </div>
 
-              <!-- Foundation Type -->
               <div>
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">ফাউন্ডেশন</div>
                 <div class="grid grid-cols-4 gap-1">
@@ -581,7 +594,6 @@
                 </div>
               </div>
 
-              <!-- Foundation & Column Detail Inputs (directly below ফাউন্ডেশন) -->
               <div class="bg-slate-50 rounded-xl p-2 border border-slate-200 space-y-1.5">
                 <div class="text-[9.5px] font-extrabold text-slate-700">ফাউন্ডেশন ও কলাম ডিটেইল (ফাঁকা = অটো)</div>
                 <div class="grid grid-cols-3 gap-1.5 text-[8.5px]">
@@ -601,7 +613,7 @@
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">নির্মাণের মান</div>
                 <div class="flex gap-1">
                   <button type="button" onclick="setQuality('economy')" id="qual-economy" class="flex-1 py-1.5 rounded-xl text-[10px] font-bold border border-slate-200 bg-white text-slate-700">ইকোনমি</button>
-                  <button type="button" onclick="setQuality('standard')" id="qual-standard" class="flex-1 py-1.5 rounded-xl text-[10px] font-bold border border-teal-700 bg-teal-700 text-white">✓ স্ট্যান্ডার্ড</button>
+                  <button type="button" onclick="setQuality('standard')" id="qual-standard" class="flex-1 py-1.5 rounded-xl text-[10px] font-bold border border-teal-700 bg-teal-700 text-white">স্ট্যান্ডার্ড</button>
                   <button type="button" onclick="setQuality('premium')" id="qual-premium" class="flex-1 py-1.5 rounded-xl text-[10px] font-bold border border-slate-200 bg-white text-slate-700">প্রিমিয়াম</button>
                 </div>
               </div>
