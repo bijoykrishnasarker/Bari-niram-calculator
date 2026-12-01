@@ -89,3 +89,13 @@ The workbook and guide describe an approximate planning calculation. Actual cost
 ## Known source limitation
 
 The source does not contain material quantity rules. It cannot support an item-by-item bill of quantities without new professionally validated inputs. See `docs/PRODUCT_SPEC.md` for the gate on that future work.
+
+## Extended Detailed Estimator (`detailedCalculator.ts`)
+
+In addition to the baseline `1-Minute House Cost Calculator v1.xlsx` rules in `calculator.ts`, `detailedCalculator.ts` (`@homexbd/shared`) provides a configurable multi-stage estimator supporting:
+
+- **Building types:** `rcc`, `brick_slab` (capped at 2 floors), and `tin_semi` (capped at 2 floors).
+- **Input modes:** Direct house area, rectangular/irregular land area with setback/FAR rules (`rajuk_city`, `pourashava`, `village`), room-based area estimation, and DXF plan area.
+- **Configurable rates & labor overrides:** Cement, steel rod, brick, Sylhet/local sand, stone/khoa, floor/wall tiles, paint, doors, windows, grills, sanitary, septic/water tank, shuttering, and electrical/plumbing material+labor splits.
+- **Outputs:** Stage-by-stage breakdown (foundation to painting), preliminary material BOQ quantities, and a 5-stage installment schedule.
+

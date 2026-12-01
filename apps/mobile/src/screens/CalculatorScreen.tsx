@@ -1,9 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
+  calculateDetailedHouseCost,
   calculateHouseCost,
   CalculatorInputSchema,
+  type BuildingType,
   type CalculatorResult,
   type ConstructionType,
+  type DetailedCalculatorResult,
   type Location,
 } from '@homexbd/shared';
 import { useMemo, useState } from 'react';
@@ -37,6 +40,7 @@ export function CalculatorScreen({
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
   // Step 1: Land & Structure
+  const [buildingType, setBuildingType] = useState<BuildingType>('rcc');
   const [landUnit, setLandUnit] = useState<LandUnit>('sqft');
   const [rawAreaInput, setRawAreaInput] = useState('1200');
   const [foundationFloors, setFoundationFloors] = useState(5);
@@ -88,6 +92,20 @@ export function CalculatorScreen({
     if (!parsed.success) return null;
     return calculateHouseCost(parsed.data);
   }, [equivalentSqFt, constructionFloors, constructionType, location]);
+
+  const detailedResult: DetailedCalculatorResult = useMemo(() => {
+    return calculateDetailedHouseCost({
+      buildingType,
+      inputMode: 'house_area',
+      houseAreaSqFt: Math.max(100, Math.min(100_000, equivalentSqFt || 100)),
+      floors: Math.max(1, Math.min(30, constructionFloors || 1)),
+      quality: constructionType,
+      brickPerPiece: parseFloat(rates.brick) || undefined,
+      cementPerBag: parseFloat(rates.cement) || undefined,
+      rodPerKg: Math.round((parseFloat(rates.rod) || 95000) / 1000),
+      civilLaborPerSqFt: parseFloat(rates.labor) || undefined,
+    });
+  }, [buildingType, equivalentSqFt, constructionFloors, constructionType, rates]);
 
   async function saveProject() {
     if (!result) return;
@@ -251,6 +269,51 @@ export function CalculatorScreen({
         {/* ================= STEP 1: LAND & STRUCTURE ================= */}
         {step === 1 && (
           <View style={styles.stepForm}>
+            {/* Building Type Selector */}
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>বাড়ির ধরন</Text>
+              <View style={styles.unitPillsRow}>
+                {(
+                  [
+                    ['rcc', '🏢 RCC'],
+                    ['brick_slab', '🏠 ইট-ছাদ'],
+                    ['tin_semi', '🛖 টিনশেড'],
+                  ] as const
+                ).map(([key, label]) => (
+                  <Pressable
+                    key={key}
+                    onPress={() => setBuildingType(key)}
+                    style={[
+                      styles.unitPill,
+                      buildingType === key && styles.unitPillActive,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.unitPillText,
+                        buildingType === key && styles.unitPillTextActive,
+                      ]}
+                    >
+                      {label}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+              {detailedResult.floorLimitExceeded && (
+                <View style={[styles.alertBox, styles.alertWarning, { marginTop: 8 }]}>
+                  <Text style={styles.alertWarningText}>
+                    ইটের দেয়াল বা টিনশেডে সর্বোচ্চ ২ তলা হয়। বেশি তলার জন্য RCC বেছে নিন।
+                  </Text>
+                  <Pressable
+                    onPress={() => setBuildingType('rcc')}
+                    style={{ marginTop: 6, alignSelf: 'flex-start', backgroundColor: '#0F766E', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 }}
+                  >
+                    <Text style={{ color: '#fff', fontSize: 11, fontWeight: '700' }}>RCC-তে যান</Text>
+                  </Pressable>
+                </View>
+              )}
+            </View>
+
             {/* Card 1: Land Area */}
             <View style={styles.card}>
               <View style={styles.cardHeader}>
@@ -801,38 +864,29 @@ export function CalculatorScreen({
                 {premium ? (
                   <View style={styles.breakdownBox}>
                     <Text style={styles.breakdownHeading}>
-                      প্রিমিয়াম খরচ বিভাজন
+                      ধাপভিত্তিক খরচ ও মালামাল (BOQ)
                     </Text>
-                    <View style={styles.breakdownRow}>
-                      <Text style={styles.breakdownLabel}>স্ট্রাকচার (৫০%):</Text>
-                      <Text style={styles.breakdownVal}>
-                        {formatBdt(result.breakdown.structure)}
-                      </Text>
-                    </View>
-                    <View style={styles.breakdownRow}>
-                      <Text style={styles.breakdownLabel}>ফিনিশিং (৩০%):</Text>
-                      <Text style={styles.breakdownVal}>
-                        {formatBdt(result.breakdown.finishing)}
-                      </Text>
-                    </View>
-                    <View style={styles.breakdownRow}>
-                      <Text style={styles.breakdownLabel}>ইলেক্ট্রিক্যাল (১০%):</Text>
-                      <Text style={styles.breakdownVal}>
-                        {formatBdt(result.breakdown.electrical)}
-                      </Text>
-                    </View>
-                    <View style={styles.breakdownRow}>
-                      <Text style={styles.breakdownLabel}>প্লাম্বিং (১০%):</Text>
-                      <Text style={styles.breakdownVal}>
-                        {formatBdt(result.breakdown.plumbing)}
-                      </Text>
-                    </View>
-                    <View style={[styles.breakdownRow, styles.savingsRow]}>
-                      <Text style={styles.savingsLabel}>সম্ভাব্য সাশ্রয় (১০%):</Text>
-                      <Text style={styles.savingsVal}>
-                        {formatBdt(result.potentialSavings)}
-                      </Text>
-                    </View>
+                    {detailedResult.stages.map((st) => (
+                      <View key={st.id} style={styles.breakdownRow}>
+                        <Text style={styles.breakdownLabel}>{st.titleBn}</Text>
+                        <Text style={styles.breakdownVal}>
+                          {formatBdt(st.amount)}
+                        </Text>
+                      </View>
+                    ))}
+                    <Text style={[styles.breakdownHeading, { marginTop: 10 }]}>
+                      মালামালের পরিমাণ (BOQ)
+                    </Text>
+                    {detailedResult.materials.slice(0, 6).map((mat) => (
+                      <View key={mat.id} style={styles.breakdownRow}>
+                        <Text style={styles.breakdownLabel}>
+                          {mat.nameBn} ({mat.quantity.toLocaleString('bn-BD')} {mat.unitBn})
+                        </Text>
+                        <Text style={styles.breakdownVal}>
+                          {formatBdt(mat.amount)}
+                        </Text>
+                      </View>
+                    ))}
                   </View>
                 ) : (
                   <View style={styles.lockedBox}>

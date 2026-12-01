@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230F172A' stroke='%23F59E0B' stroke-width='2.5'/%3E%3Cpath d='M12 12V8h3v2' stroke='%23EA580C' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M7 17L20 6l13 11' stroke='%23F59E0B' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='11' y='15' width='18' height='19' rx='4' stroke='%23FFFFFF' stroke-width='2' fill='%231E293B'/%3E%3Crect x='14' y='18' width='12' height='4.5' rx='1' fill='%23F59E0B'/%3E%3Ccircle cx='15.5' cy='26' r='1.2' fill='%23FFFFFF'/%3E%3Ccircle cx='20' cy='26' r='1.2' fill='%23FFFFFF'/%3E%3Ccircle cx='24.5' cy='26' r='1.2' fill='%23FFFFFF'/%3E%3Ccircle cx='15.5' cy='30' r='1.2' fill='%23FFFFFF'/%3E%3Ccircle cx='20' cy='30' r='1.2' fill='%23FFFFFF'/%3E%3Ccircle cx='24.5' cy='30' r='1.2' fill='%23EA580C'/%3E%3C/svg%3E">
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -263,241 +264,368 @@
       </div>
 
       <!-- ================= 2. CALCULATOR TAB ================= -->
-      <div id="calculatorTab" class="hidden flex-1 flex flex-col">
-        <div class="bg-[#0F172A] p-4 text-white space-y-2.5">
-          <div class="flex justify-between items-start">
-            <div>
-              <h2 class="text-base font-extrabold">বাড়ির খরচ ক্যালকুলেটর</h2>
-              <p id="calcSubtitle" class="text-[11px] text-slate-400 mt-0.5">ধাপ ১ / ৩ — সঠিক তথ্য দিন</p>
-            </div>
-            <span id="calcPercent" class="text-xs font-extrabold text-amber-400">৩৩%</span>
-          </div>
-
-          <div class="flex gap-1.5 h-1">
-            <div id="prog-1" class="flex-1 bg-[#EA580C] rounded-full"></div>
-            <div id="prog-2" class="flex-1 bg-slate-700 rounded-full"></div>
-            <div id="prog-3" class="flex-1 bg-slate-700 rounded-full"></div>
-          </div>
-
-          <div class="flex bg-slate-800/90 rounded-xl p-1 gap-1">
-            <button onclick="setCalcStep(1)" id="tab-step-1"
-              class="flex-1 py-1 px-1 text-[11px] font-bold rounded-lg bg-white text-slate-900 shadow-sm transition">
-              ১. জমি ও কাঠামো
-            </button>
-            <button onclick="setCalcStep(2)" id="tab-step-2"
-              class="flex-1 py-1 px-1 text-[11px] font-medium rounded-lg text-slate-400 hover:text-white transition">
-              ২. নির্মাণের মান
-            </button>
-            <button onclick="setCalcStep(3)" id="tab-step-3"
-              class="flex-1 py-1 px-1 text-[11px] font-medium rounded-lg text-slate-400 hover:text-white transition">
-              ৩. বাজারদর
-            </button>
-          </div>
-        </div>
-
-        <div class="flex-1 p-4 pb-28 space-y-3.5 overflow-y-auto no-scrollbar">
-          <!-- STEP 1 CONTENT -->
-          <div id="step1Content" class="space-y-3.5">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-              <div class="flex justify-between items-center">
-                <span class="text-xs font-extrabold text-slate-900">জমির ক্ষেত্রফল (প্রতি ফ্লোর)</span>
-                <span id="calcConvertedBadge"
-                  class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg">
-                  = ১২০০ বর্গফুট
-                </span>
-              </div>
-              <div class="flex bg-slate-100 rounded-xl p-1 gap-1">
-                <button onclick="setCalcUnit('sqft')" id="unit-sqft"
-                  class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-[#1E3A8A] text-white transition">বর্গফুট
-                  (Sq.ft)</button>
-                <button onclick="setCalcUnit('katha')" id="unit-katha"
-                  class="flex-1 py-1.5 text-xs font-medium rounded-lg text-slate-600 transition">কাঠা (Katha)</button>
-                <button onclick="setCalcUnit('decimal')" id="unit-decimal"
-                  class="flex-1 py-1.5 text-xs font-medium rounded-lg text-slate-600 transition">শতাংশ (Dec)</button>
-              </div>
-              <input id="calcAreaInput" type="number" value="1200" oninput="updateCalculation()"
-                class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-xl font-black text-slate-900 focus:outline-none focus:border-blue-600" />
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
-              <div>
-                <div class="text-xs font-extrabold text-slate-900">ফাউন্ডেশন (কয় তলা ভিত্তি)</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">ভবিষ্যতে সর্বোচ্চ যত তলা করবেন</div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button onclick="changeFoundation(-1)"
-                  class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 text-lg font-bold flex items-center justify-center hover:bg-slate-200">−</button>
-                <span id="foundVal" class="text-base font-black text-slate-900 w-5 text-center">৫</span>
-                <button onclick="changeFoundation(1)"
-                  class="w-9 h-9 rounded-xl bg-[#1E3A8A] text-white text-lg font-bold flex items-center justify-center hover:bg-blue-900">+</button>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
-              <div>
-                <div class="text-xs font-extrabold text-slate-900">এখন কয় তলা নির্মাণ করবেন?</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">বর্তমান বাজেটের জন্য তলা সংখ্যা</div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button onclick="changeFloors(-1)"
-                  class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 text-lg font-bold flex items-center justify-center hover:bg-slate-200">−</button>
-                <span id="floorsVal" class="text-base font-black text-slate-900 w-5 text-center">২</span>
-                <button onclick="changeFloors(1)"
-                  class="w-9 h-9 rounded-xl bg-[#1E3A8A] text-white text-lg font-bold flex items-center justify-center hover:bg-blue-900">+</button>
-              </div>
-            </div>
-
-            <button onclick="setCalcStep(2)"
-              class="w-full bg-[#1E3A8A] hover:bg-blue-900 active:scale-[0.98] text-white font-extrabold py-3 px-4 rounded-xl shadow-md text-xs transition flex items-center justify-center gap-1.5">
-              <span>পরবর্তী ধাপ: নির্মাণের মান</span>
-              <span>→</span>
-            </button>
-          </div>
-
-          <!-- STEP 2 CONTENT -->
-          <div id="step2Content" class="hidden space-y-3.5">
-            <div class="text-xs font-bold text-slate-700">
-              আপনার বাজেট ও পছন্দ অনুযায়ী ফিনিশিংয়ের মান নির্বাচন করুন:
-            </div>
-
-            <div onclick="setQuality('economy')" id="card-economy"
-              class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:border-slate-300 transition">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-sm font-extrabold text-slate-900">ইকোনমি (Economy)</span>
-                <div class="flex items-center gap-2.5">
-                  <span
-                    class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg">৳৩০০০
-                    / বর্গফুট</span>
-                  <div id="radio-economy"
-                    class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center"></div>
-                </div>
-              </div>
-              <p class="text-[11px] text-slate-500 leading-relaxed">
-                সাধারণ মানের টাইলস, লোকাল ফিটিংস ও বেসিক ফিনিশিং
-              </p>
-            </div>
-
-            <div onclick="setQuality('standard')" id="card-standard"
-              class="cursor-pointer bg-white rounded-2xl p-4 border-2 border-[#EA580C] shadow-md transition">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-sm font-extrabold text-slate-900">স্ট্যান্ডার্ড (Standard)</span>
-                <div class="flex items-center gap-2.5">
-                  <span
-                    class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg">৳৩৫০০
-                    / বর্গফুট</span>
-                  <div id="radio-standard"
-                    class="w-5 h-5 rounded-full bg-[#EA580C] border-2 border-[#EA580C] flex items-center justify-center text-white text-[11px] font-black">
-                    ✓</div>
-                </div>
-              </div>
-              <p class="text-[11px] text-slate-500 leading-relaxed">
-                ভালো মানের সিরামিক টাইলস, স্ট্যান্ডার্ড ফিটিংস ও প্লাস্টিক পেইন্ট
-              </p>
-            </div>
-
-            <div onclick="setQuality('premium')" id="card-premium"
-              class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:border-slate-300 transition">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-sm font-extrabold text-slate-900">লাক্সারি (Luxury)</span>
-                <div class="flex items-center gap-2.5">
-                  <span
-                    class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-lg">৳৪৫০০
-                    / বর্গফুট</span>
-                  <div id="radio-premium"
-                    class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center"></div>
-                </div>
-              </div>
-              <p class="text-[11px] text-slate-500 leading-relaxed">
-                প্রিমিয়াম মিরর পলিশ টাইলস, ব্র্যান্ডেড স্যানিটারি ও লাক্সারি ইন্টেরিয়র
-              </p>
-            </div>
-
-            <div class="flex gap-2.5 pt-1">
-              <button onclick="setCalcStep(1)"
-                class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 px-4 rounded-xl text-xs transition">
-                — পূর্ববর্তী
-              </button>
-              <button onclick="setCalcStep(3)"
-                class="flex-[1.5] bg-[#1E3A8A] hover:bg-blue-900 text-white font-extrabold py-3 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5">
-                <span>পরবর্তী: বাজারদর</span>
-                <span>→</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- STEP 3 CONTENT -->
-          <div id="step3Content" class="hidden space-y-3.5">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-              <div class="flex justify-between items-center pb-1 border-b border-slate-100">
-                <span class="text-xs font-extrabold text-slate-900">বর্তমান বাজারদর যাচাই করুন</span>
-                <button onclick="resetStep3Rates()" class="text-xs font-bold text-[#EA580C] hover:underline">
-                  ডিফল্ট রিসেট
-                </button>
-              </div>
-
-              <div class="space-y-2.5">
-                <div class="flex justify-between items-center text-xs">
-                  <span class="font-semibold text-slate-800">১ নম্বর ইট (প্রতি পিস)</span>
-                  <div class="flex items-center gap-2"><span class="text-slate-400 font-bold">৳</span><input
-                      id="r-brick" type="number" value="12"
-                      class="w-24 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-center font-extrabold text-slate-900" />
-                  </div>
-                </div>
-                <div class="flex justify-between items-center text-xs">
-                  <span class="font-semibold text-slate-800">সিমেন্ট (প্রতি বস্তা)</span>
-                  <div class="flex items-center gap-2"><span class="text-slate-400 font-bold">৳</span><input
-                      id="r-cement" type="number" value="550"
-                      class="w-24 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-center font-extrabold text-slate-900" />
-                  </div>
-                </div>
-                <div class="flex justify-between items-center text-xs">
-                  <span class="font-semibold text-slate-800">রড 500W (প্রতি টন)</span>
-                  <div class="flex items-center gap-2"><span class="text-slate-400 font-bold">৳</span><input id="r-rod"
-                      type="number" value="95000"
-                      class="w-24 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-center font-extrabold text-slate-900" />
-                  </div>
-                </div>
-                <div class="flex justify-between items-center text-xs">
-                  <span class="font-semibold text-slate-800">বালু ও পাথর (প্রতি সিএফটি)</span>
-                  <div class="flex items-center gap-2"><span class="text-slate-400 font-bold">৳</span><input id="r-sand"
-                      type="number" value="50"
-                      class="w-24 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-center font-extrabold text-slate-900" />
-                  </div>
-                </div>
-                <div class="flex justify-between items-center text-xs">
-                  <span class="font-semibold text-slate-800">মিস্ত্রি খরচ (প্রতি বর্গফুট)</span>
-                  <div class="flex items-center gap-2"><span class="text-slate-400 font-bold">৳</span><input
-                      id="r-labor" type="number" value="350"
-                      class="w-24 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-center font-extrabold text-slate-900" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex gap-2.5 pt-1">
-              <button onclick="setCalcStep(2)"
-                class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3.5 px-3 rounded-xl text-xs transition">
-                — পূর্ববর্তী
-              </button>
-              <button onclick="openDetailModal()"
-                class="flex-[1.8] bg-[#D97706] hover:bg-[#B45309] text-white font-extrabold py-3.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2">
-                <span>মোট খরচ হিসাব করুন</span>
-                <span
-                  class="w-4 h-4 rounded-full border border-white flex items-center justify-center text-[10px]">✓</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="absolute bottom-0 left-0 right-0 bg-[#0F172A] border-t border-slate-800 p-3.5 px-4 flex justify-between items-center z-20 shadow-2xl">
+      <div id="calculatorTab" class="hidden flex-1 flex flex-col bg-[#F1F5F9]">
+        <!-- Top Studio Bar: Units & Mode -->
+        <div class="bg-[#0F172A] px-3.5 py-2.5 text-white flex items-center justify-between gap-2 border-b border-slate-800">
           <div>
-            <div class="text-[11px] text-slate-400">আনুমানিক মোট বাজেট (সহিত)</div>
-            <div id="bottomBarTotal" class="text-base font-black text-amber-400 tracking-tight">৳ ৮৪,০০,০০০</div>
+            <h2 class="text-sm font-extrabold leading-tight">বাড়ির খরচ: ১ মিনিটে হিসাব</h2>
+            <p class="text-[10px] text-slate-400">ধাপভিত্তিক খরচ, ড্রয়িং, কিস্তি ও BOQ</p>
           </div>
-          <button onclick="openDetailModal()"
-            class="bg-[#1E293B] hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs py-2 px-3.5 rounded-xl transition">
-            বিস্তারিত দেখুন →
+          <div class="flex bg-slate-800 rounded-lg p-0.5 text-[10px] font-bold">
+            <button type="button" onclick="setLengthUnit('ft')" id="lenUnit-ft" class="px-2 py-1 rounded-md bg-teal-600 text-white">ft</button>
+            <button type="button" onclick="setLengthUnit('in')" id="lenUnit-in" class="px-2 py-1 rounded-md text-slate-300">in</button>
+            <button type="button" onclick="setLengthUnit('cm')" id="lenUnit-cm" class="px-2 py-1 rounded-md text-slate-300">cm</button>
+            <button type="button" onclick="setLengthUnit('mm')" id="lenUnit-mm" class="px-2 py-1 rounded-md text-slate-300">mm</button>
+          </div>
+        </div>
+
+        <!-- Sticky Live Isometric Structure Preview + Total Cost -->
+        <div class="bg-white border-b border-slate-200 px-3.5 py-2.5 shadow-xs z-10">
+          <div class="flex items-center justify-between gap-2">
+            <div class="space-y-0.5 flex-1 min-w-0">
+              <div id="isoFloorBadge" class="text-[11px] font-extrabold text-slate-700 truncate">🏢 G · মাটির ওপরে ১ তলা</div>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[10px] text-slate-500 font-bold">মোট প্রায়</span>
+                <span id="isoTotalLakhs" class="text-lg font-black text-teal-700">৳ ২৫.৮২ লাখ</span>
+              </div>
+              <div id="isoAreaCaption" class="text-[10px] text-slate-500 truncate">আইসোমেট্রিক: ৯৬৬ sft × ১ তলা</div>
+              <div class="flex gap-1.5 pt-1">
+                <button type="button" onclick="togglePreviewView('iso')" id="prevBtn-iso" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-teal-700 text-white">আইসোমেট্রিক</button>
+                <button type="button" onclick="togglePreviewView('grid')" id="prevBtn-grid" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600">কলাম গ্রিড</button>
+              </div>
+            </div>
+            <div id="liveSvgContainer" onclick="openDetailModal()" class="w-36 h-24 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-center cursor-pointer overflow-hidden shrink-0">
+              <!-- Dynamic Isometric / Grid SVG rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrollable Form Body -->
+        <div class="flex-1 p-3.5 pb-28 space-y-3 overflow-y-auto no-scrollbar">
+
+          <!-- Mode Toggle: Super Fast vs Detail -->
+          <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs space-y-2.5">
+            <div class="flex gap-2">
+              <button type="button" onclick="setStudioMode('fast')" id="modeBtn-fast"
+                class="flex-1 py-2 px-3 rounded-full text-xs font-extrabold border border-slate-200 bg-white text-slate-700 transition">
+                ⚡ সুপার ফাস্ট
+              </button>
+              <button type="button" onclick="setStudioMode('detail')" id="modeBtn-detail"
+                class="flex-1 py-2 px-3 rounded-full text-xs font-extrabold border border-teal-700 bg-teal-700 text-white shadow-xs transition">
+                ✓ 📋 ডিটেইল
+              </button>
+            </div>
+
+            <!-- Building Type -->
+            <div>
+              <div class="text-[11px] font-extrabold text-slate-800 mb-1.5">বাড়ির ধরন</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setBuildingType('rcc')" id="btype-rcc"
+                  class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border border-teal-700 bg-teal-700 text-white">🏢 RCC বাড়ি</button>
+                <button type="button" onclick="setBuildingType('brick_slab')" id="btype-brick_slab"
+                  class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700">🏠 ইটের দেয়ালে ছাদ</button>
+                <button type="button" onclick="setBuildingType('tin_semi')" id="btype-tin_semi"
+                  class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700">🛖 টিনশেড / সেমি-পাকা</button>
+              </div>
+            </div>
+
+            <!-- Input Mode -->
+            <div>
+              <div class="text-[11px] font-extrabold text-slate-800 mb-1.5">কী দিয়ে শুরু করবেন</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="setInputMode('house_area')" id="imode-house_area"
+                  class="py-1.5 px-2 rounded-xl text-[11px] font-bold border border-slate-200 bg-white text-slate-700">📐 বাড়ির মাপ</button>
+                <button type="button" onclick="setInputMode('land_area')" id="imode-land_area"
+                  class="py-1.5 px-2 rounded-xl text-[11px] font-bold border border-teal-700 bg-teal-700 text-white">✓ 🗺️ জমির মাপ</button>
+                <button type="button" onclick="setInputMode('rooms')" id="imode-rooms"
+                  class="py-1.5 px-2 rounded-xl text-[11px] font-bold border border-slate-200 bg-white text-slate-700">🚪 শুধু রুম সংখ্যা</button>
+                <button type="button" onclick="setInputMode('dxf')" id="imode-dxf"
+                  class="py-1.5 px-2 rounded-xl text-[11px] font-bold border border-slate-200 bg-white text-slate-700">📂 অটোক্যাড (DXF)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Measurement Card (changes by inputMode) -->
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-3">
+            <!-- House Area Direct -->
+            <div id="panel-house_area" class="hidden space-y-2">
+              <label class="block text-[11px] font-extrabold text-slate-800">প্রতি তলার বিল্ডিং এরিয়া (sft)</label>
+              <input id="inpHouseArea" type="number" value="966" oninput="updateDetailedCalculation()"
+                class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900" />
+            </div>
+
+            <!-- DXF Upload -->
+            <div id="panel-dxf" class="hidden space-y-2">
+              <label class="block text-[11px] font-extrabold text-slate-800">অটোক্যাড প্ল্যান (.dxf) ফাইল দিন</label>
+              <input id="inpDxfFile" type="file" accept=".dxf" onchange="handleDxfUpload(event)"
+                class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-teal-50 file:text-teal-700" />
+              <div id="dxfStatusText" class="text-[11px] text-teal-700 font-bold">ফাইল আপলোড করলে বাউন্ডারি এরিয়া অটো হিসাব হবে।</div>
+            </div>
+
+            <!-- Land Area Panel -->
+            <div id="panel-land_area" class="space-y-2.5">
+              <div class="flex gap-2">
+                <button type="button" onclick="setLandShape('rectangular')" id="shape-rectangular"
+                  class="flex-1 py-1.5 rounded-full text-[11px] font-bold border border-teal-700 bg-teal-700 text-white">✓ ▭ আয়তাকার</button>
+                <button type="button" onclick="setLandShape('irregular')" id="shape-irregular"
+                  class="flex-1 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700">⏢ চার পাশ অসমান</button>
+              </div>
+
+              <div id="rectLandInputs" class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-1">জমির দৈর্ঘ্য (<span class="unitLbl">ft</span>)</label>
+                  <input id="inpLandLen" type="number" value="43" oninput="updateDetailedCalculation()"
+                    class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-1">জমির প্রস্থ (<span class="unitLbl">ft</span>)</label>
+                  <input id="inpLandWid" type="number" value="35" oninput="updateDetailedCalculation()"
+                    class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900" />
+                </div>
+              </div>
+
+              <div id="irregLandInputs" class="hidden grid grid-cols-2 gap-2">
+                <input id="inpSideN" type="number" placeholder="উত্তর বাহু" oninput="updateDetailedCalculation()" class="bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+                <input id="inpSideS" type="number" placeholder="দক্ষিণ বাহু" oninput="updateDetailedCalculation()" class="bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+                <input id="inpSideE" type="number" placeholder="পূর্ব বাহু" oninput="updateDetailedCalculation()" class="bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+                <input id="inpSideW" type="number" placeholder="পশ্চিম বাহু" oninput="updateDetailedCalculation()" class="bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+                <input id="inpDiag" type="number" placeholder="কর্ণ (ঐচ্ছিক)" oninput="updateDetailedCalculation()" class="col-span-2 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+              </div>
+
+              <div>
+                <div class="text-[10px] font-bold text-slate-600 mb-1">ফার (FAR) নিয়ম</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="setFarRule('setback_far')" id="far-setback_far"
+                    class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-teal-700 bg-teal-700 text-white">✓ জায়গা ছেড়ে + FAR</button>
+                  <button type="button" onclick="setFarRule('setback_no_far')" id="far-setback_no_far"
+                    class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">জায়গা ছেড়ে, FAR ছাড়া</button>
+                  <button type="button" onclick="setFarRule('full_land')" id="far-full_land"
+                    class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">পুরো জমিতে</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[10px] font-bold text-slate-600 mb-1">এলাকা (কত জায়গা ছাড়তে হবে)</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="setAreaZone('rajuk_city')" id="zone-rajuk_city"
+                    class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-teal-700 bg-teal-700 text-white">✓ সিটি কর্পোরেশন / রাজউক</button>
+                  <button type="button" onclick="setAreaZone('pourashava')" id="zone-pourashava"
+                    class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">পৌরসভা</button>
+                  <button type="button" onclick="setAreaZone('village')" id="zone-village"
+                    class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">গ্রাম / ইউনিয়ন</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Area Summary -->
+            <div id="areaSummaryLine" class="text-[11px] font-extrabold text-teal-800 bg-teal-50 border border-teal-200 rounded-xl px-3 py-1.5">
+              মোট ক্ষেত্রফল: ৯৬৬ sft প্রতি তলায় · ১ তলা = ৯৬৬ sft মোট বিল্ডিং এরিয়া
+            </div>
+
+            <!-- Floors -->
+            <div>
+              <label id="floorsLabel" class="block text-[11px] font-extrabold text-slate-800 mb-1">কয় তলা</label>
+              <input id="inpFloors" type="number" min="1" max="20" value="1" oninput="updateDetailedCalculation()"
+                class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900" />
+            </div>
+
+            <!-- Brick/Tin 2-Floor Warning -->
+            <div id="floorLimitWarning" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-2.5 text-[11px] text-amber-900 space-y-1.5">
+              <div>ইটের দেয়াল বা টিনশেডে বেজমেন্ট আর ২ তলার বেশি হয় না। বেশি তলা লাগলে RCC বাড়ি বেছে নিন, মাপ আগের মতোই থাকবে।</div>
+              <button type="button" onclick="setBuildingType('rcc')" class="px-3 py-1 rounded-full bg-teal-700 text-white font-bold text-[10px]">RCC-তে যান</button>
+            </div>
+          </div>
+
+          <!-- Plan & Rooms -->
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2.5">
+            <div class="text-[11px] font-extrabold text-slate-800">প্রতি তলায় কয়টা পরিবার/ফ্ল্যাট</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setFlatsPerFloor('auto')" id="flats-auto" class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-teal-700 bg-teal-700 text-white">✓ অটো</button>
+              <button type="button" onclick="setFlatsPerFloor(1)" id="flats-1" class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">১ (একক)</button>
+              <button type="button" onclick="setFlatsPerFloor(2)" id="flats-2" class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">২ (ডুপ্লেক্স)</button>
+              <button type="button" onclick="setFlatsPerFloor(3)" id="flats-3" class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">৩ ফ্ল্যাট</button>
+              <button type="button" onclick="setFlatsPerFloor(4)" id="flats-4" class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">৪ ফ্ল্যাট</button>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 space-y-2">
+              <div class="text-[10px] font-bold text-slate-700">প্ল্যানে কয়টা ঘর? (ফাঁকা = অটো)</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[9px] font-bold text-slate-500 mb-0.5">বেডরুম</label>
+                  <input id="inpBedrooms" type="number" placeholder="2" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[9px] font-bold text-slate-500 mb-0.5">টয়লেট</label>
+                  <input id="inpToilets" type="number" placeholder="2" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[9px] font-bold text-slate-500 mb-0.5">ড্রয়িং-ডাইনিং</label>
+                  <input id="inpDrawDin" type="number" placeholder="1" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[9px] font-bold text-slate-500 mb-0.5">রান্নাঘর</label>
+                  <input id="inpKitchen" type="number" placeholder="1" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[9px] font-bold text-slate-500 mb-0.5">বারান্দা</label>
+                  <input id="inpVeranda" type="number" placeholder="1" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[9px] font-bold text-slate-500 mb-0.5">কলাম সংখ্যা</label>
+                  <input id="inpColumns" type="number" placeholder="12" oninput="updateDetailedCalculation()" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Roof & Quality -->
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div class="flex gap-1.5">
+                <button type="button" onclick="setWithRoof(true)" id="roof-yes" class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-teal-700 bg-teal-700 text-white">✓ ছাদ ঢালাইসহ</button>
+                <button type="button" onclick="setWithRoof(false)" id="roof-no" class="px-2.5 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">ছাদ ছাড়া</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-extrabold text-slate-800 mb-1">নির্মাণের মান</div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="setQuality('economy')" id="qual-economy" class="flex-1 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700">ইকোনমি</button>
+                <button type="button" onclick="setQuality('standard')" id="qual-standard" class="flex-1 py-1.5 rounded-full text-[11px] font-bold border border-teal-700 bg-teal-700 text-white">✓ স্ট্যান্ডার্ড</button>
+                <button type="button" onclick="setQuality('premium')" id="qual-premium" class="flex-1 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700">প্রিমিয়াম</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inclusions & Boundary -->
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2.5">
+            <div class="text-[11px] font-extrabold text-slate-800">হিসাবে কী কী ধরবেন</div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+              <label class="flex items-center gap-1.5 p-2 rounded-xl border border-teal-200 bg-teal-50/60 font-bold text-slate-800 cursor-pointer">
+                <input id="incTank" type="checkbox" checked onchange="updateDetailedCalculation()" class="accent-teal-700" />
+                <span>সেপটিক ও পানির ট্যাংক</span>
+              </label>
+              <label class="flex items-center gap-1.5 p-2 rounded-xl border border-teal-200 bg-teal-50/60 font-bold text-slate-800 cursor-pointer">
+                <input id="incElec" type="checkbox" checked onchange="updateDetailedCalculation()" class="accent-teal-700" />
+                <span>ইলেকট্রিক ওয়্যারিং</span>
+              </label>
+              <label class="flex items-center gap-1.5 p-2 rounded-xl border border-teal-200 bg-teal-50/60 font-bold text-slate-800 cursor-pointer">
+                <input id="incPlumb" type="checkbox" checked onchange="updateDetailedCalculation()" class="accent-teal-700" />
+                <span>প্লাম্বিং ও স্যানিটারি</span>
+              </label>
+              <label class="flex items-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700 cursor-pointer">
+                <input id="incTubewell" type="checkbox" onchange="updateDetailedCalculation()" class="accent-teal-700" />
+                <span>টিউবওয়েল, পাম্প ও বিদ্যুৎ</span>
+              </label>
+              <label class="flex items-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700 cursor-pointer">
+                <input id="incOutside" type="checkbox" onchange="updateDetailedCalculation()" class="accent-teal-700" />
+                <span>বাইরের কাজ (ড্রেন/অ্যাপ্রন)</span>
+              </label>
+              <label class="flex items-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700 cursor-pointer">
+                <input id="incDesign" type="checkbox" onchange="updateDetailedCalculation()" class="accent-teal-700" />
+                <span>নকশা-ফি ও অপ্রত্যাশিত</span>
+              </label>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="setBoundaryWall(false)" id="bound-no" class="flex-1 py-1.5 rounded-full text-[10px] font-bold border border-teal-700 bg-teal-700 text-white">✓ বাউন্ডারি ছাড়া</button>
+              <button type="button" onclick="setBoundaryWall(true)" id="bound-yes" class="flex-1 py-1.5 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">বাউন্ডারি ওয়ালসহ</button>
+            </div>
+          </div>
+
+          <!-- Detail Mode Sections: Overrides & Custom Rates -->
+          <div id="detailOverridesSection" class="space-y-3">
+            <!-- Report Toggles + PDF Header/Footer -->
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <div>
+                  <div class="font-extrabold text-slate-800">রিপোর্টে দাম</div>
+                  <div class="text-[10px] text-slate-500">বন্ধ করলে PDF, Word ও Excel থেকে দাম সরবে</div>
+                </div>
+                <input id="togShowPrices" type="checkbox" checked onchange="updateDetailedCalculation()" class="w-4 h-4 accent-teal-700" />
+              </div>
+              <div class="flex items-center justify-between text-xs border-t border-slate-100 pt-2">
+                <div>
+                  <div class="font-extrabold text-slate-800">মালামালের পূর্ণ তালিকা</div>
+                  <div class="text-[10px] text-slate-500">সিমেন্ট, বালু, খোয়া, রড পরিমাণ × দাম দেখাবে</div>
+                </div>
+                <input id="togShowMaterials" type="checkbox" checked onchange="updateDetailedCalculation()" class="w-4 h-4 accent-teal-700" />
+              </div>
+
+              <button type="button" onclick="document.getElementById('pdfHeaderBody').classList.toggle('hidden')"
+                class="w-full mt-1 flex items-center justify-between bg-teal-50 border border-teal-200 rounded-xl px-3 py-2 text-[11px] font-extrabold text-teal-800">
+                <span>📄 PDF ও Excel-এর হেডার, ফুটার ও স্বাক্ষর</span>
+                <span>লিখুন ▾</span>
+              </button>
+              <div id="pdfHeaderBody" class="hidden space-y-1.5 pt-1">
+                <input id="repCompany" type="text" placeholder="কোম্পানি / ইঞ্জিনিয়ারের নাম" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs" />
+                <input id="repClient" type="text" placeholder="ক্লায়েন্টের নাম ও ঠিকানা" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs" />
+                <input id="repFooter" type="text" placeholder="ফুটার নোট / স্বাক্ষর পদবি" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs" />
+              </div>
+            </div>
+
+            <!-- Custom Geometry & Labor -->
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2">
+              <div class="text-[11px] font-extrabold text-slate-800">ডিটেইল: নিজের মতো বদলান (ফাঁকা = অটো)</div>
+              <div class="grid grid-cols-3 gap-2 text-[10px]">
+                <div><label class="text-slate-500 font-bold">তলার উচ্চতা (ft)</label><input id="ovFloorH" type="number" placeholder="9" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">দরজা-জানালা %</label><input id="ovOpenPct" type="number" placeholder="5" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">ছাদ পুরুত্ব (in)</label><input id="ovSlabIn" type="number" placeholder="5" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">সামনে ছাড় (ft)</label><input id="ovFront" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">পেছনে ছাড় (ft)</label><input id="ovBack" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">প্রতি পাশে (ft)</label><input id="ovSide" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">সিভিল লেবার/sft</label><input id="ovCivilLab" type="number" placeholder="২৯০" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">ইলেক. মাল/sft</label><input id="ovElecMat" type="number" placeholder="১৩৫" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">প্লাম্ব. মাল/sft</label><input id="ovPlumbMat" type="number" placeholder="১১০" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+              </div>
+            </div>
+
+            <!-- Custom Material Rates -->
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-[11px] font-extrabold text-slate-800">দাম নিজে বদলান (ফাঁকা = অটো রেট)</span>
+                <button type="button" onclick="resetDetailedRates()" class="text-[10px] font-bold text-teal-700 hover:underline">রিসেট</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-[10px]">
+                <div><label class="text-slate-500 font-bold">সিমেন্ট ৳/ব্যাগ</label><input id="rate-cement" type="number" placeholder="550" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">রড ৳/কেজি</label><input id="rate-rod" type="number" placeholder="96" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">ইট ৳/পিস</label><input id="rate-brick" type="number" placeholder="12" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">সিলেট বালু/cft</label><input id="rate-sylhet" type="number" placeholder="65" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">লোকাল বালু/cft</label><input id="rate-local" type="number" placeholder="30" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">পাথর/খোয়া/cft</label><input id="rate-khoa" type="number" placeholder="145" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">মেঝে টাইলস/sft</label><input id="rate-ftiles" type="number" placeholder="110" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">দেয়াল টাইলস/sft</label><input id="rate-wtiles" type="number" placeholder="95" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">রং ৳/sft</label><input id="rate-paint" type="number" placeholder="32" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">মেইন দরজা ৳</label><input id="rate-mdoor" type="number" placeholder="35000" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">রুমের দরজা ৳</label><input id="rate-rdoor" type="number" placeholder="14000" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">টয়লেট দরজা ৳</label><input id="rate-tdoor" type="number" placeholder="6500" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">থাই জানালা/sft</label><input id="rate-window" type="number" placeholder="550" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">গ্রিল ৳/sft</label><input id="rate-grill" type="number" placeholder="280" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+                <div><label class="text-slate-500 font-bold">স্যানিটারি/টয়.</label><input id="rate-sanitary" type="number" placeholder="25000" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-lg px-2 py-1 text-xs font-bold mt-0.5" /></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Excel Formula Template Quick Card -->
+          <div class="bg-teal-900 text-white rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold">📊 সূত্রসহ Excel BOQ টেমপ্লেট</div>
+              <div class="text-[10px] text-teal-200">দাম বদলালেই মোট খরচ অটো হিসাব হবে</div>
+            </div>
+            <button type="button" onclick="downloadExcelBoq()"
+              class="px-3 py-1.5 bg-white text-teal-900 font-extrabold text-[11px] rounded-xl shrink-0 shadow-xs">
+              Excel নামান
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="absolute bottom-0 left-0 right-0 bg-[#0F172A] border-t border-slate-800 p-3 px-4 flex justify-between items-center z-20 shadow-2xl">
+          <div>
+            <div class="text-[10px] text-slate-400">আনুমানিক মোট বাজেট</div>
+            <div id="bottomBarTotal" class="text-base font-black text-amber-400 tracking-tight">৳ ২৫,৮২,০০০</div>
+          </div>
+          <button type="button" onclick="openDetailModal()"
+            class="bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-xs py-2 px-4 rounded-xl transition shadow-md">
+            ⚡ হিসাব ও ড্রয়িং দেখুন →
           </button>
         </div>
       </div>
@@ -1132,31 +1260,72 @@
 
     <!-- Detailed Modal -->
     <div id="detailModal" class="hidden absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end">
-      <div class="bg-white rounded-t-3xl p-5 w-full max-h-[85%] overflow-y-auto space-y-3 shadow-2xl">
-        <div class="flex justify-between items-center pb-2 border-b border-slate-100">
-          <span id="detailModalProjectTitle" class="text-sm font-extrabold text-slate-900">খরচের বিস্তারিত হিসাব</span>
+      <div class="bg-white rounded-t-3xl p-4 w-full max-h-[90%] overflow-y-auto space-y-3 shadow-2xl no-scrollbar">
+        <div class="flex justify-between items-center pb-2 border-b border-slate-100 sticky top-0 bg-white z-10">
+          <span id="detailModalProjectTitle" class="text-sm font-extrabold text-slate-900">খরচের বিস্তারিত, ড্রয়িং ও BOQ</span>
           <button onclick="closeDetailModal()"
             class="text-slate-400 hover:text-slate-700 font-bold text-base">✕</button>
         </div>
-        <div class="bg-slate-900 text-white p-4 rounded-2xl text-center">
-          <div class="text-[10px] text-slate-400 uppercase tracking-widest">মোট আনুমানিক খরচ</div>
-          <div id="modalTotal" class="text-2xl font-black text-amber-400 mt-0.5">৳ ৮৪,০০,০০০</div>
+
+        <div class="bg-[#0F172A] text-white p-3.5 rounded-2xl flex items-center justify-between">
+          <div>
+            <div class="text-[10px] text-slate-400 uppercase tracking-widest">মোট আনুমানিক খরচ</div>
+            <div id="modalTotal" class="text-xl font-black text-amber-400 mt-0.5">৳ ২৫,৮২,০০০</div>
+          </div>
+          <div id="modalMetaRight" class="text-right text-[10px] text-slate-300 font-bold">
+            ৯৬৬ sft · ১ তলা
+          </div>
         </div>
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
-          <div class="flex justify-between"><span class="text-slate-600">স্ট্রাকচার (৫০%):</span><span id="mStruct"
-              class="font-bold">৳ ৪২,০০,০০০</span></div>
-          <div class="flex justify-between"><span class="text-slate-600">ফিনিশিং (৩০%):</span><span id="mFinish"
-              class="font-bold">৳ ২৫,২০,০০০</span></div>
-          <div class="flex justify-between"><span class="text-slate-600">ইলেক্ট্রিক্যাল (১০%):</span><span id="mElec"
-              class="font-bold">৳ ৮,৪০,০০০</span></div>
-          <div class="flex justify-between"><span class="text-slate-600">প্লাম্বিং (১০%):</span><span id="mPlumb"
-              class="font-bold">৳ ৮,৪০,০০০</span></div>
-          <div class="flex justify-between text-green-700 font-bold border-t border-slate-200 pt-1"><span>সম্ভাব্য
-              সাশ্রয় (১০%):</span><span id="mSave">৳ ৮,৪০,০০০</span></div>
+
+        <!-- Drawing Sheet Preview inside Modal -->
+        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-800">📐 স্ট্রাকচার ও কলাম-ফাউন্ডেশন ড্রয়িং</span>
+            <div class="flex gap-1">
+              <button type="button" onclick="togglePreviewView('iso')" class="px-2 py-0.5 rounded bg-teal-700 text-white text-[10px] font-bold">আইসোমেট্রিক</button>
+              <button type="button" onclick="togglePreviewView('grid')" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">কলাম গ্রিড</button>
+            </div>
+          </div>
+          <div id="modalSvgContainer" class="w-full h-40 bg-white rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden"></div>
         </div>
-        <div class="flex gap-2 pt-1">
+
+        <!-- Stage Breakdown -->
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1.5">
+          <div class="text-xs font-extrabold text-slate-900 mb-1">🏗️ ধাপভিত্তিক খরচ (ফাউন্ডেশন থেকে রং)</div>
+          <div id="modalStagesList" class="space-y-1 text-[11px]"></div>
+        </div>
+
+        <!-- Installments -->
+        <div class="bg-teal-50/70 p-3 rounded-2xl border border-teal-200 space-y-1.5">
+          <div class="text-xs font-extrabold text-teal-900 mb-1">💳 কিস্তি (Installment) পরিকল্পনা</div>
+          <div id="modalInstallmentsList" class="space-y-1 text-[11px]"></div>
+        </div>
+
+        <!-- Material BOQ -->
+        <div id="modalBoqSection" class="bg-white p-3 rounded-2xl border border-slate-200 space-y-1.5">
+          <div class="text-xs font-extrabold text-slate-900 mb-1">🧱 মালামালের পূর্ণ তালিকা (BOQ)</div>
+          <div id="modalMaterialsList" class="space-y-1 text-[11px]"></div>
+        </div>
+
+        <!-- Export Buttons: PDF, Excel, Word -->
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="downloadPdfReport()"
+            class="bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold py-2.5 rounded-xl shadow-xs">
+            📄 PDF
+          </button>
+          <button type="button" onclick="downloadExcelBoq()"
+            class="bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-extrabold py-2.5 rounded-xl shadow-xs">
+            📊 Excel
+          </button>
+          <button type="button" onclick="downloadWordReport()"
+            class="bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-extrabold py-2.5 rounded-xl shadow-xs">
+            📝 Word
+          </button>
+        </div>
+
+        <div class="flex gap-2">
           <button onclick="saveCurrentProjectFromModal()"
-            class="flex-1 bg-emerald-700 hover:bg-emerald-800 active:scale-98 text-white text-xs font-bold py-2.5 rounded-xl shadow-md transition flex items-center justify-center gap-1.5">
+            class="flex-1 bg-teal-700 hover:bg-teal-800 active:scale-98 text-white text-xs font-bold py-2.5 rounded-xl shadow-md transition flex items-center justify-center gap-1.5">
             <span>💾 প্রজেক্ট সেভ করুন</span>
           </button>
           <button onclick="closeDetailModal()"
@@ -2212,89 +2381,496 @@
       document.getElementById('calcPercent').innerText = percents[step];
     }
 
-    function resetStep3Rates() {
-      const rates = typeof getAdminRates === 'function' ? getAdminRates() : { brick: 12, cement: 550, rod: 95000, sand: 45, labor: 350 };
-      document.getElementById('r-brick').value = rates.brick;
-      document.getElementById('r-cement').value = rates.cement;
-      document.getElementById('r-rod').value = rates.rod;
-      document.getElementById('r-sand').value = rates.sand;
-      document.getElementById('r-labor').value = rates.labor;
-      updateCalculation();
-    }
+    // ================= DETAILED STUDIO STATE & ENGINE =================
+    var studioState = {
+      unit: 'ft',
+      mode: 'detail',
+      buildingType: 'brick_slab',
+      inputMode: 'land_area',
+      landShape: 'rectangular',
+      farRule: 'setback_far',
+      areaZone: 'rajuk_city',
+      flatsPerFloor: 'auto',
+      withRoofSlab: true,
+      quality: 'standard',
+      includeBoundaryWall: false,
+      previewView: 'iso',
+      dxfAreaSqFt: null,
+      lastResult: null,
+    };
 
-    function setCalcUnit(unit) {
-      calcUnit = unit;
-      ['sqft', 'katha', 'decimal'].forEach(u => {
-        const btn = document.getElementById('unit-' + u);
-        if (u === unit) {
-          btn.className = 'flex-1 py-1.5 text-xs font-bold rounded-lg bg-[#1E3A8A] text-white transition';
-        } else {
-          btn.className = 'flex-1 py-1.5 text-xs font-medium rounded-lg text-slate-600 transition';
-        }
-      });
-      updateCalculation();
-    }
-
-    function changeFoundation(delta) {
-      foundationFloors = Math.max(1, Math.min(20, foundationFloors + delta));
-      document.getElementById('foundVal').innerText = foundationFloors.toLocaleString('bn-BD');
-      if (constructionFloors > foundationFloors) {
-        constructionFloors = foundationFloors;
-        document.getElementById('floorsVal').innerText = constructionFloors.toLocaleString('bn-BD');
+    function pillActive(el, active) {
+      if (!el) return;
+      if (active) {
+        el.className = el.className
+          .replace(/border-slate-200|bg-white|text-slate-700/g, '')
+          .trim() + ' border-teal-700 bg-teal-700 text-white';
+      } else {
+        el.className = el.className
+          .replace(/border-teal-700|bg-teal-700|text-white/g, '')
+          .trim() + ' border-slate-200 bg-white text-slate-700';
       }
-      updateCalculation();
     }
 
-    function changeFloors(delta) {
-      constructionFloors = Math.max(1, Math.min(foundationFloors, constructionFloors + delta));
-      document.getElementById('floorsVal').innerText = constructionFloors.toLocaleString('bn-BD');
-      updateCalculation();
+    function setLengthUnit(u) {
+      studioState.unit = u;
+      ['ft', 'in', 'cm', 'mm'].forEach(k => {
+        const b = document.getElementById('lenUnit-' + k);
+        if (b) b.className = k === u ? 'px-2 py-1 rounded-md bg-teal-600 text-white' : 'px-2 py-1 rounded-md text-slate-300';
+      });
+      document.querySelectorAll('.unitLbl').forEach(el => el.innerText = u);
+      updateDetailedCalculation();
+    }
+
+    function setStudioMode(m) {
+      studioState.mode = m;
+      pillActive(document.getElementById('modeBtn-fast'), m === 'fast');
+      pillActive(document.getElementById('modeBtn-detail'), m === 'detail');
+      const sec = document.getElementById('detailOverridesSection');
+      if (sec) sec.classList.toggle('hidden', m === 'fast');
+      updateDetailedCalculation();
+    }
+
+    function setBuildingType(bt) {
+      studioState.buildingType = bt;
+      ['rcc', 'brick_slab', 'tin_semi'].forEach(k => pillActive(document.getElementById('btype-' + k), k === bt));
+      const lbl = document.getElementById('floorsLabel');
+      if (lbl) lbl.innerText = bt === 'rcc' ? 'কয় তলা' : 'কয় তলা (সর্বোচ্চ ২)';
+      updateDetailedCalculation();
+    }
+
+    function setInputMode(im) {
+      studioState.inputMode = im;
+      ['house_area', 'land_area', 'rooms', 'dxf'].forEach(k => {
+        pillActive(document.getElementById('imode-' + k), k === im);
+      });
+      document.getElementById('panel-house_area')?.classList.toggle('hidden', im !== 'house_area');
+      document.getElementById('panel-land_area')?.classList.toggle('hidden', im !== 'land_area');
+      document.getElementById('panel-dxf')?.classList.toggle('hidden', im !== 'dxf');
+      updateDetailedCalculation();
+    }
+
+    function setLandShape(sh) {
+      studioState.landShape = sh;
+      pillActive(document.getElementById('shape-rectangular'), sh === 'rectangular');
+      pillActive(document.getElementById('shape-irregular'), sh === 'irregular');
+      document.getElementById('rectLandInputs')?.classList.toggle('hidden', sh !== 'rectangular');
+      document.getElementById('irregLandInputs')?.classList.toggle('hidden', sh !== 'irregular');
+      updateDetailedCalculation();
+    }
+
+    function setFarRule(fr) {
+      studioState.farRule = fr;
+      ['setback_far', 'setback_no_far', 'full_land'].forEach(k => pillActive(document.getElementById('far-' + k), k === fr));
+      updateDetailedCalculation();
+    }
+
+    function setAreaZone(az) {
+      studioState.areaZone = az;
+      ['rajuk_city', 'pourashava', 'village'].forEach(k => pillActive(document.getElementById('zone-' + k), k === az));
+      updateDetailedCalculation();
+    }
+
+    function setFlatsPerFloor(f) {
+      studioState.flatsPerFloor = f;
+      ['auto', 1, 2, 3, 4].forEach(k => pillActive(document.getElementById('flats-' + k), k === f));
+      updateDetailedCalculation();
+    }
+
+    function setWithRoof(val) {
+      studioState.withRoofSlab = val;
+      pillActive(document.getElementById('roof-yes'), val);
+      pillActive(document.getElementById('roof-no'), !val);
+      updateDetailedCalculation();
     }
 
     function setQuality(q) {
+      studioState.quality = q;
       calcQuality = q;
-      ['economy', 'standard', 'premium'].forEach(k => {
-        const card = document.getElementById('card-' + k);
-        const radio = document.getElementById('radio-' + k);
-        if (k === q) {
-          card.className = 'cursor-pointer bg-white rounded-2xl p-4 border-2 border-[#EA580C] shadow-md transition';
-          radio.className = 'w-5 h-5 rounded-full bg-[#EA580C] border-2 border-[#EA580C] flex items-center justify-center text-white text-[11px] font-black';
-          radio.innerHTML = '✓';
-        } else {
-          card.className = 'cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:border-slate-300 transition';
-          radio.className = 'w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center';
-          radio.innerHTML = '';
-        }
+      ['economy', 'standard', 'premium'].forEach(k => pillActive(document.getElementById('qual-' + k), k === q));
+      updateDetailedCalculation();
+    }
+
+    function setBoundaryWall(val) {
+      studioState.includeBoundaryWall = val;
+      pillActive(document.getElementById('bound-yes'), val);
+      pillActive(document.getElementById('bound-no'), !val);
+      updateDetailedCalculation();
+    }
+
+    function togglePreviewView(v) {
+      studioState.previewView = v;
+      const isoBtn = document.getElementById('prevBtn-iso');
+      const gridBtn = document.getElementById('prevBtn-grid');
+      if (isoBtn) isoBtn.className = v === 'iso' ? 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-teal-700 text-white' : 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600';
+      if (gridBtn) gridBtn.className = v === 'grid' ? 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-teal-700 text-white' : 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600';
+      renderLiveStructureSvg();
+    }
+
+    function resetDetailedRates() {
+      ['rate-cement', 'rate-rod', 'rate-brick', 'rate-sylhet', 'rate-local', 'rate-khoa', 'rate-ftiles', 'rate-wtiles', 'rate-paint', 'rate-mdoor', 'rate-rdoor', 'rate-tdoor', 'rate-window', 'rate-grill', 'rate-sanitary'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
       });
-      updateCalculation();
+      updateDetailedCalculation();
+    }
+
+    function numOrNull(id) {
+      const v = document.getElementById(id)?.value;
+      if (v === undefined || v === null || String(v).trim() === '') return null;
+      const n = parseFloat(v);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function toFeetClient(val, unit) {
+      const m = { ft: 1, in: 1 / 12, cm: 1 / 30.48, mm: 1 / 304.8 };
+      return val * (m[unit] || 1);
+    }
+
+    function handleDxfUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const text = String(e.target.result || '');
+        const lines = text.split(/\r?\n/);
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (let i = 0; i < lines.length - 1; i++) {
+          const code = lines[i].trim();
+          const val = parseFloat(lines[i + 1]);
+          if (code === '10' && Number.isFinite(val)) { minX = Math.min(minX, val); maxX = Math.max(maxX, val); }
+          if (code === '20' && Number.isFinite(val)) { minY = Math.min(minY, val); maxY = Math.max(maxY, val); }
+        }
+        let area = 1000;
+        if (Number.isFinite(minX) && maxX > minX && Number.isFinite(minY) && maxY > minY) {
+          area = Math.round((maxX - minX) * (maxY - minY));
+          if (area > 50000) area = Math.round(area / 144); // inch-sq to sq ft heuristic
+          if (area < 100) area = 966;
+        }
+        studioState.dxfAreaSqFt = area;
+        const st = document.getElementById('dxfStatusText');
+        if (st) st.innerText = `✓ "${file.name}" থেকে আনুমানিক ${area} sft পাওয়া গেছে`;
+        updateDetailedCalculation();
+      };
+      reader.readAsText(file);
+    }
+
+    function updateDetailedCalculation() {
+      const u = studioState.unit;
+      const rawFloors = Math.max(1, parseInt(document.getElementById('inpFloors')?.value || '1', 10));
+      const floorLimitExceeded = (studioState.buildingType === 'brick_slab' || studioState.buildingType === 'tin_semi') && rawFloors > 2;
+      document.getElementById('floorLimitWarning')?.classList.toggle('hidden', !floorLimitExceeded);
+      const floors = (studioState.buildingType === 'brick_slab' || studioState.buildingType === 'tin_semi') ? Math.min(rawFloors, 2) : rawFloors;
+
+      let landL = toFeetClient(parseFloat(document.getElementById('inpLandLen')?.value || '43'), u);
+      let landW = toFeetClient(parseFloat(document.getElementById('inpLandWid')?.value || '35'), u);
+      if (studioState.inputMode === 'land_area' && studioState.landShape === 'irregular') {
+        const sn = toFeetClient(numOrNull('inpSideN') || 43, u);
+        const ss = toFeetClient(numOrNull('inpSideS') || 43, u);
+        const se = toFeetClient(numOrNull('inpSideE') || 35, u);
+        const sw = toFeetClient(numOrNull('inpSideW') || 35, u);
+        landL = (sn + ss) / 2;
+        landW = (se + sw) / 2;
+      }
+
+      const defSb = studioState.areaZone === 'rajuk_city' ? { f: 5.5, b: 3, s: 3.5 } : studioState.areaZone === 'pourashava' ? { f: 4, b: 2.5, s: 2.5 } : { f: 3, b: 2, s: 2 };
+      const frontFt = studioState.farRule === 'full_land' ? 0 : (numOrNull('ovFront') ?? defSb.f);
+      const backFt = studioState.farRule === 'full_land' ? 0 : (numOrNull('ovBack') ?? defSb.b);
+      const sideFt = studioState.farRule === 'full_land' ? 0 : (numOrNull('ovSide') ?? defSb.s);
+
+      let perFloorArea = 966;
+      if (studioState.inputMode === 'house_area') {
+        perFloorArea = Math.max(100, Math.round(numOrNull('inpHouseArea') || 966));
+      } else if (studioState.inputMode === 'dxf' && studioState.dxfAreaSqFt) {
+        perFloorArea = studioState.dxfAreaSqFt;
+      } else if (studioState.inputMode === 'rooms') {
+        const fl = studioState.flatsPerFloor === 'auto' ? 1 : studioState.flatsPerFloor;
+        const beds = numOrNull('inpBedrooms') ?? 2;
+        const tlt = numOrNull('inpToilets') ?? 2;
+        const kit = numOrNull('inpKitchen') ?? 1;
+        const drw = numOrNull('inpDrawDin') ?? 1;
+        const ver = numOrNull('inpVeranda') ?? 1;
+        perFloorArea = Math.round((beds * 145 + tlt * 42 + drw * 220 + kit * 80 + ver * 35 + 110) * fl);
+      } else {
+        perFloorArea = Math.round(Math.max(10, landL - frontFt - backFt) * Math.max(10, landW - sideFt * 2));
+      }
+
+      const totalBuiltUp = perFloorArea * floors;
+      const flats = studioState.flatsPerFloor === 'auto' ? (perFloorArea >= 1450 ? 2 : 1) : studioState.flatsPerFloor;
+      const beds = numOrNull('inpBedrooms') ?? (perFloorArea / flats >= 900 ? 3 : 2);
+      const toilets = numOrNull('inpToilets') ?? Math.max(1, beds);
+      const cols = numOrNull('inpColumns') ?? (studioState.buildingType === 'rcc' ? Math.max(6, Math.round(perFloorArea / 80)) : 0);
+
+      const qMult = studioState.quality === 'economy' ? 0.86 : studioState.quality === 'premium' ? 1.28 : 1.0;
+      const structFactor = studioState.buildingType === 'rcc' ? 1.0 : studioState.buildingType === 'brick_slab' ? 0.72 : 0.35;
+      const slabMult = studioState.withRoofSlab ? 1.0 : 0.45;
+
+      const adminR = typeof getAdminRates === 'function' ? getAdminRates() : { brick: 12, cement: 550, rod: 95000, sand: 45, labor: 350 };
+      const rCement = numOrNull('rate-cement') ?? adminR.cement ?? 550;
+      const rRod = numOrNull('rate-rod') ?? Math.round((adminR.rod || 96000) / 1000);
+      const rBrick = numOrNull('rate-brick') ?? adminR.brick ?? 12;
+      const rSylhet = numOrNull('rate-sylhet') ?? 65;
+      const rLocal = numOrNull('rate-local') ?? 30;
+      const rKhoa = numOrNull('rate-khoa') ?? 145;
+      const rFTiles = numOrNull('rate-ftiles') ?? Math.round(110 * qMult);
+      const rWTiles = numOrNull('rate-wtiles') ?? Math.round(95 * qMult);
+      const rPaint = numOrNull('rate-paint') ?? Math.round(32 * qMult);
+
+      const cementBags = Math.round(totalBuiltUp * 0.42 * structFactor * slabMult);
+      const rodKg = studioState.buildingType === 'tin_semi' ? Math.round(totalBuiltUp * 0.6) : Math.round(totalBuiltUp * (studioState.buildingType === 'rcc' ? 4.2 : 2.1) * slabMult);
+      const bricksPcs = studioState.buildingType === 'tin_semi' ? Math.round(totalBuiltUp * 6) : Math.round(totalBuiltUp * 14);
+      const sylhetCft = Math.round(totalBuiltUp * 0.75 * structFactor);
+      const localCft = Math.round(totalBuiltUp * 1.15);
+      const khoaCft = Math.round(totalBuiltUp * 1.1 * structFactor * slabMult);
+      const fTilesSft = Math.round(totalBuiltUp * (studioState.buildingType === 'tin_semi' ? 0.45 : 0.82));
+      const wTilesSft = Math.round(toilets * flats * floors * 115 + flats * floors * 40);
+      const paintSft = Math.round(totalBuiltUp * (studioState.buildingType === 'tin_semi' ? 1.2 : 2.6));
+
+      const civilLab = (numOrNull('ovCivilLab') ?? Math.round((studioState.buildingType === 'rcc' ? 290 : studioState.buildingType === 'brick_slab' ? 220 : 130) * qMult)) * totalBuiltUp;
+      const shutterCost = studioState.withRoofSlab ? Math.round(totalBuiltUp * 85 * structFactor) : 0;
+
+      const foundationCost = Math.round((cementBags * 0.25 * rCement + rodKg * 0.28 * rRod + khoaCft * 0.35 * rKhoa + localCft * 0.35 * rLocal + civilLab * 0.22) * (studioState.buildingType === 'tin_semi' ? 0.5 : 1));
+      const structureCost = Math.round(cementBags * 0.4 * rCement + rodKg * 0.72 * rRod + khoaCft * 0.65 * rKhoa + sylhetCft * 0.5 * rSylhet + shutterCost + civilLab * 0.42);
+      const masonryCost = Math.round(bricksPcs * rBrick + cementBags * 0.35 * rCement + sylhetCft * 0.5 * rSylhet + localCft * 0.65 * rLocal + civilLab * 0.36);
+
+      const totalDoors = flats * floors;
+      const totalToilets = toilets * flats * floors;
+      const winSft = Math.round((beds * totalDoors * 24 + totalDoors * 30) * ((100 - (numOrNull('ovOpenPct') ?? 5)) / 95));
+      const doorsWinCost = Math.round(totalDoors * (numOrNull('rate-mdoor') ?? Math.round(35000 * qMult)) + beds * totalDoors * (numOrNull('rate-rdoor') ?? Math.round(14000 * qMult)) + totalToilets * (numOrNull('rate-tdoor') ?? Math.round(6500 * qMult)) + winSft * (numOrNull('rate-window') ?? Math.round(550 * qMult)) + winSft * (numOrNull('rate-grill') ?? 280));
+      const tilesCost = fTilesSft * rFTiles + wTilesSft * rWTiles;
+
+      const elecMat = numOrNull('ovElecMat') ?? Math.round(135 * qMult);
+      const elecCost = document.getElementById('incElec')?.checked ? totalBuiltUp * Math.round(elecMat * 1.35) : 0;
+      const plumbMat = numOrNull('ovPlumbMat') ?? Math.round(110 * qMult);
+      const plumbCost = document.getElementById('incPlumb')?.checked ? totalBuiltUp * Math.round(plumbMat * 1.4) + totalToilets * (numOrNull('rate-sanitary') ?? Math.round(25000 * qMult)) : 0;
+      const paintCost = paintSft * rPaint;
+      const tankCost = document.getElementById('incTank')?.checked ? Math.round(120000 * (1 + (floors - 1) * 0.12)) : 0;
+      const boundCost = studioState.includeBoundaryWall ? Math.round((landL + landW) * 2 * 1650 + 45000) : 0;
+      const extraCost = (document.getElementById('incTubewell')?.checked ? 145000 : 0) + (document.getElementById('incOutside')?.checked ? Math.round(perFloorArea * 95) : 0) + (document.getElementById('incDesign')?.checked ? 65000 : 0);
+
+      const totalCost = foundationCost + structureCost + masonryCost + doorsWinCost + tilesCost + elecCost + plumbCost + paintCost + tankCost + boundCost + extraCost;
+      const lakhs = (totalCost / 100000).toFixed(2);
+      const showPrices = document.getElementById('togShowPrices')?.checked !== false;
+      const showMaterials = document.getElementById('togShowMaterials')?.checked !== false;
+
+      const stages = [
+        { title: '১. ফাউন্ডেশন ও মাটি কাটা', amount: foundationCost },
+        { title: '২. কলাম, বিম ও ছাদ (স্ট্রাকচার)', amount: structureCost },
+        { title: '৩. ইটের গাঁথুনি ও প্লাস্টার', amount: masonryCost },
+        { title: '৪. দরজা, জানালা ও গ্রিল', amount: doorsWinCost },
+        { title: '৫. টাইলস ও ফ্লোর ফিনিশিং', amount: tilesCost },
+        { title: '৬. ইলেকট্রিক ওয়্যারিং', amount: elecCost },
+        { title: '৭. প্লাম্বিং ও স্যানিটারি', amount: plumbCost },
+        { title: '৮. রং ও ফাইনাল ফিনিশিং', amount: paintCost },
+        { title: '৯. ট্যাংক, বাউন্ডারি ও অন্যান্য', amount: tankCost + boundCost + extraCost },
+      ].filter(s => s.amount > 0);
+
+      const materials = [
+        { name: 'সিমেন্ট', qty: cementBags, unit: 'ব্যাগ', rate: rCement, amount: cementBags * rCement },
+        { name: 'রড (MS Bar)', qty: rodKg, unit: 'কেজি', rate: rRod, amount: rodKg * rRod },
+        { name: 'ইট (১ম শ্রেণি)', qty: bricksPcs, unit: 'পিস', rate: rBrick, amount: bricksPcs * rBrick },
+        { name: 'সিলেট বালু', qty: sylhetCft, unit: 'CFT', rate: rSylhet, amount: sylhetCft * rSylhet },
+        { name: 'লোকাল বালু', qty: localCft, unit: 'CFT', rate: rLocal, amount: localCft * rLocal },
+        { name: 'পাথর / খোয়া', qty: khoaCft, unit: 'CFT', rate: rKhoa, amount: khoaCft * rKhoa },
+        { name: 'মেঝের টাইলস', qty: fTilesSft, unit: 'sft', rate: rFTiles, amount: fTilesSft * rFTiles },
+        { name: 'দেয়ালের টাইলস', qty: wTilesSft, unit: 'sft', rate: rWTiles, amount: wTilesSft * rWTiles },
+        { name: 'রং (মাল+মজুরি)', qty: paintSft, unit: 'sft', rate: rPaint, amount: paintSft * rPaint },
+      ];
+
+      const installments = [
+        { title: '১ম কিস্তি: শুরু ও ফাউন্ডেশন (১৫%)', amount: Math.round(totalCost * 0.15) },
+        { title: '২য় কিস্তি: কলাম, বিম ও ছাদ (৩০%)', amount: Math.round(totalCost * 0.30) },
+        { title: '৩য় কিস্তি: গাঁথুনি ও প্লাস্টার (২০%)', amount: Math.round(totalCost * 0.20) },
+        { title: '৪র্থ কিস্তি: টাইলস, ইলেকট্রিক ও প্লাম্বিং (২৫%)', amount: Math.round(totalCost * 0.25) },
+        { title: '৫ম কিস্তি: রং ও হ্যান্ডওভার (১০%)', amount: Math.round(totalCost * 0.10) },
+      ];
+
+      studioState.lastResult = {
+        perFloorArea, totalBuiltUp, floors, landL, landW, frontFt, backFt, sideFt, cols, totalCost, lakhs, stages, materials, installments, showPrices, showMaterials
+      };
+
+      // Update UI Summaries
+      const bnFloor = floors.toLocaleString('bn-BD');
+      const bnArea = perFloorArea.toLocaleString('bn-BD');
+      const bnTotalArea = totalBuiltUp.toLocaleString('bn-BD');
+      const sumEl = document.getElementById('areaSummaryLine');
+      if (sumEl) sumEl.innerText = `মোট ক্ষেত্রফল: ${bnArea} sft প্রতি তলায় · ${bnFloor} তলা = ${bnTotalArea} sft মোট বিল্ডিং এরিয়া`;
+
+      const fBadge = document.getElementById('isoFloorBadge');
+      if (fBadge) fBadge.innerText = `🏢 G · মাটির ওপরে ${bnFloor} তলা (${studioState.buildingType === 'rcc' ? 'RCC' : studioState.buildingType === 'brick_slab' ? 'ইট-ছাদ' : 'টিনশেড'})`;
+      const lEl = document.getElementById('isoTotalLakhs');
+      if (lEl) lEl.innerText = showPrices ? `৳ ${toBnDigits(lakhs)} লাখ` : 'দাম বন্ধ';
+      const capEl = document.getElementById('isoAreaCaption');
+      if (capEl) capEl.innerText = `আইসোমেট্রিক: ${bnArea} sft × ${bnFloor} তলা`;
+
+      const bBar = document.getElementById('bottomBarTotal');
+      if (bBar) bBar.innerText = showPrices ? '৳ ' + totalCost.toLocaleString('bn-BD') : 'দাম গোপন করা হয়েছে';
+      const mTotal = document.getElementById('modalTotal');
+      if (mTotal) mTotal.innerText = showPrices ? '৳ ' + totalCost.toLocaleString('bn-BD') : 'দাম গোপন (শুধু পরিমাণ)';
+      const mMeta = document.getElementById('modalMetaRight');
+      if (mMeta) mMeta.innerText = `${bnArea} sft × ${bnFloor} তলা\n${cols > 0 ? cols + 'টি কলাম' : 'ইটের দেয়াল'}`;
+
+      // Render Modal Lists
+      const stList = document.getElementById('modalStagesList');
+      if (stList) {
+        stList.innerHTML = stages.map(s => `<div class="flex justify-between py-0.5 border-b border-slate-100 last:border-0"><span class="text-slate-700">${s.title}</span><span class="font-bold text-slate-900">${showPrices ? '৳ ' + s.amount.toLocaleString('bn-BD') : '—'}</span></div>`).join('');
+      }
+      const inList = document.getElementById('modalInstallmentsList');
+      if (inList) {
+        inList.innerHTML = installments.map(s => `<div class="flex justify-between py-0.5"><span class="text-teal-800">${s.title}</span><span class="font-bold text-teal-950">${showPrices ? '৳ ' + s.amount.toLocaleString('bn-BD') : '—'}</span></div>`).join('');
+      }
+      const boqSec = document.getElementById('modalBoqSection');
+      if (boqSec) boqSec.classList.toggle('hidden', !showMaterials);
+      const matList = document.getElementById('modalMaterialsList');
+      if (matList) {
+        matList.innerHTML = materials.map(m => `<div class="flex justify-between py-0.5 border-b border-slate-100 last:border-0"><span class="text-slate-700">${m.name} <b class="text-teal-700">(${m.qty.toLocaleString('bn-BD')} ${m.unit})</b></span><span class="font-bold text-slate-900">${showPrices ? '৳ ' + m.amount.toLocaleString('bn-BD') : m.qty.toLocaleString('bn-BD') + ' ' + m.unit}</span></div>`).join('');
+      }
+
+      renderLiveStructureSvg();
+    }
+
+    function renderLiveStructureSvg() {
+      const r = studioState.lastResult;
+      if (!r) return;
+      let svg = '';
+      if (studioState.previewView === 'grid') {
+        const cols = Math.max(4, r.cols || 8);
+        const nx = Math.max(2, Math.round(Math.sqrt(cols)));
+        const ny = Math.max(2, Math.ceil(cols / nx));
+        let dots = '';
+        for (let i = 0; i < nx; i++) {
+          for (let j = 0; j < ny; j++) {
+            const cx = 30 + (i * 100) / Math.max(1, nx - 1);
+            const cy = 20 + (j * 60) / Math.max(1, ny - 1);
+            dots += `<rect x="${cx - 4}" y="${cy - 4}" width="8" height="8" fill="#BAE6FD" stroke="#0F766E" stroke-width="1"/><rect x="${cx - 2}" y="${cy - 2}" width="4" height="4" fill="#0F766E"/>`;
+          }
+        }
+        svg = `<svg viewBox="0 0 160 100" class="w-full h-full">
+          <rect x="10" y="8" width="140" height="84" fill="#F0FDF4" stroke="#16A34A" stroke-width="1" stroke-dasharray="3 2"/>
+          <rect x="24" y="16" width="112" height="68" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+          ${dots}
+          <text x="80" y="96" font-size="7" text-anchor="middle" fill="#475569">কলাম ও ফুটিং গ্রিড (${r.cols || 8}টি কলাম)</text>
+        </svg>`;
+      } else {
+        const fl = Math.min(r.floors, 8);
+        const floorH = fl > 4 ? 8 : 13;
+        const baseY = 78;
+        let boxes = '';
+        for (let i = 0; i < fl; i++) {
+          const y = baseY - i * floorH;
+          const fillTop = studioState.buildingType === 'tin_semi' && i === fl - 1 ? '#F97316' : studioState.buildingType === 'brick_slab' ? '#FCA5A5' : '#99F6E4';
+          const fillLeft = studioState.buildingType === 'brick_slab' ? '#EF4444' : '#0D9488';
+          const fillRight = studioState.buildingType === 'brick_slab' ? '#B91C1C' : '#0F766E';
+          boxes += `
+            <polygon points="80,${y - floorH} 122,${y - floorH + 14} 80,${y - floorH + 28} 38,${y - floorH + 14}" fill="${fillTop}" fill-opacity="0.7" stroke="#0F172A" stroke-width="0.9"/>
+            <polygon points="38,${y - floorH + 14} 80,${y - floorH + 28} 80,${y + 28} 38,${y + 14}" fill="${fillLeft}" fill-opacity="0.55" stroke="#0F172A" stroke-width="0.9"/>
+            <polygon points="80,${y - floorH + 28} 122,${y - floorH + 14} 122,${y + 14} 80,${y + 28}" fill="${fillRight}" fill-opacity="0.65" stroke="#0F172A" stroke-width="0.9"/>
+          `;
+        }
+        const boundStroke = studioState.includeBoundaryWall ? 'stroke="#EA580C" stroke-width="2"' : 'stroke="#16A34A" stroke-width="1" stroke-dasharray="3 2"';
+        svg = `<svg viewBox="0 0 160 105" class="w-full h-full">
+          <polygon points="80,62 145,84 80,104 15,84" fill="#DCFCE7" fill-opacity="0.55" ${boundStroke}/>
+          ${boxes}
+          <text x="128" y="88" font-size="6.5" fill="#15803D" font-weight="bold">-${r.sideFt}'</text>
+        </svg>`;
+      }
+      const c1 = document.getElementById('liveSvgContainer');
+      const c2 = document.getElementById('modalSvgContainer');
+      if (c1) c1.innerHTML = svg;
+      if (c2) c2.innerHTML = svg;
+    }
+
+    async function downloadExcelBoq() {
+      const r = studioState.lastResult;
+      if (!r) return;
+      if (typeof ExcelJS === 'undefined') {
+        alert('ExcelJS লোড হয়নি। ইন্টারনেট সংযোগ চেক করুন।');
+        return;
+      }
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet('BOQ Estimate');
+      ws.columns = [
+        { header: 'ক্রমিক / আইটেম', key: 'name', width: 28 },
+        { header: 'পরিমাণ', key: 'qty', width: 14 },
+        { header: 'একক', key: 'unit', width: 10 },
+        { header: 'দর (৳)', key: 'rate', width: 14 },
+        { header: 'মোট টাকা (৳)', key: 'total', width: 18 },
+      ];
+      ws.getRow(1).font = { bold: true };
+      r.materials.forEach((m, idx) => {
+        const rowNum = idx + 2;
+        ws.addRow({
+          name: m.name,
+          qty: m.qty,
+          unit: m.unit,
+          rate: r.showPrices ? m.rate : 0,
+          total: r.showPrices ? { formula: `B${rowNum}*D${rowNum}` } : 0,
+        });
+      });
+      const lastRow = r.materials.length + 1;
+      const sumRow = ws.addRow({
+        name: 'মোট মালামাল খরচ',
+        qty: '',
+        unit: '',
+        rate: '',
+        total: r.showPrices ? { formula: `SUM(E2:E${lastRow})` } : 0,
+      });
+      sumRow.font = { bold: true };
+
+      const buf = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `bari-nirman-boq-${r.perFloorArea}sft.xlsx`;
+      a.click();
+    }
+
+    function downloadPdfReport() {
+      const r = studioState.lastResult;
+      if (!r) return;
+      const company = document.getElementById('repCompany')?.value || 'বাড়ি নির্মাণ ক্যালকুলেটর';
+      const client = document.getElementById('repClient')?.value || 'সম্মানিত ক্লায়েন্ট';
+      const footer = document.getElementById('repFooter')?.value || 'প্রস্তুতকৃত: ডিজিটাল প্রাক্কলন রিপোর্ট';
+      const svgHtml = document.getElementById('modalSvgContainer')?.innerHTML || '';
+      const stagesRows = r.stages.map(s => `<tr><td>${s.title}</td><td style="text-align:right">${r.showPrices ? '৳ ' + s.amount.toLocaleString('bn-BD') : '—'}</td></tr>`).join('');
+      const matRows = r.showMaterials ? r.materials.map(m => `<tr><td>${m.name}</td><td>${m.qty.toLocaleString('bn-BD')} ${m.unit}</td><td style="text-align:right">${r.showPrices ? '৳ ' + m.rate : '—'}</td><td style="text-align:right">${r.showPrices ? '৳ ' + m.amount.toLocaleString('bn-BD') : '—'}</td></tr>`).join('') : '';
+
+      const w = window.open('', '_blank');
+      if (!w) { alert('পপআপ ব্লক করা আছে, অনুগ্রহ করে Allow করুন।'); return; }
+      w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>BOQ Report</title>
+        <style>body{font-family:sans-serif;padding:24px;color:#0f172a}h1{margin:0;color:#0f766e}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:6px 10px;font-size:12px}th{background:#f1f5f9;text-align:left}.box{border:1px solid #cbd5e1;padding:12px;border-radius:8px;margin-top:12px}.svgwrap{width:260px;height:150px;margin:10px auto}</style>
+      </head><body>
+        <h1>${company}</h1>
+        <p>ক্লায়েন্ট: <b>${client}</b> | এরিয়া: <b>${r.perFloorArea} sft × ${r.floors} তলা</b></p>
+        <div class="box"><b>মোট অনুমিত বাজেট:</b> ${r.showPrices ? '৳ ' + r.totalCost.toLocaleString('bn-BD') : 'দাম গোপন করা হয়েছে'}</div>
+        <div class="svgwrap">${svgHtml}</div>
+        <h3>ধাপভিত্তিক খরচ</h3><table><tr><th>ধাপ</th><th style="text-align:right">টাকা</th></tr>${stagesRows}</table>
+        ${r.showMaterials ? `<h3>মালামালের তালিকা (BOQ)</h3><table><tr><th>মালামাল</th><th>পরিমাণ</th><th style="text-align:right">দর</th><th style="text-align:right">মোট</th></tr>${matRows}</table>` : ''}
+        <p style="margin-top:24px;font-size:11px;color:#64748b">${footer}</p>
+        <script>window.onload=function(){window.print();}<\/script>
+      </body></html>`);
+      w.document.close();
+    }
+
+    function downloadWordReport() {
+      const r = studioState.lastResult;
+      if (!r) return;
+      const company = document.getElementById('repCompany')?.value || 'বাড়ি নির্মাণ ক্যালকুলেটর';
+      const stagesRows = r.stages.map(s => `<tr><td>${s.title}</td><td>${r.showPrices ? '৳ ' + s.amount.toLocaleString('bn-BD') : '—'}</td></tr>`).join('');
+      const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body>
+        <h2>${company} - বাড়ি নির্মাণ প্রাক্কলন</h2>
+        <p>বিল্ডিং এরিয়া: ${r.perFloorArea} sft × ${r.floors} তলা | মোট বাজেট: ${r.showPrices ? '৳ ' + r.totalCost.toLocaleString('bn-BD') : 'দাম গোপন'}</p>
+        <table border="1" cellspacing="0" cellpadding="6"><tr><th>ধাপ</th><th>খরচ</th></tr>${stagesRows}</table>
+      </body></html>`;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `bari-nirman-estimate-${r.perFloorArea}sft.doc`;
+      a.click();
     }
 
     function updateCalculation() {
-      const inputVal = parseFloat(document.getElementById('calcAreaInput').value) || 0;
-      let sqFt = inputVal;
-      if (calcUnit === 'katha') sqFt = Math.round(inputVal * 720);
-      if (calcUnit === 'decimal') sqFt = Math.round(inputVal * 435.6);
-
-      document.getElementById('calcConvertedBadge').innerText = '= ' + sqFt.toLocaleString('bn-BD') + ' বর্গফুট';
-
-      const baseRate = baseRates[calcQuality];
-      const mult = locMultipliers[calcLoc];
-      const effectiveRate = Math.round(baseRate * mult);
-      const totalBuiltUp = Math.round(sqFt * constructionFloors);
-      const totalCost = Math.round(totalBuiltUp * effectiveRate);
-
-      const minCost = Math.round(totalBuiltUp * 3000);
-      const maxCost = Math.round(totalBuiltUp * 4500);
-
-      const formattedTotal = '৳ ' + totalCost.toLocaleString('bn-BD');
-      document.getElementById('bottomBarTotal').innerText = formattedTotal;
-      document.getElementById('modalTotal').innerText = formattedTotal;
-
-      document.getElementById('mStruct').innerText = '৳ ' + Math.round(totalCost * 0.5).toLocaleString('bn-BD');
-      document.getElementById('mFinish').innerText = '৳ ' + Math.round(totalCost * 0.3).toLocaleString('bn-BD');
-      document.getElementById('mElec').innerText = '৳ ' + Math.round(totalCost * 0.1).toLocaleString('bn-BD');
-      document.getElementById('mPlumb').innerText = '৳ ' + Math.round(totalCost * 0.1).toLocaleString('bn-BD');
-      document.getElementById('mSave').innerText = '৳ ' + Math.round(totalCost * 0.1).toLocaleString('bn-BD');
+      updateDetailedCalculation();
     }
 
     function filterSavedProjects() {
@@ -3426,9 +4002,10 @@
     }
 
     function saveCurrentProjectFromModal() {
-      const area = (typeof equivalentSqFt !== 'undefined' ? equivalentSqFt : 1200);
-      const floors = (typeof currentFloors !== 'undefined' ? currentFloors : 2);
-      const total = (typeof lastTotalCost !== 'undefined' ? lastTotalCost : 8400000);
+      const r = studioState.lastResult;
+      const area = r ? r.perFloorArea : (typeof equivalentSqFt !== 'undefined' ? equivalentSqFt : 966);
+      const floors = r ? r.floors : (typeof currentFloors !== 'undefined' ? currentFloors : 1);
+      const total = r ? r.totalCost : (typeof lastTotalCost !== 'undefined' ? lastTotalCost : 2582000);
       const pName = prompt('প্রজেক্টের নাম লিখুন:', `আমার বাড়ি - ${area} বর্গফুট (${floors} তলা)`);
       if (!pName || !pName.trim()) return;
 
