@@ -3136,69 +3136,95 @@
         const nx = Math.max(2, Math.round(Math.sqrt(cols)));
         const ny = Math.max(2, Math.ceil(cols / nx));
         let dots = '';
+        let placed = 0;
         for (let i = 0; i < nx; i++) {
           for (let j = 0; j < ny; j++) {
+            if (placed >= cols) break;
+            placed++;
             const cx = 30 + (i * 100) / Math.max(1, nx - 1);
             const cy = 20 + (j * 60) / Math.max(1, ny - 1);
             dots += `<rect x="${cx - 4}" y="${cy - 4}" width="8" height="8" fill="#BAE6FD" stroke="#0F766E" stroke-width="1"/><rect x="${cx - 2}" y="${cy - 2}" width="4" height="4" fill="#0F766E"/>`;
           }
         }
+        const unitCnt = Math.max(1, r.flats || 1);
+        const stairX = unitCnt >= 2 ? 72 : 114;
+        const stairSvg = `<rect x="${stairX}" y="20" width="16" height="22" fill="#FEF3C7" stroke="#D97706" stroke-width="0.9"/><line x1="${stairX + 8}" y1="20" x2="${stairX + 8}" y2="42" stroke="#D97706" stroke-width="0.6"/><text x="${stairX + 8}" y="33" font-size="5" text-anchor="middle" fill="#B45309" font-weight="bold">সিঁড়ি</text>`;
+        let balGridSvg = '';
+        const balCnt = Math.min(4, (r.verandas || 0) * unitCnt);
+        for (let b = 0; b < balCnt; b++) {
+          const bx = 30 + (b + 0.5) * (100 / Math.max(1, balCnt)) - 8;
+          balGridSvg += `<rect x="${bx}" y="84" width="16" height="5" fill="#CCFBF1" stroke="#0F766E" stroke-width="0.8"/>`;
+        }
         svg = `<svg viewBox="0 0 160 100" class="w-full h-full">
           <rect x="10" y="8" width="140" height="84" fill="#F0FDF4" stroke="#16A34A" stroke-width="1" stroke-dasharray="3 2"/>
           <rect x="24" y="16" width="112" height="68" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+          ${stairSvg}
+          ${balGridSvg}
           ${dots}
-          <text x="80" y="96" font-size="7" text-anchor="middle" fill="#475569">কলাম ও ফুটিং গ্রিড (${r.cols || 8}টি কলাম)</text>
+          <text x="80" y="97" font-size="6.5" text-anchor="middle" fill="#475569">${cols}টি কলাম · ${unitCnt} ইউনিট · ${r.verandas || 0} বারান্দা</text>
         </svg>`;
       } else {
-        // Architectural Isometric Structural Skeleton (1 to 30 floors)
+        // Architectural Isometric Structural Skeleton (1 to 30 floors) with Exact Columns, Staircase, Units & Balconies
         const fl = Math.min(30, Math.max(1, r.floors));
         const floorH = fl <= 2 ? 18 : fl <= 5 ? 13 : fl <= 10 ? 9 : fl <= 20 ? 6 : 4.2;
         const totalH = fl * floorH;
         const baseY = 92;
-        const topY = baseY - totalH - (studioState.buildingType === 'tin_semi' ? 12 : 0);
+        const topY = baseY - totalH - (studioState.buildingType === 'tin_semi' ? 12 : 8);
         const minY = topY - 18;
         const vbHeight = 116 - minY;
 
-        // Corner coordinates for isometric footprint (center x=80, halfW=40, halfD=14)
+        // Isometric basis helpers: u in [0..1] along N->E (width), v in [0..1] along N->W (depth)
         const cx = 80, hw = 40, hd = 14;
-        const pN = [cx, baseY - hd];
-        const pE = [cx + hw, baseY];
-        const pS = [cx, baseY + hd];
-        const pW = [cx - hw, baseY];
+        const isoPt = (u, v, z = 0) => [
+          cx + (u - v) * hw,
+          (baseY - hd) + (u + v) * hd - z,
+        ];
+        const pN = isoPt(0, 0), pE = isoPt(1, 0), pS = isoPt(1, 1), pW = isoPt(0, 1);
 
-        // Mid-columns on each edge for realistic structural skeleton
-        const pNE = [(pN[0] + pE[0]) / 2, (pN[1] + pE[1]) / 2];
-        const pES = [(pE[0] + pS[0]) / 2, (pE[1] + pS[1]) / 2];
-        const pSW = [(pS[0] + pW[0]) / 2, (pS[1] + pW[1]) / 2];
-        const pWN = [(pW[0] + pN[0]) / 2, (pW[1] + pN[1]) / 2];
-
-        const colPts = [pN, pE, pS, pW, pNE, pES, pSW, pWN];
+        // Dynamic column grid matching exact r.cols
+        const targetCols = Math.max(4, r.cols || 8);
+        const nu = Math.max(2, Math.round(Math.sqrt(targetCols)));
+        const nv = Math.max(2, Math.ceil(targetCols / nu));
+        const colPts = [];
+        for (let iu = 0; iu < nu; iu++) {
+          for (let iv = 0; iv < nv; iv++) {
+            if (colPts.length >= targetCols) break;
+            const u = iu / Math.max(1, nu - 1);
+            const v = iv / Math.max(1, nv - 1);
+            colPts.push({ pt: isoPt(u, v), u, v });
+          }
+        }
 
         // 1. Land & Setback Outline
         const boundStroke = studioState.includeBoundaryWall
           ? 'stroke="#EA580C" stroke-width="1.6"'
           : 'stroke="#16A34A" stroke-width="0.9" stroke-dasharray="3 2"';
 
-        // 2. Foundation Footing Pads + Grade Beam Skeleton
+        // 2. Foundation Footing Pads
         const footingColor = studioState.buildingType === 'brick_slab' ? '#B91C1C' : '#0284C7';
         let footings = '';
-        colPts.forEach(([x, y]) => {
-          footings += `<polygon points="${x},${y + 3} ${x + 4},${y + 4.5} ${x},${y + 6} ${x - 4},${y + 4.5}" fill="${footingColor}" fill-opacity="0.22" stroke="${footingColor}" stroke-width="0.7"/>`;
+        colPts.forEach(({ pt: [x, y] }) => {
+          footings += `<polygon points="${x},${y + 3} ${x + 3.8},${y + 4.4} ${x},${y + 5.8} ${x - 3.8},${y + 4.4}" fill="${footingColor}" fill-opacity="0.24" stroke="${footingColor}" stroke-width="0.65"/>`;
         });
 
         // 3. Vertical Structural Columns (Foundation to Roof)
         const colColor = studioState.buildingType === 'brick_slab' ? '#DC2626' : studioState.buildingType === 'tin_semi' ? '#D97706' : '#0F172A';
         let columnsSvg = '';
-        colPts.forEach(([x, y], idx) => {
-          const isBack = idx === 0 || idx === 4 || idx === 7;
-          const opacity = isBack ? '0.4' : '0.9';
-          const width = idx < 4 ? '1.2' : '0.85';
-          columnsSvg += `<line x1="${x}" y1="${y + 4}" x2="${x}" y2="${y - totalH}" stroke="${colColor}" stroke-width="${width}" stroke-opacity="${opacity}"/>`;
+        colPts.forEach(({ pt: [x, y], u, v }) => {
+          const isBack = u < 0.3 && v < 0.3;
+          const opacity = isBack ? '0.42' : '0.88';
+          const isCorner = (u === 0 || u === 1) && (v === 0 || v === 1);
+          columnsSvg += `<line x1="${x}" y1="${y + 4}" x2="${x}" y2="${y - totalH}" stroke="${colColor}" stroke-width="${isCorner ? '1.15' : '0.8'}" stroke-opacity="${opacity}"/>`;
         });
 
-        // 4. Horizontal Wireframe Floor Slabs & Beams (from Ground to Roof)
+        // 4. Floor Slabs, Unit Dividers, Central Staircase & Protruding Balconies
         const slabStroke = studioState.buildingType === 'brick_slab' ? '#B91C1C' : studioState.buildingType === 'tin_semi' ? '#EA580C' : '#0F766E';
+        const unitCnt = Math.max(1, r.flats || 1);
+        const perUnitBal = Math.max(0, r.verandas || 0);
         let slabsSvg = '';
+        let stairsSvg = '';
+        let balconiesSvg = '';
+
         for (let i = 0; i <= fl; i++) {
           const dy = i * floorH;
           const isRoof = i === fl;
@@ -3206,9 +3232,49 @@
           const fillOp = isRoof ? '0.16' : isGround ? '0.12' : '0.05';
           const sw = isRoof || isGround ? '1.15' : '0.75';
           slabsSvg += `<polygon points="${pN[0]},${pN[1] - dy} ${pE[0]},${pE[1] - dy} ${pS[0]},${pS[1] - dy} ${pW[0]},${pW[1] - dy}" fill="${slabStroke}" fill-opacity="${fillOp}" stroke="${slabStroke}" stroke-width="${sw}"/>`;
+
+          const isParkingFloor = r.groundParking && i === 0;
+          if (!isRoof && !isParkingFloor && unitCnt >= 2) {
+            const d1 = isoPt(0.5, 0, dy), d2 = isoPt(0.5, 1, dy);
+            slabsSvg += `<line x1="${d1[0]}" y1="${d1[1]}" x2="${d2[0]}" y2="${d2[1]}" stroke="#0F766E" stroke-width="0.65" stroke-dasharray="2 1.5"/>`;
+            if (unitCnt >= 3) {
+              const d3 = isoPt(0, 0.5, dy), d4 = isoPt(1, 0.5, dy);
+              slabsSvg += `<line x1="${d3[0]}" y1="${d3[1]}" x2="${d4[0]}" y2="${d4[1]}" stroke="#0F766E" stroke-width="0.65" stroke-dasharray="2 1.5"/>`;
+            }
+          }
+
+          // Central Staircase rising from floor i to i+1
+          if (i < fl) {
+            const su = unitCnt >= 2 ? 0.45 : 0.72;
+            const sv = unitCnt >= 4 ? 0.42 : 0.25;
+            const sBot = isoPt(su, sv + 0.18, dy);
+            const sMid = isoPt(su, sv, dy + floorH * 0.5);
+            const sTop = isoPt(su + 0.1, sv + 0.18, dy + floorH);
+            stairsSvg += `<polyline points="${sBot[0]},${sBot[1]} ${sMid[0]},${sMid[1]} ${sTop[0]},${sTop[1]}" fill="none" stroke="#D97706" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`;
+          }
+
+          // Protruding Isometric Balconies on front-right edge (v = 1)
+          if (i < fl && perUnitBal > 0 && !isParkingFloor && (i < fl - 1 || fl === 1)) {
+            const bSlots = Math.min(4, perUnitBal * unitCnt);
+            for (let b = 0; b < bSlots; b++) {
+              const u0 = 0.1 + (b * 0.8) / bSlots;
+              const u1 = u0 + Math.min(0.22, 0.55 / bSlots);
+              const b1 = isoPt(u0, 1, dy), b2 = isoPt(u1, 1, dy);
+              const b3 = isoPt(u1, 1.18, dy), b4 = isoPt(u0, 1.18, dy);
+              balconiesSvg += `<polygon points="${b1[0]},${b1[1]} ${b2[0]},${b2[1]} ${b3[0]},${b3[1]} ${b4[0]},${b4[1]}" fill="#94A3B8" fill-opacity="0.45" stroke="#0F766E" stroke-width="0.7"/>`;
+              balconiesSvg += `<line x1="${b4[0]}" y1="${b4[1] - 2.5}" x2="${b3[0]}" y2="${b3[1] - 2.5}" stroke="#0F766E" stroke-width="0.7"/>`;
+            }
+          }
         }
 
-        // 5. Tin-shed Pitched Roof Truss Skeleton
+        // Parking indicator on Ground Floor
+        let parkingSvg = '';
+        if (r.groundParking) {
+          const pk = isoPt(0.5, 0.72, 2);
+          parkingSvg = `<text x="${pk[0]}" y="${pk[1]}" font-size="6.5" text-anchor="middle" fill="#0284C7" font-weight="bold">P (পার্কিং)</text>`;
+        }
+
+        // 5. Tin-shed Pitched Roof Truss OR Staircase Mumty
         let roofTrussSvg = '';
         if (studioState.buildingType === 'tin_semi') {
           const rY = totalH + 10;
@@ -3220,6 +3286,18 @@
             <line x1="${pS[0]}" y1="${pS[1] - totalH}" x2="${pRidgeE[0]}" y2="${pRidgeE[1]}" stroke="#EA580C" stroke-width="1"/>
             <line x1="${pE[0]}" y1="${pE[1] - totalH}" x2="${pRidgeE[0]}" y2="${pRidgeE[1]}" stroke="#EA580C" stroke-width="1"/>
             <line x1="${pRidgeW[0]}" y1="${pRidgeW[1]}" x2="${pRidgeE[0]}" y2="${pRidgeE[1]}" stroke="#EA580C" stroke-width="1.3"/>
+          `;
+        } else {
+          const su = unitCnt >= 2 ? 0.45 : 0.72;
+          const sv = unitCnt >= 4 ? 0.42 : 0.25;
+          const m1 = isoPt(su - 0.06, sv, totalH), m2 = isoPt(su + 0.12, sv, totalH);
+          const m3 = isoPt(su + 0.12, sv + 0.18, totalH), m4 = isoPt(su - 0.06, sv + 0.18, totalH);
+          const mh = 7;
+          roofTrussSvg = `
+            <polygon points="${m1[0]},${m1[1] - mh} ${m2[0]},${m2[1] - mh} ${m3[0]},${m3[1] - mh} ${m4[0]},${m4[1] - mh}" fill="#FDE68A" fill-opacity="0.55" stroke="#D97706" stroke-width="0.7"/>
+            <line x1="${m3[0]}" y1="${m3[1]}" x2="${m3[0]}" y2="${m3[1] - mh}" stroke="#D97706" stroke-width="0.7"/>
+            <line x1="${m4[0]}" y1="${m4[1]}" x2="${m4[0]}" y2="${m4[1] - mh}" stroke="#D97706" stroke-width="0.7"/>
+            <line x1="${m2[0]}" y1="${m2[1]}" x2="${m2[0]}" y2="${m2[1] - mh}" stroke="#D97706" stroke-width="0.7"/>
           `;
         }
 
@@ -3240,6 +3318,9 @@
           ${footings}
           ${columnsSvg}
           ${slabsSvg}
+          ${balconiesSvg}
+          ${stairsSvg}
+          ${parkingSvg}
           ${roofTrussSvg}
           ${dimSvg}
         </svg>`;
