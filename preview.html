@@ -577,11 +577,6 @@
                   <button type="button" onclick="setSoilCondition('medium')" id="soil-medium" class="py-1 px-1 rounded-full text-[9px] font-bold border border-teal-700 bg-teal-700 text-white text-center truncate">মাঝারি</button>
                   <button type="button" onclick="setSoilCondition('soft')" id="soil-soft" class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">নরম / ভরাট</button>
                 </div>
-                <div>
-                  <label class="block text-[9px] font-bold text-slate-600 mb-0.5">SPT N-মান (জানা থাকলে; না জানলে ফাঁকা)</label>
-                  <input id="inpSptN" type="number" placeholder="৮ থেকে ২০, যেমন ১২" oninput="updateDetailedCalculation()"
-                    class="w-full bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900" />
-                </div>
               </div>
 
               <div>
@@ -2893,10 +2888,10 @@
           });
         }
 
-        // Visible Balconies / Verandas protruding on each floor (skip ground floor if parking)
+        // Visible Balconies / Verandas protruding on EVERY residential floor up to the top floor
         const perUnitBal = Math.max(0, r.verandas || 0);
-        if (perUnitBal > 0 && !isGroundParkingFloor && (i < fl - 1 || fl === 1)) {
-          const balY = i * floorH + 0.08;
+        if (perUnitBal > 0 && !isGroundParkingFloor) {
+          const balY = i * floorH + floorH - 0.06;
           const balMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.75 });
           const railMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.5 });
           const frontSlots = unitCount >= 4 ? Math.min(4, perUnitBal * 2) : Math.min(4, perUnitBal * unitCount);
@@ -3091,8 +3086,7 @@
       const basementCount = studioState.buildingType === 'rcc' ? (studioState.basementCount || 0) : 0;
       const futureFloors = numOrNull('ovFutureFloors') ?? 0;
       const designFloors = floors + futureFloors + basementCount;
-      const sptN = numOrNull('inpSptN');
-      const effectiveSoil = sptN !== null ? (sptN < 8 ? 'soft' : sptN <= 20 ? 'medium' : 'hard') : studioState.soilCondition;
+      const effectiveSoil = studioState.soilCondition;
       const soilMult = effectiveSoil === 'hard' ? 0.9 : effectiveSoil === 'soft' ? 1.25 : 1.0;
 
       let effectiveFoundation = studioState.foundationType;
@@ -3168,8 +3162,9 @@
       const structureCost = Math.round((cementBags * 0.4 * rCement + rodKg * 0.72 * rRod + khoaCft * 0.65 * rKhoa + sylhetCft * 0.5 * rSylhet + shutterCost + civilLab * 0.42) * (0.85 + 0.15 * colSizeFactor) * (1 + futureFloors * 0.05));
       const masonryCost = Math.round(bricksPcs * rBrick + cementBags * 0.35 * rCement + sylhetCft * 0.5 * rSylhet + localCft * 0.65 * rLocal + civilLab * 0.36);
 
-      const totalDoors = flats * floors;
-      const totalToilets = toilets * flats * floors;
+      const resFloors = studioState.groundParking && floors > 1 ? floors - 1 : floors;
+      const totalDoors = flats * resFloors;
+      const totalToilets = toilets * flats * resFloors;
       const doorFactor = Math.max(0.2, doorPct / 2.5);
       const winFactor = Math.max(0.2, winPct / 2.5);
       const totalRoomDoors = Math.round((beds + kitchens + Math.max(0, drawDin - 1)) * totalDoors * doorFactor);
@@ -3234,12 +3229,14 @@
         totalCost, lakhs, crores, stages, materials, installments, showPrices, showMaterials
       };
 
-      // Auto-save current draft inputs in localStorage so user inputs persist
+      // Auto-save ALL current draft inputs in localStorage so user inputs persist across reloads
       try {
         localStorage.setItem('homexbd_calc_draft_v1', JSON.stringify({
           unit: studioState.unit,
           buildingType: studioState.buildingType,
           inputMode: studioState.inputMode,
+          landShape: studioState.landShape,
+          farRule: studioState.farRule,
           floors,
           landLen: document.getElementById('inpLandLen')?.value,
           landWid: document.getElementById('inpLandWid')?.value,
@@ -3251,8 +3248,33 @@
           kitchen: document.getElementById('inpKitchen')?.value,
           veranda: document.getElementById('inpVeranda')?.value,
           columns: document.getElementById('inpColumns')?.value,
+          withRoofSlab: studioState.withRoofSlab,
           groundParking: studioState.groundParking,
+          basementCount: studioState.basementCount,
+          includeLift: studioState.includeLift,
+          soilCondition: studioState.soilCondition,
+          foundationType: studioState.foundationType,
+          includeBoundaryWall: studioState.includeBoundaryWall,
           quality: studioState.quality,
+          ovColSpan: document.getElementById('ovColSpan')?.value,
+          ovFootingSize: document.getElementById('ovFootingSize')?.value,
+          ovFutureFloors: document.getElementById('ovFutureFloors')?.value,
+          ovColA: document.getElementById('ovColA')?.value,
+          ovColB: document.getElementById('ovColB')?.value,
+          ovMatThick: document.getElementById('ovMatThick')?.value,
+          ovPileCount: document.getElementById('ovPileCount')?.value,
+          ovPileLen: document.getElementById('ovPileLen')?.value,
+          ovPileRate: document.getElementById('ovPileRate')?.value,
+          ovFloorH: document.getElementById('ovFloorH')?.value,
+          ovDoorPct: document.getElementById('ovDoorPct')?.value,
+          ovWinPct: document.getElementById('ovWinPct')?.value,
+          ovSlabIn: document.getElementById('ovSlabIn')?.value,
+          incTank: document.getElementById('incTank')?.checked,
+          incElec: document.getElementById('incElec')?.checked,
+          incPlumb: document.getElementById('incPlumb')?.checked,
+          incTubewell: document.getElementById('incTubewell')?.checked,
+          incOutside: document.getElementById('incOutside')?.checked,
+          incDesign: document.getElementById('incDesign')?.checked,
         }));
       } catch (e) {}
 
@@ -3455,14 +3477,15 @@
             stairsSvg += `<polyline points="${sBot[0]},${sBot[1]} ${sMid[0]},${sMid[1]} ${sTop[0]},${sTop[1]}" fill="none" stroke="#D97706" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`;
           }
 
-          // Protruding Isometric Balconies on front-right edge (v = 1)
-          if (i < fl && perUnitBal > 0 && !isParkingFloor && (i < fl - 1 || fl === 1)) {
+          // Protruding Isometric Balconies on front-right edge (v = 1) up to the top floor
+          if (i < fl && perUnitBal > 0 && !isParkingFloor) {
+            const balDy = dy + floorH;
             const bSlots = Math.min(4, perUnitBal * unitCnt);
             for (let b = 0; b < bSlots; b++) {
               const u0 = 0.1 + (b * 0.8) / bSlots;
               const u1 = u0 + Math.min(0.22, 0.55 / bSlots);
-              const b1 = isoPt(u0, 1, dy), b2 = isoPt(u1, 1, dy);
-              const b3 = isoPt(u1, 1.18, dy), b4 = isoPt(u0, 1.18, dy);
+              const b1 = isoPt(u0, 1, balDy), b2 = isoPt(u1, 1, balDy);
+              const b3 = isoPt(u1, 1.18, balDy), b4 = isoPt(u0, 1.18, balDy);
               balconiesSvg += `<polygon points="${b1[0]},${b1[1]} ${b2[0]},${b2[1]} ${b3[0]},${b3[1]} ${b4[0]},${b4[1]}" fill="#94A3B8" fill-opacity="0.45" stroke="#0F766E" stroke-width="0.7"/>`;
               balconiesSvg += `<line x1="${b4[0]}" y1="${b4[1] - 2.5}" x2="${b3[0]}" y2="${b3[1] - 2.5}" stroke="#0F766E" stroke-width="0.7"/>`;
             }
@@ -4880,8 +4903,22 @@
         if (d.buildingType) setBuildingType(d.buildingType);
         if (d.inputMode) setInputMode(d.inputMode);
         if (d.flatsPerFloor !== undefined) setFlatsPerFloor(d.flatsPerFloor);
+        if (d.landShape) setLandShape(d.landShape);
+        if (d.farRule) setFarRule(d.farRule);
+        if (d.withRoofSlab !== undefined) setWithRoof(Boolean(d.withRoofSlab));
         if (d.groundParking !== undefined) setGroundParking(Boolean(d.groundParking));
+        if (d.basementCount !== undefined) setBasementCount(Number(d.basementCount) || 0);
+        if (d.includeLift !== undefined) setIncludeLift(Boolean(d.includeLift));
+        if (d.soilCondition) setSoilCondition(d.soilCondition);
+        if (d.foundationType) setFoundationType(d.foundationType);
+        if (d.includeBoundaryWall !== undefined) setBoundaryWall(Boolean(d.includeBoundaryWall));
         if (d.quality) setQuality(d.quality);
+        ['ovColSpan', 'ovFootingSize', 'ovFutureFloors', 'ovColA', 'ovColB', 'ovMatThick', 'ovPileCount', 'ovPileLen', 'ovPileRate', 'ovFloorH', 'ovDoorPct', 'ovWinPct', 'ovSlabIn'].forEach(k => {
+          if (d[k] !== undefined && document.getElementById(k)) document.getElementById(k).value = d[k];
+        });
+        ['incTank', 'incElec', 'incPlumb', 'incTubewell', 'incOutside', 'incDesign'].forEach(k => {
+          if (d[k] !== undefined && document.getElementById(k)) document.getElementById(k).checked = Boolean(d[k]);
+        });
       } catch (e) {}
     }
 
