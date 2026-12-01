@@ -2822,12 +2822,12 @@
       } else {
         // Architectural Isometric Structural Skeleton (1 to 30 floors)
         const fl = Math.min(30, Math.max(1, r.floors));
-        const floorH = fl <= 3 ? 16 : fl <= 6 ? 12 : fl <= 12 ? 8 : fl <= 20 ? 5.5 : 4;
+        const floorH = fl <= 2 ? 18 : fl <= 5 ? 13 : fl <= 10 ? 9 : fl <= 20 ? 6 : 4.2;
         const totalH = fl * floorH;
         const baseY = 92;
-        const topY = baseY - totalH;
-        const minY = Math.min(0, topY - 22);
-        const vbHeight = 114 - minY;
+        const topY = baseY - totalH - (studioState.buildingType === 'tin_semi' ? 12 : 0);
+        const minY = topY - 18;
+        const vbHeight = 116 - minY;
 
         // Corner coordinates for isometric footprint (center x=80, halfW=40, halfD=14)
         const cx = 80, hw = 40, hd = 14;
