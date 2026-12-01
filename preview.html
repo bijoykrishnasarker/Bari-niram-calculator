@@ -657,66 +657,8 @@
         </div>
 
         <div class="flex-1 p-4 space-y-3.5 overflow-y-auto no-scrollbar" id="savedProjectsList">
-          <div class="saved-item bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-            <div class="flex justify-between items-start">
-              <div>
-                <h3 class="text-sm font-extrabold text-slate-900 item-name">গ্রামের ডুপ্লেক্স বাড়ি - ২ তলা</h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">০৩ নভেম্বর, ২০২৪</p>
-              </div>
-              <button onclick="deleteSavedItem(this)" class="text-slate-400 hover:text-red-500 text-sm p-1">🗑️</button>
-            </div>
-            <div class="flex gap-2 flex-wrap">
-              <span
-                class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg">১৮০০
-                বর্গফুট</span>
-              <span
-                class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg">২
-                তলা নির্মাণ</span>
-              <span
-                class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg">Standard</span>
-            </div>
-            <div class="h-px bg-slate-100"></div>
-            <div class="flex justify-between items-center">
-              <div>
-                <div class="text-[10px] text-slate-500">মোট খরচ</div>
-                <div class="text-base font-black text-slate-900 mt-0.5">৳ ৪৭,৯২,৮০০</div>
-              </div>
-              <button onclick="showProjectDetail('গ্রামের ডুপ্লেক্স বাড়ি - ২ তলা', '৳ ৪৭,৯২,৮০০')"
-                class="bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-extrabold text-xs py-2 px-3.5 rounded-xl transition">
-                বিস্তারিত দেখুন —
-              </button>
-            </div>
-          </div>
-
-          <div class="saved-item bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-            <div class="flex justify-between items-start">
-              <div>
-                <h3 class="text-sm font-extrabold text-slate-900 item-name">ঢাকা প্লট - ৫ তলা ফাউন্ডেশন</h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">০২ নভেম্বর, ২০২৪</p>
-              </div>
-              <button onclick="deleteSavedItem(this)" class="text-slate-400 hover:text-red-500 text-sm p-1">🗑️</button>
-            </div>
-            <div class="flex gap-2 flex-wrap">
-              <span
-                class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg">১২৫০
-                বর্গফুট</span>
-              <span
-                class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg">৩
-                তলা নির্মাণ</span>
-              <span
-                class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg">Luxury</span>
-            </div>
-            <div class="h-px bg-slate-100"></div>
-            <div class="flex justify-between items-center">
-              <div>
-                <div class="text-[10px] text-slate-500">মোট খরচ</div>
-                <div class="text-base font-black text-slate-900 mt-0.5">৳ ১,৩৫,৩১,৭৮০</div>
-              </div>
-              <button onclick="showProjectDetail('ঢাকা প্লট - ৫ তলা ফাউন্ডেশন', '৳ ১,৩৫,৩১,৭৮০')"
-                class="bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-extrabold text-xs py-2 px-3.5 rounded-xl transition">
-                বিস্তারিত দেখুন —
-              </button>
-            </div>
+          <div class="text-center py-10 text-xs text-slate-400 font-bold">
+            এখনো কোনো প্রজেক্ট সেভ করা হয়নি।
           </div>
         </div>
       </div>
@@ -2664,9 +2606,19 @@
         const wW = new THREE.Mesh(new THREE.BoxGeometry(bt, bh, pD), wallMat); wW.position.set(-pW / 2, bh / 2, 0); group.add(wW);
       }
 
-      // Column Positions (Perimeter + Interior Grid)
-      const colGridX = [-bW / 2 + 0.22, 0, bW / 2 - 0.22];
-      const colGridZ = [-bD / 2 + 0.22, 0, bD / 2 - 0.22];
+      // Dynamic Column Positions matching exact r.cols count
+      const targetCols = Math.max(4, r.cols || 8);
+      const nx = Math.max(2, Math.round(Math.sqrt(targetCols * (bW / bD))));
+      const nz = Math.max(2, Math.ceil(targetCols / nx));
+      const colPositions = [];
+      for (let ix = 0; ix < nx; ix++) {
+        for (let iz = 0; iz < nz; iz++) {
+          if (colPositions.length >= targetCols) break;
+          const cx = -bW / 2 + 0.22 + (ix * (bW - 0.44)) / Math.max(1, nx - 1);
+          const cz = -bD / 2 + 0.22 + (iz * (bD - 0.44)) / Math.max(1, nz - 1);
+          colPositions.push([cx, cz]);
+        }
+      }
       const colMat = new THREE.MeshStandardMaterial({
         color: studioState.buildingType === 'brick_slab' ? 0xb45309 : 0x475569,
         roughness: 0.75,
@@ -2674,17 +2626,13 @@
       });
       const footMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 });
 
-      colGridX.forEach(cx => {
-        colGridZ.forEach(cz => {
-          // Footing pad
-          const fMesh = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.22, 0.95), footMat);
-          fMesh.position.set(cx, 0.11, cz);
-          group.add(fMesh);
-          // Pillar / Column rising from footing to top slab
-          const cMesh = new THREE.Mesh(new THREE.BoxGeometry(0.36, totalH, 0.36), colMat);
-          cMesh.position.set(cx, totalH / 2, cz);
-          group.add(cMesh);
-        });
+      colPositions.forEach(([cx, cz]) => {
+        const fMesh = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.22, 0.85), footMat);
+        fMesh.position.set(cx, 0.11, cz);
+        group.add(fMesh);
+        const cMesh = new THREE.Mesh(new THREE.BoxGeometry(0.32, totalH, 0.32), colMat);
+        cMesh.position.set(cx, totalH / 2, cz);
+        group.add(cMesh);
       });
 
       // Floor Slabs & Tie/Floor Beams (Bare Structural Concrete)
@@ -2724,6 +2672,34 @@
         const bBack = new THREE.Mesh(new THREE.BoxGeometry(bW, 0.24, 0.22), beamMat); bBack.position.set(0, yTop - 0.18, -bD / 2 + 0.22); group.add(bBack);
         const bLeft = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, bD), beamMat); bLeft.position.set(-bW / 2 + 0.22, yTop - 0.18, 0); group.add(bLeft);
         const bRight = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, bD), beamMat); bRight.position.set(bW / 2 - 0.22, yTop - 0.18, 0); group.add(bRight);
+
+        // Flat / Unit Partition Beams on Slab
+        const unitCount = Math.max(1, r.flats || 1);
+        for (let uIdx = 1; uIdx < unitCount; uIdx++) {
+          const ux = -bW / 2 + (uIdx * bW) / unitCount;
+          const partBeam = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.2, bD - 0.3), beamMat);
+          partBeam.position.set(ux, yTop - 0.12, 0);
+          group.add(partBeam);
+        }
+
+        // Visible Balconies / Verandas protruding on each floor (if verandas > 0)
+        const totalBalconies = Math.min(8, (r.verandas || 0) * unitCount);
+        if (totalBalconies > 0 && (i < fl - 1 || fl === 1)) {
+          const balY = i * floorH + 0.08;
+          const balMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.75 });
+          const railMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.5 });
+          const balW = Math.min(2.2, (bW * 0.75) / Math.max(1, totalBalconies));
+          for (let bIdx = 0; bIdx < totalBalconies; bIdx++) {
+            const bx = -bW / 2 + (bW / (totalBalconies + 1)) * (bIdx + 1);
+            const bz = bD / 2 + 0.55;
+            const balSlab = new THREE.Mesh(new THREE.BoxGeometry(balW, 0.14, 0.95), balMat);
+            balSlab.position.set(bx, balY, bz);
+            group.add(balSlab);
+            const balRail = new THREE.Mesh(new THREE.BoxGeometry(balW, 0.55, 0.06), railMat);
+            balRail.position.set(bx, balY + 0.32, bz + 0.44);
+            group.add(balRail);
+          }
+        }
 
         if (three3dStyle === 'solid') {
           const isParking = fl >= 5 && i === 0 && studioState.buildingType === 'rcc';
@@ -2972,8 +2948,31 @@
       ];
 
       studioState.lastResult = {
-        perFloorArea, totalBuiltUp, floors, landL, landW, frontFt, backFt, sideFt, cols, totalCost, lakhs, stages, materials, installments, showPrices, showMaterials
+        perFloorArea, totalBuiltUp, floors, landL, landW, frontFt, backFt, sideFt,
+        flats, beds, toilets, drawDin, kitchens, verandas, cols,
+        totalCost, lakhs, stages, materials, installments, showPrices, showMaterials
       };
+
+      // Auto-save current draft inputs in localStorage so user inputs persist
+      try {
+        localStorage.setItem('homexbd_calc_draft_v1', JSON.stringify({
+          unit: studioState.unit,
+          buildingType: studioState.buildingType,
+          inputMode: studioState.inputMode,
+          floors,
+          landLen: document.getElementById('inpLandLen')?.value,
+          landWid: document.getElementById('inpLandWid')?.value,
+          houseArea: document.getElementById('inpHouseArea')?.value,
+          flatsPerFloor: studioState.flatsPerFloor,
+          bedrooms: document.getElementById('inpBedrooms')?.value,
+          toilets: document.getElementById('inpToilets')?.value,
+          drawDin: document.getElementById('inpDrawDin')?.value,
+          kitchen: document.getElementById('inpKitchen')?.value,
+          veranda: document.getElementById('inpVeranda')?.value,
+          columns: document.getElementById('inpColumns')?.value,
+          quality: studioState.quality,
+        }));
+      } catch (e) {}
 
       // Update UI Summaries
       const bnFloor = floors.toLocaleString('bn-BD');
@@ -2994,7 +2993,7 @@
       const mTotal = document.getElementById('modalTotal');
       if (mTotal) mTotal.innerText = showPrices ? '৳ ' + totalCost.toLocaleString('bn-BD') : 'দাম গোপন (শুধু পরিমাণ)';
       const mMeta = document.getElementById('modalMetaRight');
-      if (mMeta) mMeta.innerText = `${bnArea} sft × ${bnFloor} তলা\n${cols > 0 ? cols + 'টি কলাম' : 'ইটের দেয়াল'}`;
+      if (mMeta) mMeta.innerText = `${bnArea} sft × ${bnFloor} তলা\n${flats} ফ্ল্যাট · ${beds} বেড · ${verandas} বারান্দা · ${cols > 0 ? cols + ' কলাম' : 'ইট-দেয়াল'}`;
 
       // Render Modal Lists
       const stList = document.getElementById('modalStagesList');
@@ -4372,13 +4371,80 @@
       alert('🚪 সফলভাবে লগআউট করা হয়েছে।');
     }
 
+    var savedProjects = [];
+
+    function renderSavedProjects() {
+      const listEl = document.getElementById('savedProjectsList');
+      if (!listEl) return;
+      if (!Array.isArray(savedProjects) || savedProjects.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-10 text-xs text-slate-400 font-bold">এখনো কোনো প্রজেক্ট সেভ করা হয়নি। ক্যালকুলেটরে হিসাব করে "💾 প্রজেক্ট সেভ করুন" চাপুন।</div>`;
+        return;
+      }
+      listEl.innerHTML = savedProjects.map(p => `
+        <div class="saved-item bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2.5">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-900 item-name">${p.name}</h3>
+              <p class="text-[10px] text-slate-400 mt-0.5">${p.date || ''}</p>
+            </div>
+            <button onclick="deleteSavedProject('${p.id}')" class="text-slate-400 hover:text-red-500 text-sm p-1">🗑️</button>
+          </div>
+          <div class="flex gap-1.5 flex-wrap">
+            <span class="text-[10px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-lg">${Number(p.floorAreaSqFt || 0).toLocaleString('bn-BD')} sft</span>
+            <span class="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg">${Number(p.floors || 1).toLocaleString('bn-BD')} তলা</span>
+            ${p.planSummary ? `<span class="text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-lg">${p.planSummary}</span>` : ''}
+          </div>
+          <div class="h-px bg-slate-100"></div>
+          <div class="flex justify-between items-center">
+            <div>
+              <div class="text-[9.5px] text-slate-500">মোট খরচ</div>
+              <div class="text-sm font-black text-slate-900 mt-0.5">৳ ${Number(p.totalCost || 0).toLocaleString('bn-BD')}</div>
+            </div>
+            <button onclick="openSavedProjectDetail('${p.id}')"
+              class="bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-extrabold text-[11px] py-1.5 px-3 rounded-xl transition">
+              বিস্তারিত দেখুন →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openSavedProjectDetail(id) {
+      const p = savedProjects.find(item => item.id === id);
+      if (!p) return;
+      if (p.result) {
+        studioState.lastResult = p.result;
+        const mTotal = document.getElementById('modalTotal');
+        if (mTotal) mTotal.innerText = '৳ ' + Number(p.result.totalCost || 0).toLocaleString('bn-BD');
+        const stList = document.getElementById('modalStagesList');
+        if (stList && Array.isArray(p.result.stages)) {
+          stList.innerHTML = p.result.stages.map(s => `<div class="flex justify-between py-0.5 border-b border-slate-100 last:border-0"><span class="text-slate-700">${s.title}</span><span class="font-bold text-slate-900">৳ ${s.amount.toLocaleString('bn-BD')}</span></div>`).join('');
+        }
+        const inList = document.getElementById('modalInstallmentsList');
+        if (inList && Array.isArray(p.result.installments)) {
+          inList.innerHTML = p.result.installments.map(s => `<div class="flex justify-between py-0.5"><span class="text-teal-800">${s.title}</span><span class="font-bold text-teal-950">৳ ${s.amount.toLocaleString('bn-BD')}</span></div>`).join('');
+        }
+        const matList = document.getElementById('modalMaterialsList');
+        if (matList && Array.isArray(p.result.materials)) {
+          matList.innerHTML = p.result.materials.map(m => `<div class="flex justify-between py-0.5 border-b border-slate-100 last:border-0"><span class="text-slate-700">${m.name} <b class="text-teal-700">(${m.qty.toLocaleString('bn-BD')} ${m.unit})</b></span><span class="font-bold text-slate-900">৳ ${m.amount.toLocaleString('bn-BD')}</span></div>`).join('');
+        }
+        renderLiveStructureSvg();
+      }
+      document.getElementById('detailModalProjectTitle').innerText = p.name;
+      openDetailModal();
+    }
+
     function saveCurrentProjectFromModal() {
       const r = studioState.lastResult;
-      const area = r ? r.perFloorArea : (typeof equivalentSqFt !== 'undefined' ? equivalentSqFt : 966);
-      const floors = r ? r.floors : (typeof currentFloors !== 'undefined' ? currentFloors : 1);
-      const total = r ? r.totalCost : (typeof lastTotalCost !== 'undefined' ? lastTotalCost : 2582000);
+      const area = r ? r.perFloorArea : 966;
+      const floors = r ? r.floors : 1;
+      const total = r ? r.totalCost : 2582000;
       const pName = prompt('প্রজেক্টের নাম লিখুন:', `আমার বাড়ি - ${area} বর্গফুট (${floors} তলা)`);
       if (!pName || !pName.trim()) return;
+
+      const planSummary = r
+        ? `${r.flats} ফ্ল্যাট · ${r.beds} বেড · ${r.toilets} টয়লেট · ${r.kitchens} রান্নাঘর · ${r.verandas} বারান্দা · ${r.cols} কলাম`
+        : '';
 
       const newProj = {
         id: 'proj-' + Date.now(),
@@ -4386,16 +4452,11 @@
         date: new Date().toLocaleDateString('bn-BD', { day: '2-digit', month: 'long', year: 'numeric' }),
         floorAreaSqFt: area,
         floors: floors,
-        quality: (typeof currentType !== 'undefined' && currentType === 'economy' ? 'Economy' : typeof currentType !== 'undefined' && currentType === 'premium' ? 'Luxury' : 'Standard'),
-        location: (typeof currentLocation !== 'undefined' ? currentLocation : 'other'),
+        planSummary,
+        quality: studioState.quality,
+        buildingType: studioState.buildingType,
         totalCost: total,
-        breakdown: {
-          structure: Math.round(total * 0.5),
-          finishing: Math.round(total * 0.3),
-          electrical: Math.round(total * 0.1),
-          plumbing: Math.round(total * 0.1),
-          potentialSavings: Math.round(total * 0.1)
-        }
+        result: r ? JSON.parse(JSON.stringify(r)) : null,
       };
 
       savedProjects.unshift(newProj);
@@ -4413,18 +4474,37 @@
       renderSavedProjects();
     }
 
+    function restoreCalcDraft() {
+      try {
+        const raw = localStorage.getItem('homexbd_calc_draft_v1');
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.landLen) document.getElementById('inpLandLen').value = d.landLen;
+        if (d.landWid) document.getElementById('inpLandWid').value = d.landWid;
+        if (d.houseArea) document.getElementById('inpHouseArea').value = d.houseArea;
+        if (d.floors) document.getElementById('inpFloors').value = d.floors;
+        if (d.bedrooms !== undefined) document.getElementById('inpBedrooms').value = d.bedrooms;
+        if (d.toilets !== undefined) document.getElementById('inpToilets').value = d.toilets;
+        if (d.drawDin !== undefined) document.getElementById('inpDrawDin').value = d.drawDin;
+        if (d.kitchen !== undefined) document.getElementById('inpKitchen').value = d.kitchen;
+        if (d.veranda !== undefined) document.getElementById('inpVeranda').value = d.veranda;
+        if (d.columns !== undefined) document.getElementById('inpColumns').value = d.columns;
+        if (d.buildingType) setBuildingType(d.buildingType);
+        if (d.inputMode) setInputMode(d.inputMode);
+        if (d.flatsPerFloor !== undefined) setFlatsPerFloor(d.flatsPerFloor);
+        if (d.quality) setQuality(d.quality);
+      } catch (e) {}
+    }
+
     applyAdminRates();
+    restoreCalcDraft();
     updateCalculation();
     updateServiceLockBadges();
-    if (localStorage.getItem('homexbd_saved_projects_v2')) {
-      try {
-        const stored = JSON.parse(localStorage.getItem('homexbd_saved_projects_v2'));
-        if (Array.isArray(stored) && stored.length > 0) {
-          savedProjects = stored;
-          renderSavedProjects();
-        }
-      } catch (e) { }
-    }
+    try {
+      const stored = JSON.parse(localStorage.getItem('homexbd_saved_projects_v2') || '[]');
+      if (Array.isArray(stored)) savedProjects = stored;
+    } catch (e) { savedProjects = []; }
+    renderSavedProjects();
 
     // Auto-detect view for current logged in user
     if (currentUserEmail) {
