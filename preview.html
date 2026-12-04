@@ -549,11 +549,11 @@
               </div>
 
               <div>
-                <div class="text-[10px] font-extrabold text-slate-800 mb-1">বেজমেন্ট (মাটির নিচে তলা)</div>
-                <div class="grid grid-cols-3 gap-1">
-                  <button type="button" onclick="setBasementCount(0)" id="base-0" class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-teal-700 bg-teal-700 text-white text-center">বেজমেন্ট নেই</button>
-                  <button type="button" onclick="setBasementCount(1)" id="base-1" class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">১ বেজমেন্ট</button>
-                  <button type="button" onclick="setBasementCount(2)" id="base-2" class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">২ বেজমেন্ট</button>
+                <div class="text-[10px] font-extrabold text-slate-800 mb-1">বেজমেন্ট (মাটির নিচে তলা, ০–১০)</div>
+                <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1">
+                  <button type="button" onclick="changeBasement(-1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-700 font-extrabold text-sm hover:bg-slate-100 flex items-center justify-center">−</button>
+                  <span id="baseVal" class="text-[11px] font-extrabold text-slate-800">০ (নেই)</span>
+                  <button type="button" onclick="changeBasement(1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-700 font-extrabold text-sm hover:bg-slate-100 flex items-center justify-center">+</button>
                 </div>
               </div>
 
@@ -2582,13 +2582,19 @@
       updateDetailedCalculation();
     }
 
+    function changeBasement(delta) {
+      setBasementCount((studioState.basementCount || 0) + delta);
+    }
+
     function setBasementCount(cnt) {
-      if (cnt > 0 && studioState.buildingType !== 'rcc') {
+      const n = Math.max(0, Math.min(10, Math.round(Number(cnt) || 0)));
+      if (n > 0 && studioState.buildingType !== 'rcc') {
         alert('ইটের দেয়াল বা টিনশেডে বেজমেন্ট হয় না। বেজমেন্টের জন্য RCC বাড়ি বেছে নিন।');
         return;
       }
-      studioState.basementCount = cnt;
-      [0, 1, 2].forEach(k => pillActive(document.getElementById('base-' + k), k === cnt));
+      studioState.basementCount = n;
+      const el = document.getElementById('baseVal');
+      if (el) el.textContent = n === 0 ? '০ (নেই)' : `${toBnDigits(n)} টি বেজমেন্ট`;
       updateDetailedCalculation();
     }
 
