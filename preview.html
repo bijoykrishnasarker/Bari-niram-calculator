@@ -686,6 +686,10 @@
                   <div><label class="text-slate-500 font-bold">ইলেক. মাল</label><input id="ovElecMat" type="number" placeholder="১৩৫" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                   <div><label class="text-slate-500 font-bold">প্লাম্ব. মাল</label><input id="ovPlumbMat" type="number" placeholder="১১০" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                   <div><label class="text-slate-500 font-bold">প্রতি লিফট ৳</label><input id="rate-lift" type="number" placeholder="1800000" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">মেঝে টাইলস (sft)</label><input id="ovFloorTilesSft" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">দেয়াল টাইলস (sft)</label><input id="ovWallTilesSft" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">থাই জানালা (sft)</label><input id="ovThaiSft" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">গ্রিল (sft)</label><input id="ovGrillSft" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                 </div>
               </div>
 
@@ -3186,8 +3190,8 @@
       const sylhetCft = Math.round(totalBuiltUp * 0.75 * structFactor * (0.7 + 0.3 * slabThickFactor));
       const localCft = Math.round(totalBuiltUp * 1.15 * heightFactor);
       const khoaCft = Math.round(totalBuiltUp * 1.1 * structFactor * slabMult * (0.65 + 0.35 * slabThickFactor));
-      const fTilesSft = Math.round((totalBuiltUp * (studioState.buildingType === 'tin_semi' ? 0.45 : 0.82)) + verandas * flats * floors * 25);
-      const wTilesSft = Math.round(toilets * flats * floors * 115 + kitchens * flats * floors * 65 + flats * floors * 30);
+      const fTilesSft = numOrNull('ovFloorTilesSft') ?? Math.round((totalBuiltUp * (studioState.buildingType === 'tin_semi' ? 0.45 : 0.82)) + verandas * flats * floors * 25);
+      const wTilesSft = numOrNull('ovWallTilesSft') ?? Math.round(toilets * flats * floors * 115 + kitchens * flats * floors * 65 + flats * floors * 30);
       const paintSft = Math.round(totalBuiltUp * (studioState.buildingType === 'tin_semi' ? 1.2 : 2.6) * heightFactor);
 
       const civilLab = (numOrNull('ovCivilLab') ?? Math.round((studioState.buildingType === 'rcc' ? 290 : studioState.buildingType === 'brick_slab' ? 220 : 130) * qMult)) * totalBuiltUp;
@@ -3213,8 +3217,9 @@
       const totalDoors = flats * resFloors;
       const totalToilets = toilets * flats * resFloors;
       const totalRoomDoors = Math.round((beds + kitchens + Math.max(0, drawDin - 1)) * totalDoors);
-      const winSft = Math.round(beds * totalDoors * winAreaEach + drawDin * totalDoors * (winAreaEach * 1.15) + verandas * totalDoors * (winAreaEach * 0.65));
-      const doorsWinCost = Math.round((totalDoors * (numOrNull('rate-mdoor') ?? Math.round(35000 * qMult)) + totalRoomDoors * (numOrNull('rate-rdoor') ?? Math.round(14000 * qMult)) + totalToilets * (numOrNull('rate-tdoor') ?? Math.round(6500 * qMult))) * doorFactor + winSft * (numOrNull('rate-window') ?? Math.round(550 * qMult)) + (winSft + verandas * totalDoors * 22) * (numOrNull('rate-grill') ?? 280));
+      const winSft = numOrNull('ovThaiSft') ?? Math.round(beds * totalDoors * winAreaEach + drawDin * totalDoors * (winAreaEach * 1.15) + verandas * totalDoors * (winAreaEach * 0.65));
+      const grillSft = numOrNull('ovGrillSft') ?? (winSft + verandas * totalDoors * 22);
+      const doorsWinCost = Math.round((totalDoors * (numOrNull('rate-mdoor') ?? Math.round(35000 * qMult)) + totalRoomDoors * (numOrNull('rate-rdoor') ?? Math.round(14000 * qMult)) + totalToilets * (numOrNull('rate-tdoor') ?? Math.round(6500 * qMult))) * doorFactor + winSft * (numOrNull('rate-window') ?? Math.round(550 * qMult)) + grillSft * (numOrNull('rate-grill') ?? 280));
       const tilesCost = fTilesSft * rFTiles + wTilesSft * rWTiles + (studioState.groundParking ? perFloorArea * 120 : 0);
 
       const elecMat = numOrNull('ovElecMat') ?? Math.round(135 * qMult);
@@ -3316,6 +3321,10 @@
           ovWinH: document.getElementById('ovWinH')?.value,
           ovWinW: document.getElementById('ovWinW')?.value,
           ovSlabIn: document.getElementById('ovSlabIn')?.value,
+          ovFloorTilesSft: document.getElementById('ovFloorTilesSft')?.value,
+          ovWallTilesSft: document.getElementById('ovWallTilesSft')?.value,
+          ovThaiSft: document.getElementById('ovThaiSft')?.value,
+          ovGrillSft: document.getElementById('ovGrillSft')?.value,
           incTank: document.getElementById('incTank')?.checked,
           incElec: document.getElementById('incElec')?.checked,
           incPlumb: document.getElementById('incPlumb')?.checked,
@@ -4960,7 +4969,7 @@
         if (d.foundationType) setFoundationType(d.foundationType);
         if (d.includeBoundaryWall !== undefined) setBoundaryWall(Boolean(d.includeBoundaryWall));
         if (d.quality) setQuality(d.quality);
-        ['ovColSpan', 'ovFootingSize', 'ovFutureFloors', 'ovColA', 'ovColB', 'ovMatThick', 'ovPileCount', 'ovPileLen', 'ovPileRate', 'ovFloorH', 'ovDoorH', 'ovDoorW', 'ovWinH', 'ovWinW', 'ovSlabIn'].forEach(k => {
+        ['ovColSpan', 'ovFootingSize', 'ovFutureFloors', 'ovColA', 'ovColB', 'ovMatThick', 'ovPileCount', 'ovPileLen', 'ovPileRate', 'ovFloorH', 'ovDoorH', 'ovDoorW', 'ovWinH', 'ovWinW', 'ovSlabIn', 'ovFloorTilesSft', 'ovWallTilesSft', 'ovThaiSft', 'ovGrillSft'].forEach(k => {
           if (d[k] !== undefined && document.getElementById(k)) document.getElementById(k).value = d[k];
         });
         ['incTank', 'incElec', 'incPlumb', 'incTubewell', 'incOutside', 'incDesign'].forEach(k => {
