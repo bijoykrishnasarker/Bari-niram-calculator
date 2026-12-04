@@ -11,7 +11,9 @@ import {
 } from '@homexbd/shared';
 import { useMemo, useState } from 'react';
 import {
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -262,9 +264,15 @@ export function CalculatorScreen({
       </View>
 
       {/* 2. SCROLLABLE STEP FORM */}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
+      >
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
       >
         {/* ================= STEP 1: LAND & STRUCTURE ================= */}
         {step === 1 && (
@@ -772,6 +780,7 @@ export function CalculatorScreen({
           </View>
         )}
       </ScrollView>
+      </KeyboardAvoidingView>
 
       {/* 3. PERSISTENT BOTTOM BUDGET BAR (Matching Screenshot) */}
       {result && (
