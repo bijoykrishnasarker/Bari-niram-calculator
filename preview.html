@@ -671,8 +671,10 @@
                 <div class="text-[10px] font-extrabold text-slate-800">ডিটেইল মাপ ও লেবার (ফাঁকা = অটো)</div>
                 <div class="grid grid-cols-3 gap-1.5 text-[9px]">
                   <div><label class="text-slate-500 font-bold">উচ্চতা (ft)</label><input id="ovFloorH" type="number" placeholder="9" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">দরজা %</label><input id="ovDoorPct" type="number" step="0.5" placeholder="2.5" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">জানালা %</label><input id="ovWinPct" type="number" step="0.5" placeholder="2.5" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">দরজার উচ্চতা (ft)</label><input id="ovDoorH" type="number" step="0.5" placeholder="7" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">দরজার প্রস্থ (ft)</label><input id="ovDoorW" type="number" step="0.1" placeholder="3.3" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">জানালার উচ্চতা (ft)</label><input id="ovWinH" type="number" step="0.5" placeholder="4.5" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
+                  <div><label class="text-slate-500 font-bold">জানালার প্রস্থ (ft)</label><input id="ovWinW" type="number" step="0.5" placeholder="5" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                   <div><label class="text-slate-500 font-bold">ছাদ পুরুত্ব (in)</label><input id="ovSlabIn" type="number" placeholder="5" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                   <div><label class="text-slate-500 font-bold">সামনে ছাড়</label><input id="ovFront" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                   <div><label class="text-slate-500 font-bold">পেছনে ছাড়</label><input id="ovBack" type="number" placeholder="অটো" oninput="updateDetailedCalculation()" class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
@@ -3131,9 +3133,15 @@
       const rodKg = studioState.buildingType === 'tin_semi'
         ? Math.round(totalBuiltUp * 0.6)
         : Math.round(totalBuiltUp * (studioState.buildingType === 'rcc' ? 4.2 : 2.1) * slabMult * (0.6 + 0.4 * slabThickFactor) * (0.8 + 0.2 * colFactor));
-      const doorPct = numOrNull('ovDoorPct') ?? 2.5;
-      const winPct = numOrNull('ovWinPct') ?? 2.5;
-      const openFactor = (100 - Math.min(40, doorPct + winPct)) / 95;
+      const doorH = numOrNull('ovDoorH') ?? 7;
+      const doorW = numOrNull('ovDoorW') ?? 3.3;
+      const winH = numOrNull('ovWinH') ?? 4.5;
+      const winW = numOrNull('ovWinW') ?? 5;
+      const doorAreaEach = Math.max(4, doorH * doorW);
+      const winAreaEach = Math.max(2, winH * winW);
+      const doorFactor = Math.max(0.3, doorAreaEach / 23.1);
+      const winFactor = Math.max(0.3, winAreaEach / 22.5);
+      const openFactor = Math.max(0.65, 1 - ((doorFactor + winFactor) * 0.025));
       const bricksPcs = studioState.buildingType === 'tin_semi'
         ? Math.round(totalBuiltUp * 6 * heightFactor * openFactor)
         : Math.round((totalBuiltUp * 14 * heightFactor + (drawDin + kitchens) * flats * floors * 350) * openFactor);
@@ -3166,11 +3174,9 @@
       const resFloors = studioState.groundParking && floors > 1 ? floors - 1 : floors;
       const totalDoors = flats * resFloors;
       const totalToilets = toilets * flats * resFloors;
-      const doorFactor = Math.max(0.2, doorPct / 2.5);
-      const winFactor = Math.max(0.2, winPct / 2.5);
-      const totalRoomDoors = Math.round((beds + kitchens + Math.max(0, drawDin - 1)) * totalDoors * doorFactor);
-      const winSft = Math.round((beds * totalDoors * 24 + drawDin * totalDoors * 28 + verandas * totalDoors * 16) * winFactor);
-      const doorsWinCost = Math.round(totalDoors * (numOrNull('rate-mdoor') ?? Math.round(35000 * qMult)) + totalRoomDoors * (numOrNull('rate-rdoor') ?? Math.round(14000 * qMult)) + totalToilets * (numOrNull('rate-tdoor') ?? Math.round(6500 * qMult)) + winSft * (numOrNull('rate-window') ?? Math.round(550 * qMult)) + (winSft + verandas * totalDoors * 22) * (numOrNull('rate-grill') ?? 280));
+      const totalRoomDoors = Math.round((beds + kitchens + Math.max(0, drawDin - 1)) * totalDoors);
+      const winSft = Math.round(beds * totalDoors * winAreaEach + drawDin * totalDoors * (winAreaEach * 1.15) + verandas * totalDoors * (winAreaEach * 0.65));
+      const doorsWinCost = Math.round((totalDoors * (numOrNull('rate-mdoor') ?? Math.round(35000 * qMult)) + totalRoomDoors * (numOrNull('rate-rdoor') ?? Math.round(14000 * qMult)) + totalToilets * (numOrNull('rate-tdoor') ?? Math.round(6500 * qMult))) * doorFactor + winSft * (numOrNull('rate-window') ?? Math.round(550 * qMult)) + (winSft + verandas * totalDoors * 22) * (numOrNull('rate-grill') ?? 280));
       const tilesCost = fTilesSft * rFTiles + wTilesSft * rWTiles + (studioState.groundParking ? perFloorArea * 120 : 0);
 
       const elecMat = numOrNull('ovElecMat') ?? Math.round(135 * qMult);
@@ -3267,8 +3273,10 @@
           ovPileLen: document.getElementById('ovPileLen')?.value,
           ovPileRate: document.getElementById('ovPileRate')?.value,
           ovFloorH: document.getElementById('ovFloorH')?.value,
-          ovDoorPct: document.getElementById('ovDoorPct')?.value,
-          ovWinPct: document.getElementById('ovWinPct')?.value,
+          ovDoorH: document.getElementById('ovDoorH')?.value,
+          ovDoorW: document.getElementById('ovDoorW')?.value,
+          ovWinH: document.getElementById('ovWinH')?.value,
+          ovWinW: document.getElementById('ovWinW')?.value,
           ovSlabIn: document.getElementById('ovSlabIn')?.value,
           incTank: document.getElementById('incTank')?.checked,
           incElec: document.getElementById('incElec')?.checked,
@@ -4914,7 +4922,7 @@
         if (d.foundationType) setFoundationType(d.foundationType);
         if (d.includeBoundaryWall !== undefined) setBoundaryWall(Boolean(d.includeBoundaryWall));
         if (d.quality) setQuality(d.quality);
-        ['ovColSpan', 'ovFootingSize', 'ovFutureFloors', 'ovColA', 'ovColB', 'ovMatThick', 'ovPileCount', 'ovPileLen', 'ovPileRate', 'ovFloorH', 'ovDoorPct', 'ovWinPct', 'ovSlabIn'].forEach(k => {
+        ['ovColSpan', 'ovFootingSize', 'ovFutureFloors', 'ovColA', 'ovColB', 'ovMatThick', 'ovPileCount', 'ovPileLen', 'ovPileRate', 'ovFloorH', 'ovDoorH', 'ovDoorW', 'ovWinH', 'ovWinW', 'ovSlabIn'].forEach(k => {
           if (d[k] !== undefined && document.getElementById(k)) document.getElementById(k).value = d[k];
         });
         ['incTank', 'incElec', 'incPlumb', 'incTubewell', 'incOutside', 'incDesign'].forEach(k => {
