@@ -645,7 +645,9 @@
       justify-content: space-between;
       gap: 8px;
       border-bottom: 1px solid var(--hairline);
-      transition: background 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.22s var(--ease), background 0.22s ease, box-shadow 0.22s ease;
     }
 
     #homeTab .matrix-cell:nth-child(odd) {
@@ -653,7 +655,18 @@
     }
 
     #homeTab .matrix-cell:hover {
-      background: #FBF8F1;
+      background: #FFFBF2;
+      box-shadow: inset 0 0 0 1.5px rgba(186, 126, 55, 0.48), 0 8px 18px rgba(17, 36, 31, 0.08);
+      transform: translateY(-2px);
+      z-index: 2;
+    }
+
+    #homeTab .matrix-cell:hover .matrix-name {
+      color: #9A5F1C;
+    }
+
+    #homeTab .matrix-cell:active {
+      transform: scale(0.98);
     }
 
     #homeTab .matrix-top {
@@ -1690,7 +1703,7 @@
 
             <div class="rate-matrix">
               <div class="rate-matrix-grid">
-                <button class="matrix-cell" type="button" onclick="switchTab('calculator'); setStudioStep(3);">
+                <button class="matrix-cell" type="button" onclick="openMaterialQuickCalc('cement')">
                   <div class="matrix-top">
                     <span class="matrix-name">সিমেন্ট</span>
                     <span class="matrix-grade">পিসিসি / ওপিসি</span>
@@ -1701,7 +1714,7 @@
                   </div>
                 </button>
 
-                <button class="matrix-cell" type="button" onclick="switchTab('calculator'); setStudioStep(3);">
+                <button class="matrix-cell" type="button" onclick="openMaterialQuickCalc('rod')">
                   <div class="matrix-top">
                     <span class="matrix-name">রড (৫০০ডব্লিউ)</span>
                     <span class="matrix-grade">স্ট্যান্ডার্ড গ্রেড</span>
@@ -1712,7 +1725,7 @@
                   </div>
                 </button>
 
-                <button class="matrix-cell" type="button" onclick="switchTab('calculator'); setStudioStep(3);">
+                <button class="matrix-cell" type="button" onclick="openMaterialQuickCalc('brick')">
                   <div class="matrix-top">
                     <span class="matrix-name">১ নং ইট</span>
                     <span class="matrix-grade">পিকেট / অটো</span>
@@ -1723,7 +1736,7 @@
                   </div>
                 </button>
 
-                <button class="matrix-cell" type="button" onclick="switchTab('calculator'); setStudioStep(3);">
+                <button class="matrix-cell" type="button" onclick="openMaterialQuickCalc('sand')">
                   <div class="matrix-top">
                     <span class="matrix-name">মোটা বালু</span>
                     <span class="matrix-grade">ঢালাই মানের</span>
@@ -3044,6 +3057,51 @@
       </button>
     </div>
 
+    <!-- Quick Material Rate & Cost Calculator Modal -->
+    <div id="materialQuickCalcModal"
+      class="hidden absolute inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-5">
+      <div class="bg-white rounded-3xl p-5 w-full max-w-sm shadow-2xl space-y-4">
+        <div class="flex justify-between items-center">
+          <div>
+            <div class="text-[10px] font-bold text-amber-700 uppercase tracking-wider">আজকের বাজারদর ও হিসাব</div>
+            <h3 id="mqcTitle" class="text-base font-extrabold text-[#0F172A]">সিমেন্ট (পিসিসি / ওপিসি)</h3>
+          </div>
+          <button type="button" onclick="closeMaterialQuickCalc()"
+            class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="mqcQtyLabel" class="block text-[11px] font-bold text-slate-700 mb-1">পরিমাণ (ব্যাগ)</label>
+            <input id="mqcQtyInput" type="number" min="0" value="50" oninput="calcMaterialQuickTotal()"
+              class="w-full bg-slate-50 border-2 border-slate-200 focus:border-amber-600 rounded-xl px-3 py-2 text-sm font-black text-[#0F172A] outline-none" />
+          </div>
+          <div>
+            <label id="mqcRateLabel" class="block text-[11px] font-bold text-slate-700 mb-1">দর (৳/ব্যাগ)</label>
+            <input id="mqcRateInput" type="number" min="0" value="550" oninput="calcMaterialQuickTotal()"
+              class="w-full bg-slate-50 border-2 border-slate-200 focus:border-amber-600 rounded-xl px-3 py-2 text-sm font-black text-[#0F172A] outline-none" />
+          </div>
+        </div>
+
+        <div class="bg-[#FFF9ED] border border-amber-200 rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] font-bold text-amber-900">মোট আনুমানিক খরচ</div>
+          <div id="mqcTotalText" class="text-xl font-black text-[#0F172A]">৳ ২৭,৫০০</div>
+          <div id="mqcHintText" class="text-[10px] text-slate-500">দর পরিবর্তন করে ক্যালকুলেটরেও সেট করতে পারবেন।</div>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="applyMaterialQuickRate()"
+            class="flex-1 bg-[#10231E] hover:bg-[#1A362F] text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition cursor-pointer">
+            এই দর সেট করুন ✓
+          </button>
+          <button type="button" onclick="closeMaterialQuickCalc(); switchTab('calculator'); setStudioStep(3);"
+            class="bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-xs py-2.5 px-3 rounded-xl transition cursor-pointer">
+            পূর্ণ তালিকা →
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Quick Brick Calculator Modal (Same to same as uploaded screenshot) -->
     <div id="miniBrickModal"
       class="hidden absolute inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-5">
@@ -4308,6 +4366,68 @@
           calculateQuickPaint();
         }
       }
+    }
+
+    let activeQuickMaterial = 'cement';
+    const quickMaterialMeta = {
+      cement: { title: 'সিমেন্ট (পিসিসি / ওপিসি)', unit: 'ব্যাগ', defaultQty: 50, rateId: 'rate-cement', homeId: 'homeRateCement', adminKey: 'cement' },
+      rod:    { title: 'রড ৫০০ডব্লিউ (স্ট্যান্ডার্ড গ্রেড)', unit: 'টন', defaultQty: 2, rateId: 'rate-rod', homeId: 'homeRateRod', adminKey: 'rod', isTon: true },
+      brick:  { title: '১ নং ইট (পিকেট / অটো)', unit: 'পিস', defaultQty: 5000, rateId: 'rate-brick', homeId: 'homeRateBrick', adminKey: 'brick' },
+      sand:   { title: 'মোটা বালু (ঢালাই মানের)', unit: 'সিএফটি', defaultQty: 200, rateId: 'rate-sylhet', homeId: 'homeRateSand', adminKey: 'sand' },
+    };
+
+    function openMaterialQuickCalc(matKey) {
+      const meta = quickMaterialMeta[matKey] || quickMaterialMeta.cement;
+      activeQuickMaterial = matKey;
+      const adminR = getAdminRates();
+      let currentRate = Number(adminR[meta.adminKey]) || 0;
+      const calcRateEl = document.getElementById(meta.rateId);
+      if (calcRateEl && calcRateEl.value) {
+        const v = Number(calcRateEl.value);
+        if (v > 0) currentRate = meta.isTon ? v * 1000 : v;
+      }
+      if (!currentRate) {
+        currentRate = matKey === 'cement' ? 550 : matKey === 'rod' ? 95000 : matKey === 'brick' ? 12 : 58;
+      }
+      document.getElementById('mqcTitle').innerText = meta.title;
+      document.getElementById('mqcQtyLabel').innerText = 'পরিমাণ (' + meta.unit + ')';
+      document.getElementById('mqcRateLabel').innerText = 'দর (৳/' + meta.unit + ')';
+      document.getElementById('mqcQtyInput').value = meta.defaultQty;
+      document.getElementById('mqcRateInput').value = currentRate;
+      document.getElementById('mqcHintText').innerText = meta.isTon
+        ? '১ টন = ১,০০০ কেজি (প্রতি কেজি প্রায় ৳' + Math.round(currentRate / 1000).toLocaleString('bn-BD') + ')'
+        : 'দর পরিবর্তন করে ক্যালকুলেটরেও সেট করতে পারবেন।';
+      calcMaterialQuickTotal();
+      document.getElementById('materialQuickCalcModal')?.classList.remove('hidden');
+    }
+
+    function closeMaterialQuickCalc() {
+      document.getElementById('materialQuickCalcModal')?.classList.add('hidden');
+    }
+
+    function calcMaterialQuickTotal() {
+      const qty = Math.max(0, Number(document.getElementById('mqcQtyInput')?.value) || 0);
+      const rate = Math.max(0, Number(document.getElementById('mqcRateInput')?.value) || 0);
+      const total = Math.round(qty * rate);
+      const el = document.getElementById('mqcTotalText');
+      if (el) el.innerText = '৳ ' + total.toLocaleString('bn-BD');
+    }
+
+    function applyMaterialQuickRate() {
+      const meta = quickMaterialMeta[activeQuickMaterial] || quickMaterialMeta.cement;
+      const rate = Math.max(0, Number(document.getElementById('mqcRateInput')?.value) || 0);
+      if (rate <= 0) return;
+      const calcRateEl = document.getElementById(meta.rateId);
+      if (calcRateEl) calcRateEl.value = meta.isTon ? Math.round(rate / 1000) : rate;
+      const homeEl = document.getElementById(meta.homeId);
+      if (homeEl) homeEl.innerHTML = '<span class="matrix-tk">৳</span><strong>' + rate.toLocaleString('bn-BD') + '</strong>';
+      try {
+        const r = getAdminRates();
+        r[meta.adminKey] = rate;
+        localStorage.setItem('homexbd_admin_rates', JSON.stringify(r));
+      } catch (e) {}
+      if (typeof updateDetailedCalculation === 'function') updateDetailedCalculation();
+      closeMaterialQuickCalc();
     }
 
     function closeMiniBrickModal() {
