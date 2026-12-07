@@ -5,6 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>বাড়ি নির্মাণ ক্যালকুলেটর</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230F172A' stroke='%23F59E0B' stroke-width='2.5'/%3E%3Cpath d='M12 12V8h3v2' stroke='%23EA580C' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M7 17L20 6l13 11' stroke='%23F59E0B' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='11' y='15' width='18' height='19' rx='4' stroke='%23FFFFFF' stroke-width='2' fill='%231E293B'/%3E%3Crect x='14' y='18' width='12' height='4.5' rx='1' fill='%23F59E0B'/%3E%3Ccircle cx='15.5' cy='26' r='1.2' fill='%23FFFFFF'/%3E%3Ccircle cx='20' cy='26' r='1.2' fill='%23FFFFFF'/%3E%3Ccircle cx='24.5' cy='26' r='1.2' fill='%23FFFFFF'/%3E%3Ccircle cx='15.5' cy='30' r='1.2' fill='%23FFFFFF'/%3E%3Ccircle cx='20' cy='30' r='1.2' fill='%23FFFFFF'/%3E%3Ccircle cx='24.5' cy='30' r='1.2' fill='%23EA580C'/%3E%3C/svg%3E">
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -35,6 +38,945 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* === NETLIFY ARCHITECTURAL HOME UI (SCOPED TO #homeTab) === */
+    :root {
+  /* 60% Calm Daylight Architectural Canvas */
+  --limestone: #F6F2EA;
+  --limestone-deep: #EEE8DC;
+  --ivory: #FFFFFF;
+  --ivory-warm: #FCF9F4;
+  --parchment: #EFE8D9;
+
+  /* 30% Deep Obsidian-Forest Anchor */
+  --obs-950: #07110E;
+  --obs-900: #091411;
+  --obs-850: #0E201B;
+  --obs-800: #142D26;
+  --obs-700: #1E4238;
+
+  /* 10% Crafted Burnished Brass & Champagne */
+  --gold-200: #F4D8AA;
+  --gold-300: #E8C082;
+  --gold-400: #D79F56;
+  --gold-500: #BA7E37;
+  --gold-600: #966122;
+  --terracotta: #B25E3D;
+
+  /* Ink & Precision Hairlines */
+  --ink-900: #121A18;
+  --ink-700: #394642;
+  --ink-500: #68746F;
+  --ink-400: #8D9793;
+
+  --hairline: #E5DDD0;
+  --hairline-warm: #DCD1BE;
+  --hairline-gold: rgba(232, 192, 130, 0.24);
+
+  /* Elevation */
+  --shadow-card: 0 3px 12px rgba(10, 22, 18, 0.042), 0 1px 2px rgba(10, 22, 18, 0.024);
+  --shadow-hover: 0 12px 26px rgba(10, 22, 18, 0.085), 0 2px 6px rgba(10, 22, 18, 0.04);
+  --shadow-cta: 0 10px 24px rgba(186, 126, 55, 0.36), inset 0 1px 0 rgba(255, 246, 228, 0.55);
+  --shadow-dock: 0 16px 36px rgba(7, 17, 14, 0.34), 0 4px 12px rgba(7, 17, 14, 0.16);
+
+  /* Typography & Motion */
+  --font-display: 'Noto Serif Bengali', Georgia, serif;
+  --font-ui: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+#homeTab { font-family: "Hind Siliguri", system-ui, sans-serif; background: #091411; }
+#homeTab .hero-stage { padding-top: 20px; min-height: 390px; }
+#homeTab .finale-reveal { height: 24px; }
+/* ==========================================================================
+   1. FULL-BLEED ANIMATED ARCHITECTURAL TWILIGHT HERO STAGE
+   ========================================================================== */#homeTab .hero-stage {
+  position: relative;
+  padding: 10px 20px 54px;
+  background: linear-gradient(164deg, #091411 0%, #10231E 54%, #091613 100%);
+  color: #F7F3EB;
+  overflow: hidden;
+}
+#homeTab /* Tactile Architectural Grain Overlay */
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.036'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+#homeTab .hero-cursor-glow {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    240px circle at var(--glow-x, 78%) var(--glow-y, 28%),
+    rgba(232, 192, 130, 0.16) 0%,
+    rgba(215, 159, 86, 0.05) 45%,
+    transparent 74%
+  );
+  transition: opacity 0.4s ease;
+  will-change: background;
+}
+#homeTab .hero-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+#homeTab .hero-architecture {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+#homeTab .parallax-layer {
+  will-change: transform;
+}
+#homeTab .crane-pendulum {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+#homeTab /* --- Choreographed Hero SVG Motion --- */
+.compass-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: compassSpin 48s linear infinite;
+}
+#homeTab .draw-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawStroke 1.15s var(--ease) forwards;
+}
+#homeTab .draw-1 { animation-delay: 0.05s; }
+#homeTab .draw-2 { animation-delay: 0.24s; }
+#homeTab .draw-3 { animation-delay: 0.46s; }
+#homeTab .draw-4 { animation-delay: 0.72s; }
+#homeTab .arch-volume {
+  opacity: 0;
+  animation: fadeInSoft 1.05s 0.72s var(--ease) forwards;
+}
+#homeTab .arch-windows {
+  opacity: 0;
+  animation:
+    windowBloomIn 0.95s 1.12s var(--ease) forwards,
+    twilightBreath 6s 2.15s ease-in-out infinite;
+}
+#homeTab .draft-node {
+  opacity: 0;
+  animation: nodeGlow 3.6s ease-in-out infinite;
+}
+#homeTab .draft-node--a { animation-delay: 1.0s; }
+#homeTab .draft-node--b { animation-delay: 1.5s; }
+#homeTab .draft-node--c { animation-delay: 2.0s; }
+#homeTab /* Silent Luxury Brand Header */
+.hero-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+#homeTab .brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#homeTab .brand-emblem {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(232, 192, 130, 0.28);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+}
+#homeTab .brand-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #FCF8F0;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+#homeTab .hero-profile-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(232, 192, 130, 0.26);
+  backdrop-filter: blur(10px);
+  color: var(--gold-200);
+  display: grid;
+  place-items: center;
+  transition: transform 0.22s var(--ease), background 0.2s ease, border-color 0.2s ease;
+}
+#homeTab .hero-profile-btn:hover {
+  background: rgba(232, 192, 130, 0.16);
+  border-color: rgba(232, 192, 130, 0.45);
+  transform: translateY(-1px);
+}
+#homeTab /* Focused Hero Content */
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+#homeTab .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gold-300);
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+#homeTab .eyebrow-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--gold-400);
+  transform: rotate(45deg);
+  border-radius: 1px;
+  box-shadow: 0 0 10px rgba(215, 159, 86, 0.8);
+}
+#homeTab .hero-headline {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #FCF9F2;
+  letter-spacing: -0.01em;
+  max-width: 245px;
+  margin-bottom: 10px;
+}
+#homeTab .hero-headline span {
+  background: linear-gradient(96deg, #F7DFB6 0%, #DA9E50 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#homeTab .hero-subtitle {
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.56;
+  color: rgba(242, 236, 224, 0.78);
+  max-width: 268px;
+  margin-bottom: 22px;
+}
+#homeTab /* Sculpted Metallic Brushed-Gold CTA Button with Periodic Sheen */
+.hero-cta {
+  position: relative;
+  width: 100%;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #E2AE67 0%, #BF8138 100%);
+  color: #091411;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-cta);
+  transition: transform 0.24s var(--ease), filter 0.24s ease, box-shadow 0.24s ease;
+}
+#homeTab .hero-cta:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(186, 126, 55, 0.44), inset 0 1px 0 rgba(255, 248, 232, 0.62);
+}
+#homeTab .hero-cta:active {
+  transform: scale(0.985);
+}
+#homeTab .cta-sheen {
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 52%;
+  height: 100%;
+  background: linear-gradient(108deg, transparent 0%, rgba(255, 249, 236, 0.42) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  animation: ctaSheen 5.5s 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+#homeTab .cta-label, #homeTab .cta-arrow {
+  position: relative;
+  z-index: 1;
+}
+#homeTab .cta-arrow {
+  display: inline-flex;
+  transition: transform 0.24s var(--ease);
+}
+#homeTab .hero-cta:hover .cta-arrow {
+  transform: translateX(3px);
+}
+#homeTab .hero-pillars {
+  width: 100%;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(232, 192, 130, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#homeTab .hero-pillars span {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(238, 230, 214, 0.72);
+  white-space: nowrap;
+}
+#homeTab .hero-pillars i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(215, 159, 86, 0.6);
+  flex-shrink: 0;
+}
+#homeTab /* Editorial Stagger */
+.stagger-1 { animation: fadeLift 0.55s 0.10s var(--ease) both; }
+#homeTab .stagger-2 { animation: fadeLift 0.55s 0.18s var(--ease) both; }
+#homeTab .stagger-3 { animation: fadeLift 0.55s 0.26s var(--ease) both; }
+#homeTab .stagger-4 { animation: fadeLift 0.55s 0.34s var(--ease) both; }
+#homeTab .stagger-5 { animation: fadeLift 0.55s 0.42s var(--ease) both; }
+#homeTab /* ==========================================================================
+   2. SCULPTED OVERLAPPING WARM ALABASTER SHEET + LIVE CONSTRUCTION BACKDROP
+   ========================================================================== */
+
+.ivory-sheet {
+  position: relative;
+  z-index: 5;
+  margin-top: -26px;
+  border-radius: 30px 30px 0 0;
+  background: linear-gradient(180deg, #F6F2EA 0%, #F2ECE0 62%, #EFE8D9 100%);
+  box-shadow: 0 -14px 34px rgba(5, 12, 10, 0.24);
+  padding: 24px 18px 94px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  overflow: clip;
+}
+#homeTab /* Sticky Zero-Height Wrapper Keeping Full-Page Construction Canvas Pinned */
+.construction-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 0;
+  margin: -24px -18px -26px;
+  overflow: visible;
+  pointer-events: none;
+}
+#homeTab .construction-stage {
+  position: relative;
+  width: 100%;
+  height: min(792px, calc(100vh - 106px));
+  min-height: 520px;
+  border-radius: 30px 30px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#homeTab .construction-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#homeTab .scroll-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  will-change: stroke-dashoffset;
+}
+#homeTab /* Clean Hairline Architectural Elevation Scroll Track */
+.elevation-meter {
+  position: absolute;
+  top: 30px;
+  right: 5px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.72;
+}
+#homeTab .elevation-track {
+  position: relative;
+  width: 2.5px;
+  height: 86px;
+  border-radius: 999px;
+  background: rgba(20, 45, 38, 0.14);
+  overflow: hidden;
+}
+#homeTab .elevation-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold-400) 0%, var(--obs-800) 100%);
+  will-change: height;
+}
+#homeTab .sheet-section {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#homeTab .section-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+}
+#homeTab .section-heading {
+  font-family: var(--font-display);
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--ink-900);
+  line-height: 1.28;
+}
+#homeTab .text-action {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold-600);
+  transition: color 0.2s ease;
+}
+#homeTab .text-action:hover {
+  color: var(--obs-800);
+}
+#homeTab .nationwide-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+#homeTab .pulse-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #2C7A5B;
+  box-shadow: 0 0 0 3px rgba(44, 122, 91, 0.16);
+}
+#homeTab /* ==========================================================================
+   A. SWISS-EDITORIAL NATIONWIDE MARKET RATES MATRIX
+   ========================================================================== */
+
+.rate-matrix {
+  position: relative;
+  background: rgba(255, 253, 249, 0.68);
+  backdrop-filter: blur(4.5px) saturate(1.1);
+  -webkit-backdrop-filter: blur(4.5px) saturate(1.1);
+  border: 1px solid rgba(220, 210, 192, 0.88);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  overflow: hidden;
+}
+#homeTab /* Fine Brushed-Gold Top Accent Hairline */
+.rate-matrix::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, rgba(186, 126, 55, 0.15) 0%, rgba(186, 126, 55, 0.58) 50%, rgba(186, 126, 55, 0.15) 100%);
+  pointer-events: none;
+}
+#homeTab .rate-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+#homeTab .matrix-cell {
+  text-align: left;
+  padding: 15px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--hairline);
+  transition: background 0.2s ease;
+}
+#homeTab .matrix-cell:nth-child(odd) {
+  border-right: 1px solid var(--hairline);
+}
+#homeTab .matrix-cell:hover {
+  background: #FBF8F1;
+}
+#homeTab .matrix-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+#homeTab .matrix-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-900);
+  line-height: 1.28;
+}
+#homeTab .matrix-grade {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-400);
+}
+#homeTab .matrix-price {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5px;
+  font-variant-numeric: tabular-nums;
+}
+#homeTab .matrix-tk {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gold-600);
+}
+#homeTab .matrix-price strong {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--obs-850);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+#homeTab .matrix-price small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-500);
+  margin-left: 1px;
+}
+#homeTab .matrix-footer {
+  width: 100%;
+  padding: 11px 16px;
+  background: rgba(252, 249, 244, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-500);
+  transition: background 0.2s ease;
+}
+#homeTab .matrix-footer:hover {
+  background: #F5EFE4;
+}
+#homeTab .matrix-more {
+  font-weight: 700;
+  color: var(--obs-800);
+}
+#homeTab /* ==========================================================================
+   B. ASYMMETRIC ARCHITECTURAL BENTO CALCULATORS
+   ========================================================================== */
+
+.bento-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+#homeTab .bento-feature {
+  width: 100%;
+  text-align: left;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(252, 249, 242, 0.72) 0%, rgba(239, 231, 215, 0.66) 100%);
+  backdrop-filter: blur(4.5px) saturate(1.1);
+  -webkit-backdrop-filter: blur(4.5px) saturate(1.1);
+  border: 1px solid rgba(220, 208, 185, 0.9);
+  padding: 16px 14px 16px 18px;
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.24s var(--ease), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+#homeTab .bento-feature:hover {
+  transform: translateY(-2px);
+  border-color: rgba(186, 126, 55, 0.55);
+  box-shadow: var(--shadow-hover);
+}
+#homeTab .bento-feature-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#homeTab .bento-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gold-600);
+  letter-spacing: 0.02em;
+}
+#homeTab .bento-feature-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--obs-950);
+  line-height: 1.3;
+}
+#homeTab .bento-feature-desc {
+  font-size: 12px;
+  color: var(--ink-700);
+  line-height: 1.42;
+  margin-bottom: 5px;
+}
+#homeTab .bento-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#homeTab .bento-tags span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--obs-800);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(186, 126, 55, 0.22);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+#homeTab .bento-feature-art {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s var(--ease);
+  will-change: transform;
+}
+#homeTab /* Lower Asymmetric Split */
+.bento-split {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: 11px;
+}
+#homeTab .bento-tall {
+  position: relative;
+  text-align: left;
+  background: rgba(255, 253, 249, 0.68);
+  backdrop-filter: blur(4.5px) saturate(1.08);
+  -webkit-backdrop-filter: blur(4.5px) saturate(1.08);
+  border: 1px solid rgba(220, 210, 192, 0.88);
+  border-radius: 20px;
+  padding: 15px 14px 16px;
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  overflow: hidden;
+  transition: transform 0.24s var(--ease), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+#homeTab .bento-tall:hover {
+  transform: translateY(-2px);
+  border-color: rgba(186, 126, 55, 0.45);
+  box-shadow: var(--shadow-hover);
+}
+#homeTab .bento-tall-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+#homeTab .bento-tall-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#homeTab .bento-brick-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  pointer-events: none;
+}
+#homeTab .bento-corner-arrow {
+  font-size: 13px;
+  color: var(--ink-400);
+  transition: transform 0.2s var(--ease), color 0.2s ease;
+}
+#homeTab .bento-tall:hover .bento-corner-arrow {
+  color: var(--gold-600);
+  transform: translate(1px, -1px);
+}
+#homeTab .bento-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+#homeTab .bento-mini {
+  flex: 1;
+  text-align: left;
+  background: rgba(255, 253, 249, 0.68);
+  backdrop-filter: blur(4.5px) saturate(1.08);
+  -webkit-backdrop-filter: blur(4.5px) saturate(1.08);
+  border: 1px solid rgba(220, 210, 192, 0.88);
+  border-radius: 18px;
+  padding: 12px 11px;
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transition: transform 0.24s var(--ease), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+#homeTab .bento-mini:hover {
+  transform: translateY(-2px);
+  border-color: rgba(186, 126, 55, 0.45);
+  box-shadow: var(--shadow-hover);
+}
+#homeTab .bento-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #F8F4EB 0%, #EDE5D4 100%);
+  border: 1px solid #E3D8C5;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+#homeTab .bento-icon-wrap--sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+#homeTab .bento-mini-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+#homeTab .bento-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-900);
+  line-height: 1.28;
+}
+#homeTab .bento-card-desc {
+  font-size: 11.5px;
+  color: var(--ink-500);
+  line-height: 1.38;
+}
+#homeTab /* ==========================================================================
+   C. ELEVATED SAVED PROJECT DOSSIER
+   ========================================================================== */
+
+.dossier-card {
+  position: relative;
+  background: rgba(255, 253, 249, 0.68);
+  backdrop-filter: blur(4.5px) saturate(1.08);
+  -webkit-backdrop-filter: blur(4.5px) saturate(1.08);
+  border: 1px solid rgba(220, 210, 192, 0.88);
+  border-radius: 20px;
+  padding: 16px 16px 15px 20px;
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  overflow: hidden;
+  transition: transform 0.24s var(--ease), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+#homeTab .dossier-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(186, 126, 55, 0.45);
+  box-shadow: var(--shadow-hover);
+}
+#homeTab .dossier-accent {
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 0;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--obs-800) 0%, var(--gold-500) 100%);
+}
+#homeTab .dossier-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+#homeTab .dossier-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 3px;
+}
+#homeTab .dossier-title {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+#homeTab .dossier-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--obs-800);
+  background: var(--limestone-deep);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+#homeTab .dossier-meta {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-500);
+}
+#homeTab .dossier-total {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex-shrink: 0;
+}
+#homeTab .dossier-total strong {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--obs-900);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+#homeTab .dossier-total span {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-400);
+}
+#homeTab .split-bar {
+  height: 8px;
+  border-radius: 999px;
+  display: flex;
+  gap: 3px;
+  overflow: hidden;
+  background: var(--limestone-deep);
+}
+#homeTab .split-seg {
+  height: 100%;
+  border-radius: 999px;
+}
+#homeTab .split-seg--structure {
+  background: linear-gradient(90deg, #0F251F 0%, #1C4238 100%);
+}
+#homeTab .split-seg--finishing {
+  background: linear-gradient(90deg, #C4863C 0%, #E0AC63 100%);
+}
+#homeTab .split-seg--utility {
+  background: var(--terracotta);
+}
+#homeTab .split-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#homeTab .legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--ink-500);
+}
+#homeTab .legend-item strong {
+  font-weight: 700;
+  color: var(--ink-900);
+}
+#homeTab .legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+#homeTab .legend-dot--structure { background: #16362E; }
+#homeTab .legend-dot--finishing { background: #CE9145; }
+#homeTab .legend-dot--utility { background: var(--terracotta); }
+#homeTab /* ==========================================================================
+   D. FREE ARCHITECTURAL CONSTRUCTION GUIDE FINALE STRIP
+   ========================================================================== */
+
+.guide-banner {
+  width: 100%;
+  text-align: left;
+  padding: 15px 15px 15px 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(246, 239, 226, 0.72) 0%, rgba(235, 224, 202, 0.66) 100%);
+  backdrop-filter: blur(4.5px) saturate(1.1);
+  -webkit-backdrop-filter: blur(4.5px) saturate(1.1);
+  border: 1px solid rgba(215, 200, 174, 0.92);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.76);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.24s var(--ease), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+#homeTab .guide-banner:hover {
+  transform: translateY(-2px);
+  border-color: rgba(186, 126, 55, 0.55);
+  box-shadow: var(--shadow-hover);
+}
+#homeTab .guide-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#homeTab .guide-banner-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gold-600);
+  letter-spacing: 0.02em;
+}
+#homeTab .guide-banner-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--obs-950);
+  line-height: 1.32;
+}
+#homeTab .guide-banner-desc {
+  font-size: 11.5px;
+  color: var(--ink-700);
+  line-height: 1.42;
+}
+#homeTab .guide-banner-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--obs-850);
+  color: var(--gold-300);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px rgba(14, 32, 27, 0.2);
+  transition: transform 0.22s var(--ease), background 0.2s ease;
+}
+#homeTab .guide-banner:hover .guide-banner-btn {
+  background: var(--obs-800);
+  transform: translateX(2px);
+}
+#homeTab /* ==========================================================================
+   E. OPEN ARCHITECTURAL REVEAL SPACE (Reveals Full Building Cleanly at 100%)
+   ========================================================================== */
+
+.finale-reveal {
+  position: relative;
+  z-index: 2;
+  height: 210px;
+  pointer-events: none;
+}
+
+
+
   </style>
 </head>
 
@@ -113,162 +1055,542 @@
     <div id="screenContainer" class="flex-1 overflow-y-auto no-scrollbar relative flex flex-col">
 
       <!-- ================= 1. HOME SCREEN ================= -->
-      <div id="homeTab" class="p-4 space-y-4">
-        <div
-          class="relative bg-gradient-to-br from-[#1E3A8A] to-[#172554] rounded-3xl p-5 text-white shadow-lg overflow-hidden border border-blue-500/30">
-          <div class="absolute inset-0 grid-pattern pointer-events-none opacity-60"></div>
-          <div class="relative z-10 space-y-3">
-            <span
-              class="inline-block bg-white/20 backdrop-blur-sm text-[10px] font-extrabold tracking-wider px-2.5 py-0.5 rounded-md border border-white/25 text-blue-200 uppercase">
-              OFFLINE & INSTANT ENGINE
-            </span>
-            <h1 class="text-xl font-extrabold leading-tight tracking-tight">
-              ১ মিনিটে বাড়ির খরচ হিসাব করুন
-            </h1>
-            <p class="text-xs text-blue-100/90 leading-relaxed">
-              জমির মাপ ও তলা সংখ্যা দিয়ে তাৎক্ষণিক ম্যাটেরিয়াল ও বাজেট রিপোর্ট তৈরি করুন।
+      <div id="homeTab" class="p-0 flex-1">
+        <section class="hero-stage" id="heroStage" aria-label="বাড়ি নির্মাণ খরচ হিসাব">
+          <!-- Interactive Specular Cursor/Tilt Ambient Light -->
+          <div class="hero-cursor-glow" id="heroCursorGlow" aria-hidden="true"></div>
+
+          <!-- Multi-Depth Interactive Architectural Construction Scene (Moves smoothly with pointer, tilt & scroll) -->
+          <div class="hero-scene" id="heroScene" aria-hidden="true">
+            <svg class="hero-architecture" viewBox="0 0 390 370" fill="none" preserveAspectRatio="xMaxYMin slice">
+              <defs>
+                <radialGradient id="atelierGlow" cx="84%" cy="28%" r="62%">
+                  <stop offset="0%" stop-color="#E6B266" stop-opacity="0.26"/>
+                  <stop offset="48%" stop-color="#B97B36" stop-opacity="0.08"/>
+                  <stop offset="100%" stop-color="#091411" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="duskWindow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFE8BE" stop-opacity="0.94"/>
+                  <stop offset="58%" stop-color="#D89644" stop-opacity="0.54"/>
+                  <stop offset="100%" stop-color="#7F4E1C" stop-opacity="0.1"/>
+                </linearGradient>
+                <linearGradient id="facadeDark" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1A362F" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#0B1915" stop-opacity="0.95"/>
+                </linearGradient>
+                <linearGradient id="facadeDeep" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#112520" stop-opacity="0.94"/>
+                  <stop offset="100%" stop-color="#081310" stop-opacity="0.98"/>
+                </linearGradient>
+                <linearGradient id="draftGold" x1="160" y1="30" x2="385" y2="250" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F5D7A6" stop-opacity="0.78"/>
+                  <stop offset="65%" stop-color="#C88B41" stop-opacity="0.36"/>
+                  <stop offset="100%" stop-color="#C88B41" stop-opacity="0.06"/>
+                </linearGradient>
+                <linearGradient id="craneGold" x1="210" y1="10" x2="365" y2="140" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F5D7A6" stop-opacity="0.56"/>
+                  <stop offset="100%" stop-color="#C88B41" stop-opacity="0.16"/>
+                </linearGradient>
+                <filter id="warmBloom" x="-45%" y="-45%" width="190%" height="190%">
+                  <feGaussianBlur stdDeviation="7.5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Depth Layer 0: Deep Atmosphere & Architectural Compass Ring -->
+              <g class="parallax-layer" data-depth="-0.45">
+                <rect width="390" height="370" fill="url(#atelierGlow)"/>
+                <g class="compass-orbit">
+                  <circle cx="310" cy="116" r="102" stroke="#E4B97B" stroke-opacity="0.15" stroke-width="0.8" stroke-dasharray="3 7"/>
+                  <circle cx="310" cy="116" r="66" stroke="#E4B97B" stroke-opacity="0.1" stroke-width="0.75" stroke-dasharray="14 8"/>
+                  <line x1="310" y1="8" x2="310" y2="20" stroke="#E4B97B" stroke-opacity="0.32" stroke-width="0.9"/>
+                  <line x1="310" y1="212" x2="310" y2="224" stroke="#E4B97B" stroke-opacity="0.22" stroke-width="0.9"/>
+                </g>
+              </g>
+
+              <!-- Depth Layer 1: Minimalist Fine-Line Architectural Crane & Swinging Plumb Beam -->
+              <g class="parallax-layer" data-depth="0.45">
+                <g transform="translate(154, 18)">
+                  <!-- Slender Geometric Tower Mast (hairline architectural engraving) -->
+                  <path class="draw-line draw-1" pathLength="100" d="M188 18 V126 M196 24 V126" stroke="url(#craneGold)" stroke-width="0.85"/>
+                  <path class="draw-line draw-2" pathLength="100" d="M188 34 L196 44 M196 44 L188 54 M188 54 L196 64 M196 64 L188 74 M188 74 L196 84" stroke="#E8C082" stroke-opacity="0.24" stroke-width="0.65"/>
+                  <!-- Horizontal Sleek Jib & Counter-Jib -->
+                  <path class="draw-line draw-2" pathLength="100" d="M62 28 L224 22 M72 34 L188 31" stroke="url(#craneGold)" stroke-width="0.9"/>
+                  <!-- Stay Cables from Apex -->
+                  <path class="draw-line draw-3" pathLength="100" d="M192 8 L88 27 M192 8 L220 22" stroke="#F4D3A0" stroke-opacity="0.42" stroke-width="0.75"/>
+                  <circle class="draft-node draft-node--a" cx="192" cy="8" r="1.9" fill="#F4D8AA"/>
+
+                  <!-- Pendulum-Damped Suspended Plumb-Line & Structural Beam (sways smoothly on user move!) -->
+                  <g class="crane-pendulum" id="cranePendulum" transform="translate(116, 30)">
+                    <line class="draw-line draw-4" pathLength="100" x1="0" y1="0" x2="0" y2="38" stroke="#F4D3A0" stroke-opacity="0.52" stroke-width="0.75" stroke-dasharray="2 2"/>
+                    <circle cx="0" cy="38" r="1.6" fill="#E8C082" opacity="0.85"/>
+                    <path class="draw-line draw-4" pathLength="100" d="M-12 44 H12" stroke="#F4D8AA" stroke-opacity="0.78" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M-10 44 L0 38 L10 44" stroke="#E8C082" stroke-opacity="0.42" stroke-width="0.65"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Depth Layer 2: Contemporary 2-Story Cantilevered Residence -->
+              <g class="parallax-layer" data-depth="1.05">
+                <g transform="translate(166, 62)">
+                  <!-- Subtle Volume Fills -->
+                  <g class="arch-volume">
+                    <polygon points="34,76 100,56 100,188 34,188" fill="url(#facadeDeep)"/>
+                    <polygon points="60,34 214,52 214,114 60,102" fill="url(#facadeDark)"/>
+                    <polygon points="50,30 220,49 220,57 50,39" fill="#22443B"/>
+                    <polygon points="82,106 208,116 208,188 82,188" fill="url(#facadeDeep)"/>
+                  </g>
+
+                  <!-- Warm Dusk Interior Window Illumination -->
+                  <g class="arch-windows" filter="url(#warmBloom)">
+                    <polygon points="78,52 145,59 145,93 78,88" fill="url(#duskWindow)"/>
+                    <polygon points="155,60 200,65 200,97 155,93" fill="url(#duskWindow)" opacity="0.85"/>
+                    <polygon points="96,124 161,128 161,180 96,180" fill="url(#duskWindow)" opacity="0.8"/>
+                  </g>
+
+                  <!-- Minimal Window Mullions -->
+                  <g class="arch-volume" stroke="#0E1D19" stroke-width="1.25" opacity="0.72">
+                    <line x1="112" y1="55" x2="112" y2="90"/>
+                    <line x1="178" y1="62" x2="178" y2="95"/>
+                  </g>
+
+                  <!-- Blueprint Line Drawing Stages -->
+                  <path class="draw-line draw-1" pathLength="100" d="M8 188 H228" stroke="#E8C082" stroke-opacity="0.54" stroke-width="1.05"/>
+                  <path class="draw-line draw-2" pathLength="100" d="M34 188 V76 L100 56 V188" stroke="url(#draftGold)" stroke-width="0.95"/>
+                  <path class="draw-line draw-2" pathLength="100" d="M82 188 V106 L208 116 V188" stroke="url(#draftGold)" stroke-width="1"/>
+                  <path class="draw-line draw-3" pathLength="100" d="M60 102 V34 L214 52 V114 L60 102 Z" stroke="url(#draftGold)" stroke-width="1.05"/>
+                  <path class="draw-line draw-3" pathLength="100" d="M50 39 V30 L220 49 V57" stroke="#F4D3A0" stroke-opacity="0.6" stroke-width="0.95"/>
+                  <path class="draw-line draw-4" pathLength="100" d="M62 87 L153 95 V109 L62 101 Z" stroke="#EBC68E" stroke-opacity="0.46" stroke-width="0.8"/>
+                  <path class="draw-line draw-4" pathLength="100" d="M174 122 V185 M182 123 V185 M190 124 V185 M198 125 V185" stroke="#DFAA62" stroke-opacity="0.52" stroke-width="1.25"/>
+                </g>
+              </g>
+
+              <!-- Depth Layer 3: Foreground Fine Drafting Measurement Marks & Glow Nodes -->
+              <g class="parallax-layer" data-depth="1.55">
+                <g transform="translate(166, 62)">
+                  <path class="draw-line draw-3" pathLength="100" d="M60 22 H214" stroke="#E8C082" stroke-opacity="0.26" stroke-width="0.75"/>
+                  <path class="draw-line draw-4" pathLength="100" d="M60 18 V26 M214 18 V26" stroke="#E8C082" stroke-opacity="0.38" stroke-width="0.8"/>
+                  <circle class="draft-node draft-node--b" cx="60" cy="34" r="2.1" fill="#F4D8AA"/>
+                  <circle class="draft-node draft-node--c" cx="214" cy="52" r="2.1" fill="#F4D8AA"/>
+                  <circle class="draft-node draft-node--a" cx="82" cy="188" r="1.9" fill="#E8C082"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          
+
+          <!-- Focused Hero Content (100% Core 1-Minute Calculator Entry Flow) -->
+          <div class="hero-copy">
+            <p class="hero-eyebrow stagger-1">
+              <span class="eyebrow-diamond" aria-hidden="true"></span>
+              বাজেট ও উপকরণ হিসাব
             </p>
-            <button onclick="handleStartCalculationClick()"
-              class="w-full bg-[#D97706] hover:bg-[#B45309] active:scale-[0.98] text-white font-extrabold py-2.5 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm mt-1 cursor-pointer">
-              <span>হিসাব শুরু করুন</span>
-              <span id="heroLockBadge" class="text-xs bg-amber-950/40 px-2 py-0.5 rounded-full font-black text-amber-200 border border-amber-400/30">🔒 ৯৯৳</span>
-              <span>→</span>
+
+            <h2 class="hero-headline stagger-2">
+              <span>১ মিনিটে</span> বাড়ির<br />খরচ হিসাব করুন
+            </h2>
+
+            <p class="hero-subtitle stagger-3">
+              জমির মাপ ও তলা দিলেই রড, সিমেন্ট, ইট ও মোট বাজেটের সম্পূর্ণ হিসাব।
+            </p>
+
+            <button class="hero-cta stagger-4" id="heroCta" type="button" onclick="handleStartCalculationClick()">
+              <span class="cta-sheen" aria-hidden="true"></span>
+              <span class="cta-label">হিসাব শুরু করুন</span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
             </button>
-          </div>
-        </div>
 
-        <!-- TEMP: Payment method banner commented out
-        <div onclick="openPremiumModal()"
-          class="cursor-pointer bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 rounded-2xl p-3.5 text-white shadow-md flex items-center justify-between hover:opacity-95 active:scale-[0.99] transition border border-amber-300/40">
-          <div class="space-y-0.5">
-            <span class="inline-block text-[9px] font-black uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded text-amber-100">
-              ⚡ মাত্র ৯৯ টাকা • এককালীন অর্ডার
-            </span>
-            <div class="text-xs font-black">সম্পূর্ণ বাড়ি নির্মাণ প্রসেস আনলক করুন</div>
-            <div class="text-[10px] text-amber-100">ধাপে ধাপে গাইড, রড-সিমেন্ট ব্রেকডাউন ও ফুল রিপোর্ট</div>
+            <div class="hero-pillars stagger-5" aria-label="সুবিধাসমূহ">
+              <span>উপকরণ তালিকা</span>
+              <i aria-hidden="true"></i>
+              <span>মোট বাজেট</span>
+              <i aria-hidden="true"></i>
+              <span>সম্পূর্ণ বিনামূল্যে</span>
+            </div>
           </div>
-          <button class="px-3 py-1.5 bg-white text-[#EA580C] font-black text-xs rounded-xl shadow-xs pointer-events-none whitespace-nowrap shrink-0">
-            কিনুন →
-          </button>
-        </div>
-        -->
+        </section>
 
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 font-bold text-sm text-[#17221C]">
-              <span class="text-amber-600">📈</span>
-              <span>আজকের বাজারদর (Live Rates)</span>
-            </div>
-            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">● লাইভ দর</span>
-          </div>
-          <div class="flex gap-2.5 overflow-x-auto no-scrollbar py-0.5">
-            <div class="min-w-[102px] bg-white rounded-2xl p-3 border border-[#D8E0DB] shadow-sm">
-              <div class="text-[11px] text-[#607066] font-medium">সিমেন্ট</div>
-              <div id="homeRateCement" class="text-base font-extrabold text-[#17221C] mt-0.5">৳৫৫০</div>
-              <div class="text-[10px] text-[#607066]">/ব্যাগ</div>
-            </div>
-            <div class="min-w-[102px] bg-white rounded-2xl p-3 border border-[#D8E0DB] shadow-sm">
-              <div class="text-[11px] text-[#607066] font-medium">রড (500W)</div>
-              <div id="homeRateRod" class="text-base font-extrabold text-[#17221C] mt-0.5">৳৯৫,০০০</div>
-              <div class="text-[10px] text-[#607066]">/টন</div>
-            </div>
-            <div class="min-w-[102px] bg-white rounded-2xl p-3 border border-[#D8E0DB] shadow-sm">
-              <div class="text-[11px] text-[#607066] font-medium">১ নং ইট</div>
-              <div id="homeRateBrick" class="text-base font-extrabold text-[#17221C] mt-0.5">৳১২</div>
-              <div class="text-[10px] text-[#607066]">/পিস</div>
-            </div>
-            <div class="min-w-[102px] bg-white rounded-2xl p-3 border border-[#D8E0DB] shadow-sm">
-              <div class="text-[11px] text-[#607066] font-medium">বালু (ভিটি)</div>
-              <div id="homeRateSand" class="text-base font-extrabold text-[#17221C] mt-0.5">৳৪৫</div>
-              <div class="text-[10px] text-[#607066]">/সিএফটি</div>
-            </div>
-          </div>
-        </div>
+        <!-- ================================================================
+             2. SCULPTED OVERLAPPING WARM ALABASTER SHEET
+                (With Full-Page Scroll-Driven Live Construction Backdrop)
+             ================================================================ -->
+        <main class="ivory-sheet" id="ivorySheet">
+          <!-- Sticky Full-Page Architectural Construction Canvas (Builds 0% -> 100% as You Scroll!) -->
+          <div class="construction-sticky" aria-hidden="true">
+            <div class="construction-stage" id="constructionStage">
+              <!-- Clean Hairline Elevation Track (No cramped side text) -->
+              <div class="elevation-meter">
+                <span class="elevation-track">
+                  <span class="elevation-fill" id="elevationFill"></span>
+                </span>
+              </div>
 
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <div class="font-bold text-sm text-[#17221C]">কুইক মিনি-ক্যালকুলেটর</div>
-            <span class="text-[10px] text-amber-700 font-bold bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
-              🔒 ৯৯৳ প্রিমিয়াম সার্ভিস
-            </span>
+              <!-- Full-Height Architectural Construction Site SVG (Rich, Sculpted & Clearly Visible) -->
+              <svg class="construction-svg" viewBox="0 0 390 680" fill="none" preserveAspectRatio="xMidYMax meet">
+                <defs>
+                  <radialGradient id="siteGlow" cx="50%" cy="62%" r="54%">
+                    <stop offset="0%" stop-color="#DCA358" stop-opacity="0.34"/>
+                    <stop offset="55%" stop-color="#BA7E37" stop-opacity="0.1"/>
+                    <stop offset="100%" stop-color="#F6F2EA" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="siteWindowGlow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFE0A3" stop-opacity="0.88"/>
+                    <stop offset="55%" stop-color="#D99846" stop-opacity="0.56"/>
+                    <stop offset="100%" stop-color="#BA7E37" stop-opacity="0.22"/>
+                  </linearGradient>
+                  <linearGradient id="siteWallTint" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#142D26" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="#142D26" stop-opacity="0.06"/>
+                  </linearGradient>
+                  <linearGradient id="siteSlabFill" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#142D26" stop-opacity="0.24"/>
+                    <stop offset="50%" stop-color="#BA7E37" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#142D26" stop-opacity="0.22"/>
+                  </linearGradient>
+                  <filter id="siteBloom" x="-35%" y="-35%" width="170%" height="170%">
+                    <feGaussianBlur stdDeviation="5.5" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Warm Architectural Ambient Wash (Intensifies smoothly to 100%) -->
+                <rect class="site-ambient" id="siteAmbient" width="390" height="680" fill="url(#siteGlow)" opacity="0.2"/>
+
+                <!-- Parallax Construction Group -->
+                <g id="siteParallaxGroup">
+                  <!-- Crisp Subtle Architectural Survey Axes -->
+                  <g stroke="#142D26" stroke-opacity="0.11" stroke-width="0.85">
+                    <line x1="34" y1="115" x2="34" y2="624" stroke-dasharray="3 6"/>
+                    <line x1="126" y1="135" x2="126" y2="624" stroke-dasharray="3 6"/>
+                    <line x1="216" y1="115" x2="216" y2="624" stroke-dasharray="3 6"/>
+                    <line x1="306" y1="135" x2="306" y2="624" stroke-dasharray="3 6"/>
+                    <line x1="16" y1="448" x2="372" y2="448" stroke-dasharray="3 6"/>
+                    <line x1="16" y1="334" x2="372" y2="334" stroke-dasharray="3 6"/>
+                    <line x1="16" y1="220" x2="372" y2="220" stroke-dasharray="3 6"/>
+                  </g>
+
+                  <!-- STAGE 1 (0% -> 26%): Ground Datum, Deep Piles & Reinforced Grade Beam -->
+                  <g class="build-stage" data-start="0.0" data-end="0.26">
+                    <path class="scroll-draw" pathLength="100" d="M10 562 H378" stroke="#142D26" stroke-opacity="0.52" stroke-width="1.8"/>
+                    <path class="scroll-draw" pathLength="100" d="M22 570 H366" stroke="#BA7E37" stroke-opacity="0.42" stroke-width="1.05" stroke-dasharray="5 5"/>
+                    <!-- Reinforced Foundation Piles & Footings -->
+                    <path class="scroll-draw" pathLength="100" d="M56 562 V626 M68 562 V626 M48 562 H76 V580 H48 Z" stroke="#142D26" stroke-opacity="0.46" stroke-width="1.5"/>
+                    <path class="scroll-draw" pathLength="100" d="M136 562 V634 M148 562 V634 M128 562 H156 V582 H128 Z" stroke="#142D26" stroke-opacity="0.46" stroke-width="1.5"/>
+                    <path class="scroll-draw" pathLength="100" d="M220 562 V634 M232 562 V634 M212 562 H240 V582 H212 Z" stroke="#142D26" stroke-opacity="0.46" stroke-width="1.5"/>
+                    <path class="scroll-draw" pathLength="100" d="M296 562 V626 M308 562 V626 M288 562 H316 V580 H288 Z" stroke="#142D26" stroke-opacity="0.46" stroke-width="1.5"/>
+                    <!-- Brushed-Gold Grade Beam Tie -->
+                    <path class="scroll-draw" pathLength="100" d="M46 553 H318 V562 H46 Z" fill="url(#siteSlabFill)" stroke="#BA7E37" stroke-opacity="0.68" stroke-width="1.6"/>
+                  </g>
+
+                  <!-- STAGE 2 (22% -> 52%): 1st Floor Structural Columns, Bracing & First Slab -->
+                  <g class="build-stage" data-start="0.22" data-end="0.52">
+                    <!-- Subtle Ground-Floor Volume Massing -->
+                    <rect class="stage-fill" x="56" y="448" width="252" height="105" fill="url(#siteWallTint)" opacity="0"/>
+                    <!-- Rising Reinforced Columns -->
+                    <path class="scroll-draw" pathLength="100" d="M56 553 V448 M68 553 V448" stroke="#142D26" stroke-opacity="0.54" stroke-width="1.65"/>
+                    <path class="scroll-draw" pathLength="100" d="M136 553 V448 M148 553 V448" stroke="#142D26" stroke-opacity="0.54" stroke-width="1.65"/>
+                    <path class="scroll-draw" pathLength="100" d="M220 553 V448 M232 553 V448" stroke="#142D26" stroke-opacity="0.54" stroke-width="1.65"/>
+                    <path class="scroll-draw" pathLength="100" d="M296 553 V448 M308 553 V448" stroke="#142D26" stroke-opacity="0.54" stroke-width="1.65"/>
+                    <!-- Architectural Scaffolding Diagonal Cross-Bracing -->
+                    <path class="scroll-draw" pathLength="100" d="M68 548 L136 454 M148 548 L220 454 M232 548 L296 454" stroke="#BA7E37" stroke-opacity="0.38" stroke-width="1.15" stroke-dasharray="4 4"/>
+                    <!-- 1st Floor Concrete Slab -->
+                    <path class="scroll-draw" pathLength="100" d="M40 448 H326 V434 H40 Z" fill="url(#siteSlabFill)" stroke="#142D26" stroke-opacity="0.58" stroke-width="1.75"/>
+                    <path class="scroll-draw" pathLength="100" d="M40 441 H326" stroke="#BA7E37" stroke-opacity="0.68" stroke-width="1.25"/>
+                  </g>
+
+                  <!-- STAGE 3 (46% -> 78%): 2nd Floor Structure + Tall Brushed-Gold Tower Crane -->
+                  <g class="build-stage" data-start="0.46" data-end="0.78">
+                    <!-- Subtle 2nd-Floor Volume Massing -->
+                    <rect class="stage-fill" x="56" y="334" width="252" height="100" fill="url(#siteWallTint)" opacity="0"/>
+                    <!-- 2nd Floor Columns -->
+                    <path class="scroll-draw" pathLength="100" d="M56 434 V334 M68 434 V334" stroke="#142D26" stroke-opacity="0.54" stroke-width="1.65"/>
+                    <path class="scroll-draw" pathLength="100" d="M136 434 V334 M148 434 V334" stroke="#142D26" stroke-opacity="0.54" stroke-width="1.65"/>
+                    <path class="scroll-draw" pathLength="100" d="M220 434 V334 M232 434 V334" stroke="#142D26" stroke-opacity="0.54" stroke-width="1.65"/>
+                    <path class="scroll-draw" pathLength="100" d="M296 434 V334 M308 434 V334" stroke="#142D26" stroke-opacity="0.54" stroke-width="1.65"/>
+                    <!-- 2nd Floor Cantilevered Slab -->
+                    <path class="scroll-draw" pathLength="100" d="M32 334 H332 V320 H32 Z" fill="url(#siteSlabFill)" stroke="#142D26" stroke-opacity="0.58" stroke-width="1.75"/>
+                    <path class="scroll-draw" pathLength="100" d="M32 327 H332" stroke="#BA7E37" stroke-opacity="0.7" stroke-width="1.25"/>
+
+                    <!-- Iconic Minimalist Brushed-Gold Tower Crane on Right Flank -->
+                    <path class="scroll-draw" pathLength="100" d="M342 562 V128 M354 562 V134" stroke="#BA7E37" stroke-opacity="0.72" stroke-width="1.6"/>
+                    <path class="scroll-draw" pathLength="100" d="M342 522 L354 498 L342 474 L354 450 L342 426 L354 402 L342 378 L354 354 L342 330 L354 306 L342 282 L354 258 L342 234 L354 210 L342 186 L354 162" stroke="#BA7E37" stroke-opacity="0.46" stroke-width="1.05"/>
+                    <!-- Crane Jib Arm & Counterweight -->
+                    <path class="scroll-draw" pathLength="100" d="M112 146 L378 136 M122 155 L342 148" stroke="#BA7E37" stroke-opacity="0.76" stroke-width="1.6"/>
+                    <path class="scroll-draw" pathLength="100" d="M348 110 L148 144 M348 110 L374 136" stroke="#142D26" stroke-opacity="0.48" stroke-width="1.2"/>
+                  </g>
+
+                  <!-- Animated Crane Hook & Suspended Structural Beam (Descends cleanly to roof as you reach bottom!) -->
+                  <g id="siteCraneHook" transform="translate(184, 150)" opacity="0">
+                    <line id="siteHookCable" x1="0" y1="0" x2="0" y2="54" stroke="#BA7E37" stroke-opacity="0.78" stroke-width="1.25" stroke-dasharray="3 3"/>
+                    <g id="siteHookLoad" transform="translate(0, 54)">
+                      <circle cx="0" cy="0" r="2.8" fill="#BA7E37" opacity="0.95"/>
+                      <path d="M-26 10 H26" stroke="#142D26" stroke-opacity="0.72" stroke-width="2.8" stroke-linecap="round"/>
+                      <path d="M-22 10 L0 1 L22 10" stroke="#BA7E37" stroke-opacity="0.68" stroke-width="1.1"/>
+                    </g>
+                  </g>
+
+                  <!-- STAGE 4 (68% -> 94%): 3rd Floor Penthouse, Roof Fascia, Teak Louvers & Balconies -->
+                  <g class="build-stage" data-start="0.68" data-end="0.94">
+                    <rect class="stage-fill" x="86" y="230" width="192" height="90" fill="url(#siteWallTint)" opacity="0"/>
+                    <!-- Penthouse & Architectural Roof Fascia -->
+                    <path class="scroll-draw" pathLength="100" d="M86 320 V230 H278 V320" stroke="#142D26" stroke-opacity="0.56" stroke-width="1.65"/>
+                    <path class="scroll-draw" pathLength="100" d="M68 230 H296 V216 H68 Z" fill="url(#siteSlabFill)" stroke="#142D26" stroke-opacity="0.64" stroke-width="1.85"/>
+                    <path class="scroll-draw" pathLength="100" d="M68 223 H296" stroke="#BA7E37" stroke-opacity="0.78" stroke-width="1.35"/>
+                    <!-- Vertical Teak Louver Fins -->
+                    <path class="scroll-draw" pathLength="100" d="M242 454 V546 M252 454 V546 M262 454 V546 M272 454 V546 M282 454 V546" stroke="#BA7E37" stroke-opacity="0.6" stroke-width="1.55"/>
+                    <path class="scroll-draw" pathLength="100" d="M74 342 V428 M84 342 V428 M94 342 V428 M104 342 V428" stroke="#BA7E37" stroke-opacity="0.56" stroke-width="1.5"/>
+                    <!-- Glass Balcony Handrails & Masonry Detail -->
+                    <path class="scroll-draw" pathLength="100" d="M42 416 H148 V434 M150 302 H324 V320" stroke="#142D26" stroke-opacity="0.46" stroke-width="1.3"/>
+                    <path class="scroll-draw" pathLength="100" d="M68 474 H136 M68 492 H136 M68 510 H136 M68 528 H136" stroke="#BA7E37" stroke-opacity="0.38" stroke-width="1"/>
+                  </g>
+
+                  <!-- STAGE 5 (86% -> 100%): Full Warm Golden Window Illumination Upon Reaching Bottom -->
+                  <g id="siteFinishedGlow" opacity="0">
+                    <g filter="url(#siteBloom)">
+                      <rect x="156" y="460" width="58" height="84" rx="2.5" fill="url(#siteWindowGlow)"/>
+                      <rect x="154" y="346" width="60" height="76" rx="2.5" fill="url(#siteWindowGlow)"/>
+                      <rect x="236" y="346" width="54" height="76" rx="2.5" fill="url(#siteWindowGlow)" opacity="0.88"/>
+                      <rect x="110" y="244" width="144" height="66" rx="2.5" fill="url(#siteWindowGlow)" opacity="0.86"/>
+                    </g>
+                    <!-- Architectural Completion Crown Nodes -->
+                    <circle cx="68" cy="223" r="3.4" fill="#BA7E37" opacity="0.9"/>
+                    <circle cx="296" cy="223" r="3.4" fill="#BA7E37" opacity="0.9"/>
+                    <circle cx="348" cy="110" r="3.2" fill="#BA7E37" opacity="0.95"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <!-- 1. Brick Calculator Card -->
-            <div onclick="handleMiniAccess('brick', 'ইটের হিসাব')"
-              class="cursor-pointer bg-white rounded-2xl p-3.5 border-2 border-slate-200/80 hover:border-amber-400 hover:shadow-lg hover:shadow-amber-500/15 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-200 group relative">
-              <div class="flex items-center justify-between mb-2">
-                <div class="w-9 h-9 rounded-xl bg-orange-100 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                  🧱
+          <!-- A. SWISS-EDITORIAL NATIONWIDE MARKET RATES MATRIX -->
+          <section class="sheet-section" aria-labelledby="rates-heading">
+            <div class="section-bar">
+              <h2 class="section-heading" id="rates-heading">আজকের বাজারদর</h2>
+              <span class="nationwide-meta">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                দেশব্যাপী গড় দর
+              </span>
+            </div>
+
+            <div class="rate-matrix">
+              <div class="rate-matrix-grid">
+                <button class="matrix-cell" type="button" onclick="switchTab('calculator'); setStudioStep(3);">
+                  <div class="matrix-top">
+                    <span class="matrix-name">সিমেন্ট</span>
+                    <span class="matrix-grade">পিসিসি / ওপিসি</span>
+                  </div>
+                  <div class="matrix-price">
+                    <span id="homeRateCement"><span class="matrix-tk">৳</span><strong>৫৫০</strong></span><small>/ব্যাগ</small>
+                  </div>
+                </button>
+
+                <button class="matrix-cell" type="button" onclick="switchTab('calculator'); setStudioStep(3);">
+                  <div class="matrix-top">
+                    <span class="matrix-name">রড (৫০০ডব্লিউ)</span>
+                    <span class="matrix-grade">স্ট্যান্ডার্ড গ্রেড</span>
+                  </div>
+                  <div class="matrix-price">
+                    <span id="homeRateRod"><span class="matrix-tk">৳</span><strong>৯৫,০০০</strong></span><small>/টন</small>
+                  </div>
+                </button>
+
+                <button class="matrix-cell" type="button" onclick="switchTab('calculator'); setStudioStep(3);">
+                  <div class="matrix-top">
+                    <span class="matrix-name">১ নং ইট</span>
+                    <span class="matrix-grade">পিকেট / অটো</span>
+                  </div>
+                  <div class="matrix-price">
+                    <span id="homeRateBrick"><span class="matrix-tk">৳</span><strong>১২</strong></span><small>/পিস</small>
+                  </div>
+                </button>
+
+                <button class="matrix-cell" type="button" onclick="switchTab('calculator'); setStudioStep(3);">
+                  <div class="matrix-top">
+                    <span class="matrix-name">মোটা বালু</span>
+                    <span class="matrix-grade">ঢালাই মানের</span>
+                  </div>
+                  <div class="matrix-price">
+                    <span id="homeRateSand"><span class="matrix-tk">৳</span><strong>৫৮</strong></span><small>/সিএফটি</small>
+                  </div>
+                </button>
+              </div>
+
+              <button class="matrix-footer" type="button" onclick="switchTab('calculator'); setStudioStep(3);">
+                <span>সারা দেশের সাধারণ গড় দর</span>
+                <span class="matrix-more">পূর্ণ তালিকা →</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- B. ASYMMETRIC ARCHITECTURAL BENTO CALCULATORS (100% UNLOCKED) -->
+          <section class="sheet-section" aria-labelledby="calc-heading">
+            <div class="section-bar">
+              <h2 class="section-heading" id="calc-heading">ধাপভিত্তিক হিসাব</h2>
+              <button class="text-action" type="button" onclick="switchTab('calculator')">সব ক্যালকুলেটর</button>
+            </div>
+
+            <div class="bento-layout">
+              <!-- Featured Wide Roof Slab Card -->
+              <button class="bento-feature" id="bentoFeature" type="button" onclick="handleMiniAccess('roof', 'ছাদ ঢালাইয়ের হিসাব')">
+                <div class="bento-feature-copy">
+                  <span class="bento-kicker">প্রয়োজনীয় হিসাব</span>
+                  <h3 class="bento-feature-title">ছাদ ঢালাই</h3>
+                  <p class="bento-feature-desc">সিমেন্ট, বালু, খোয়া ও রডের সঠিক অনুপাত</p>
+                  <div class="bento-tags">
+                    <span>রড</span>
+                    <span>সিমেন্ট</span>
+                    <span>বালু ও খোয়া</span>
+                  </div>
                 </div>
-                <span class="service-lock-badge text-[9px] font-bold px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded-full border border-amber-300">🔒 ৯৯৳</span>
-              </div>
-              <div class="text-sm font-extrabold text-[#17221C] group-hover:text-amber-800 transition-colors">ইটের হিসাব
-              </div>
-              <div class="text-[11px] text-[#607066] mt-0.5">ওয়াল ও গাঁথুনির ইট</div>
-            </div>
 
-            <!-- 2. Roof Casting Card -->
-            <div onclick="handleMiniAccess('roof', 'ছাদ ঢালাইয়ের হিসাব')"
-              class="cursor-pointer bg-white rounded-2xl p-3.5 border-2 border-slate-200/80 hover:border-amber-400 hover:shadow-lg hover:shadow-amber-500/15 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-200 group relative">
-              <div class="flex items-center justify-between mb-2">
-                <div class="w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                  🏗️
+                <!-- Custom Isometric Concrete Slab & Rebar Vector -->
+                <div class="bento-feature-art" id="slabArt" aria-hidden="true">
+                  <svg width="86" height="82" viewBox="0 0 88 84" fill="none">
+                    <path d="M44 10L78 28L44 46L10 28L44 10Z" fill="#F3ECE0" stroke="#11241F" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M10 28V39L44 57L78 39V28" fill="#E6DAC6" stroke="#11241F" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M27 19L61 37M35.5 14.5L69.5 32.5M61 19L27 37M52.5 14.5L18.5 32.5" stroke="#BA7E37" stroke-width="1.15" stroke-linecap="round"/>
+                    <path d="M44 46V57" stroke="#11241F" stroke-width="1.3"/>
+                    <path d="M18 65L44 78L70 65" stroke="#BA7E37" stroke-width="1.1" stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+                  </svg>
                 </div>
-                <span class="service-lock-badge text-[9px] font-bold px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded-full border border-amber-300">🔒 ৯৯৳</span>
-              </div>
-              <div class="text-sm font-extrabold text-[#17221C] group-hover:text-amber-800 transition-colors">ছাদ ঢালাই
-              </div>
-              <div class="text-[11px] text-[#607066] mt-0.5">সিমেন্ট, বালু ও খোয়া</div>
-            </div>
+              </button>
 
-            <!-- 3. Plaster Calculator Card -->
-            <div onclick="handleMiniAccess('plaster', 'প্লাস্টারের হিসাব')"
-              class="cursor-pointer bg-white rounded-2xl p-3.5 border-2 border-slate-200/80 hover:border-amber-400 hover:shadow-lg hover:shadow-amber-500/15 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-200 group relative">
-              <div class="flex items-center justify-between mb-2">
-                <div class="w-9 h-9 rounded-xl bg-green-100 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                  🔨
+              <!-- Lower Asymmetric Split: Left Tall Brick + Right Stacked Plaster & Paint -->
+              <div class="bento-split">
+                <button class="bento-tall" type="button" onclick="handleMiniAccess('brick', 'ইটের হিসাব')">
+                  <div class="bento-tall-top">
+                    <span class="bento-icon-wrap" aria-hidden="true">
+                      <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4.5" width="18" height="15" rx="2" stroke="#11241F" stroke-width="1.5"/>
+                        <path d="M3 9.5H21M3 14.5H21" stroke="#11241F" stroke-width="1.4"/>
+                        <path d="M9.5 4.5V9.5M16 4.5V9.5M12 9.5V14.5M8.5 14.5V19.5M15.5 14.5V19.5" stroke="#BA7E37" stroke-width="1.4"/>
+                      </svg>
+                    </span>
+                    <span class="bento-corner-arrow" aria-hidden="true">↗</span>
+                  </div>
+
+                  <div class="bento-tall-body">
+                    <h3 class="bento-card-title">ইটের হিসাব</h3>
+                    <p class="bento-card-desc">দেয়াল ও গাঁথুনির ইট</p>
+                  </div>
+
+                  <svg class="bento-brick-bg" width="120" height="42" viewBox="0 0 120 42" fill="none" aria-hidden="true">
+                    <path d="M0 14H120M0 28H120M26 0V14M66 0V14M104 0V14M44 14V28M84 14V28M20 28V42M62 28V42M100 28V42" stroke="#BA7E37" stroke-opacity="0.17" stroke-width="1"/>
+                  </svg>
+                </button>
+
+                <div class="bento-stack">
+                  <button class="bento-mini" type="button" onclick="handleMiniAccess('plaster', 'প্লাস্টারের হিসাব')">
+                    <span class="bento-icon-wrap bento-icon-wrap--sm" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                        <path d="M4.5 17.5L11.2 10.8L17.8 5.2C18.3 4.8 19.1 5.2 18.9 5.9L16.2 13.6L9.5 20.3L4.5 17.5Z" stroke="#11241F" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M7.8 14.2L12.8 17" stroke="#BA7E37" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <div class="bento-mini-copy">
+                      <h3 class="bento-card-title">প্লাস্টারের হিসাব</h3>
+                      <p class="bento-card-desc">দেয়ালের মসলা ও সিমেন্ট</p>
+                    </div>
+                  </button>
+
+                  <button class="bento-mini" type="button" onclick="handleMiniAccess('paint', 'রঙের হিসাব')">
+                    <span class="bento-icon-wrap bento-icon-wrap--sm" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                        <rect x="4" y="4.5" width="13.5" height="5.5" rx="1.6" stroke="#11241F" stroke-width="1.5"/>
+                        <path d="M17.5 7.2H19.5C20.1 7.2 20.5 7.6 20.5 8.2V11.2C20.5 11.8 20.1 12.2 19.5 12.2H11.8C11.2 12.2 10.8 12.6 10.8 13.2V15" stroke="#BA7E37" stroke-width="1.5" stroke-linecap="round"/>
+                        <rect x="9.1" y="15" width="3.4" height="5.2" rx="1.2" stroke="#11241F" stroke-width="1.5"/>
+                      </svg>
+                    </span>
+                    <div class="bento-mini-copy">
+                      <h3 class="bento-card-title">রঙের হিসাব</h3>
+                      <p class="bento-card-desc">ভেতর ও বাইরের রঙ</p>
+                    </div>
+                  </button>
                 </div>
-                <span class="service-lock-badge text-[9px] font-bold px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded-full border border-amber-300">🔒 ৯৯৳</span>
               </div>
-              <div class="text-sm font-extrabold text-[#17221C] group-hover:text-amber-800 transition-colors">প্লাস্টার
-                হিসাব</div>
-              <div class="text-[11px] text-[#607066] mt-0.5">ওয়াল প্লাস্টারের মসলা</div>
+            </div>
+          </section>
+
+          <!-- C. ELEVATED SAVED PROJECT DOSSIER -->
+          <section class="sheet-section" aria-labelledby="saved-heading">
+            <div class="section-bar">
+              <h2 class="section-heading" id="saved-heading">আমার সংরক্ষিত হিসাব</h2>
+              <button class="text-action" type="button" onclick="switchTab('saved')">সব দেখুন <span id="homeSavedCount">(০)</span></button>
             </div>
 
-            <!-- 4. Paint Calculator Card -->
-            <div onclick="handleMiniAccess('paint', 'রঙের হিসাব')"
-              class="cursor-pointer bg-white rounded-2xl p-3.5 border-2 border-slate-200/80 hover:border-amber-400 hover:shadow-lg hover:shadow-amber-500/15 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-200 group relative">
-              <div class="flex items-center justify-between mb-2">
-                <div class="w-9 h-9 rounded-xl bg-purple-100 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                  🎨
+            <article id="homeSavedPreview" class="dossier-card" role="button" tabindex="0" onclick="switchTab('saved')">
+              <div class="dossier-accent" aria-hidden="true"></div>
+
+              <div class="dossier-head">
+                <div>
+                  <div class="dossier-title-row">
+                    <h3 class="dossier-title">আমার বাড়ি</h3>
+                    <span class="dossier-badge">স্ট্যান্ডার্ড</span>
+                  </div>
+                  <p class="dossier-meta">২ তলা • ২,০০০ বর্গফুট • আজ সংরক্ষিত</p>
                 </div>
-                <span class="service-lock-badge text-[9px] font-bold px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded-full border border-amber-300">🔒 ৯৯৳</span>
+                <div class="dossier-total">
+                  <strong>৳ ৭০,০০,০০০</strong>
+                  <span>আনুমানিক বাজেট</span>
+                </div>
               </div>
-              <div class="text-sm font-extrabold text-[#17221C] group-hover:text-amber-800 transition-colors">রঙের হিসাব
-              </div>
-              <div class="text-[11px] text-[#607066] mt-0.5">ইন্টেরিয়র ও এক্সটেরিয়র</div>
-            </div>
-          </div>
-        </div>
 
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <div class="font-bold text-sm text-[#17221C]">সাম্প্রতিক সেভ করা হিসাব</div>
-            <button onclick="switchTab('saved')" class="text-xs font-bold text-[#1D4ED8] hover:underline">সব দেখুন
-              (১)</button>
-          </div>
-          <div onclick="switchTab('calculator')"
-            class="cursor-pointer bg-white rounded-2xl p-3.5 border border-[#D8E0DB] shadow-sm hover:border-blue-400 transition">
-            <div class="flex justify-between items-center text-xs mb-1">
-              <span class="font-bold text-[#17221C]">আমার বাড়ি (২ তলা স্ট্যান্ডার্ড)</span>
-              <span class="text-[10px] text-[#607066]">আজকের সংরক্ষিত</span>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="text-xs text-[#607066]">২,০০০ বর্গফুট বিল্ট-আপ এলাকা</span>
-              <span class="text-sm font-extrabold text-[#0B7A4B]">৳ ৭০,০০,০০০</span>
-            </div>
-          </div>
-        </div>
+              <!-- Proportional Structural Budget Split Bar -->
+              <div class="split-bar" aria-label="খরচের আনুপাতিক বিভাজন: কাঠামো ৬০ শতাংশ, ফিনিশিং ২৮ শতাংশ, ইউটিলিটি ১২ শতাংশ">
+                <span class="split-seg split-seg--structure" style="width: 60%"></span>
+                <span class="split-seg split-seg--finishing" style="width: 28%"></span>
+                <span class="split-seg split-seg--utility" style="width: 12%"></span>
+              </div>
+
+              <div class="split-legend">
+                <div class="legend-item">
+                  <span class="legend-dot legend-dot--structure"></span>
+                  <span>কাঠামো</span>
+                  <strong>৬০%</strong>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot legend-dot--finishing"></span>
+                  <span>ফিনিশিং</span>
+                  <strong>২৮%</strong>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot legend-dot--utility"></span>
+                  <span>ইউটিলিটি</span>
+                  <strong>১২%</strong>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- D. FREE ARCHITECTURAL CONSTRUCTION GUIDE FINALE STRIP -->
+          <section class="sheet-section" aria-label="নির্মাণ গাইড">
+            <button class="guide-banner" type="button" onclick="switchTab('guide')">
+              <div class="guide-banner-copy">
+                <span class="guide-banner-kicker">নির্মাণ নির্দেশিকা</span>
+                <h3 class="guide-banner-title">ধাপে ধাপে বাড়ি নির্মাণের সম্পূর্ণ গাইড</h3>
+                <p class="guide-banner-desc">মাটি পরীক্ষা ও ফাউন্ডেশন থেকে ফিনিশিং পর্যন্ত করণীয়</p>
+              </div>
+              <span class="guide-banner-btn" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </section>
+
+          <!-- E. OPEN ARCHITECTURAL REVEAL SPACE (Clean unobstructed view of completed building at 100% scroll) -->
+          <div class="finale-reveal" aria-hidden="true"></div>
+        </main>
       </div>
 
       <!-- ================= 2. CALCULATOR TAB (3-STEP WIZARD) ================= -->
