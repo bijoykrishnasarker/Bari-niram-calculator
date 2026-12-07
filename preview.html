@@ -1460,9 +1460,10 @@
       color: #C7D4CE !important;
       border-color: #214037 !important;
     }
+    body.dark-mode #calculatorTab button.bg-\[\#245345\],
     body.dark-mode #calculatorTab button.bg-\[\#10231E\] {
-      background: #18372F !important;
-      color: #F7E3BE !important;
+      background: #275A4A !important;
+      color: #FFFFFF !important;
       border-color: #E2AE67 !important;
     }
 
@@ -2259,7 +2260,7 @@
                   ⚡ সুপার ফাস্ট
                 </button>
                 <button type="button" onclick="setStudioMode('detail')" id="modeBtn-detail"
-                  class="flex-1 py-1.5 px-2.5 rounded-xl text-[10px] font-extrabold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] shadow-xs transition">
+                  class="flex-1 py-1.5 px-2.5 rounded-xl text-[10px] font-extrabold border border-[#C89348] bg-[#245345] text-white shadow-xs transition">
                   ✓ 📋 ডিটেইল
                 </button>
               </div>
@@ -2268,7 +2269,7 @@
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">বাড়ির ধরন</div>
                 <div class="grid grid-cols-3 gap-1">
                   <button type="button" onclick="setBuildingType('rcc')" id="btype-rcc"
-                    class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] text-center truncate">🏢
+                    class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-[#C89348] bg-[#245345] text-white text-center truncate">🏢
                     RCC বাড়ি</button>
                   <button type="button" onclick="setBuildingType('brick_slab')" id="btype-brick_slab"
                     class="py-1 px-1 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">🏠
@@ -2286,7 +2287,7 @@
                     class="py-1 px-2 rounded-lg text-[10px] font-bold border border-slate-200 bg-white text-slate-700">📐
                     বাড়ির মাপ</button>
                   <button type="button" onclick="setInputMode('land_area')" id="imode-land_area"
-                    class="py-1 px-2 rounded-lg text-[10px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE]">🗺️
+                    class="py-1 px-2 rounded-lg text-[10px] font-bold border border-[#C89348] bg-[#245345] text-white">🗺️
                     জমির মাপ</button>
                   <button type="button" onclick="setInputMode('rooms')" id="imode-rooms"
                     class="py-1 px-2 rounded-lg text-[10px] font-bold border border-slate-200 bg-white text-slate-700">🚪
@@ -2353,7 +2354,7 @@
               <div id="panel-land_area" class="space-y-2">
                 <div class="flex gap-1.5">
                   <button type="button" onclick="setLandShape('rectangular')" id="shape-rectangular"
-                    class="flex-1 py-1 rounded-full text-[10px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE]">✓
+                    class="flex-1 py-1 rounded-full text-[10px] font-bold border border-[#C89348] bg-[#245345] text-white">✓
                     ▭ আয়তাকার</button>
                   <button type="button" onclick="setLandShape('irregular')" id="shape-irregular"
                     class="flex-1 py-1 rounded-full text-[10px] font-bold border border-slate-200 bg-white text-slate-700">⏢
@@ -2392,7 +2393,7 @@
                   <div class="text-[9.5px] font-bold text-slate-600 mb-1">ফার (FAR) নিয়ম</div>
                   <div class="grid grid-cols-3 gap-1">
                     <button type="button" onclick="setFarRule('setback_far')" id="far-setback_far"
-                      class="py-1 px-1 rounded-full text-[9px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] text-center truncate">✓
+                      class="py-1 px-1 rounded-full text-[9px] font-bold border border-[#C89348] bg-[#245345] text-white text-center truncate">✓
                       জায়গা+FAR</button>
                     <button type="button" onclick="setFarRule('setback_no_far')" id="far-setback_no_far"
                       class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">FAR
@@ -2408,7 +2409,7 @@
                   <div class="text-[9.5px] font-bold text-slate-600 mb-1">এলাকা (কত জায়গা ছাড়তে হবে)</div>
                   <div class="grid grid-cols-3 gap-1">
                     <button type="button" onclick="setAreaZone('rajuk_city')" id="zone-rajuk_city"
-                      class="py-1 px-1 rounded-full text-[9px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] text-center truncate">✓ সিটি / রাজউক</button>
+                      class="py-1 px-1 rounded-full text-[9px] font-bold border border-[#C89348] bg-[#245345] text-white text-center truncate">✓ সিটি / রাজউক</button>
                     <button type="button" onclick="setAreaZone('pourashava')" id="zone-pourashava"
                       class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">পৌরসভা</button>
                     <button type="button" onclick="setAreaZone('village')" id="zone-village"
@@ -2447,13 +2448,13 @@
                 <div>ইটের দেয়াল বা টিনশেডে বেজমেন্ট আর ২ তলার বেশি হয় না। বেশি তলা লাগলে RCC বাড়ি বেছে নিন, মাপ আগের
                   মতোই থাকবে।</div>
                 <button type="button" onclick="setBuildingType('rcc'); setStudioStep(1);"
-                  class="px-2.5 py-0.5 rounded-full bg-[#10231E] text-[#F7E3BE] font-bold text-[9.5px]">RCC-তে যান</button>
+                  class="px-2.5 py-0.5 rounded-full bg-[#245345] text-white font-bold text-[9.5px]">RCC-তে যান</button>
               </div>
 
               <div class="text-[10px] font-extrabold text-slate-800">প্রতি তলায় কয়টা পরিবার/ফ্ল্যাট</div>
               <div class="grid grid-cols-5 gap-1">
                 <button type="button" onclick="setFlatsPerFloor('auto')" id="flats-auto"
-                  class="py-1 px-1 rounded-full text-[9px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] text-center truncate">✓
+                  class="py-1 px-1 rounded-full text-[9px] font-bold border border-[#C89348] bg-[#245345] text-white text-center truncate">✓
                   অটো</button>
                 <button type="button" onclick="setFlatsPerFloor(1)" id="flats-1"
                   class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">১টি</button>
@@ -2506,7 +2507,7 @@
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">ছাদের ধরন</div>
                 <div class="grid grid-cols-2 gap-1.5">
                   <button type="button" onclick="setWithRoof(true)" id="roof-yes"
-                    class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] text-center">ছাদ
+                    class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-[#C89348] bg-[#245345] text-white text-center">ছাদ
                     ঢালাইসহ</button>
                   <button type="button" onclick="setWithRoof(false)" id="roof-no"
                     class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">ছাদ
@@ -2518,7 +2519,7 @@
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">নিচতলায় গাড়ি পার্কিং</div>
                 <div class="grid grid-cols-2 gap-1.5">
                   <button type="button" onclick="setGroundParking(false)" id="park-no"
-                    class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] text-center">পার্কিং
+                    class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-[#C89348] bg-[#245345] text-white text-center">পার্কিং
                     ছাড়া</button>
                   <button type="button" onclick="setGroundParking(true)" id="park-yes"
                     class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">🅿️
@@ -2547,7 +2548,7 @@
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">লিফট (৬ তলা বা বেশি)</div>
                 <div class="grid grid-cols-2 gap-1.5">
                   <button type="button" onclick="setIncludeLift(false)" id="lift-no"
-                    class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] text-center">লিফটের
+                    class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-[#C89348] bg-[#245345] text-white text-center">লিফটের
                     দাম ধরব না</button>
                   <button type="button" onclick="setIncludeLift(true)" id="lift-yes"
                     class="py-1 px-2 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700 text-center">লিফটের
@@ -2568,7 +2569,7 @@
                     class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">শক্ত
                     / উঁচু জমি</button>
                   <button type="button" onclick="setSoilCondition('medium')" id="soil-medium"
-                    class="py-1 px-1 rounded-full text-[9px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] text-center truncate">মাঝারি</button>
+                    class="py-1 px-1 rounded-full text-[9px] font-bold border border-[#C89348] bg-[#245345] text-white text-center truncate">মাঝারি</button>
                   <button type="button" onclick="setSoilCondition('soft')" id="soil-soft"
                     class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">নরম
                     / ভরাট</button>
@@ -2579,7 +2580,7 @@
                 <div class="text-[10px] font-extrabold text-slate-800 mb-1">ফাউন্ডেশন</div>
                 <div class="grid grid-cols-4 gap-1">
                   <button type="button" onclick="setFoundationType('auto')" id="fnd-auto"
-                    class="py-1 px-1 rounded-full text-[9px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] text-center truncate">অটো</button>
+                    class="py-1 px-1 rounded-full text-[9px] font-bold border border-[#C89348] bg-[#245345] text-white text-center truncate">অটো</button>
                   <button type="button" onclick="setFoundationType('open')" id="fnd-open"
                     class="py-1 px-1 rounded-full text-[9px] font-bold border border-slate-200 bg-white text-slate-700 text-center truncate">খোলা
                     ফুটিং</button>
@@ -2638,7 +2639,7 @@
                   <button type="button" onclick="setQuality('economy')" id="qual-economy"
                     class="flex-1 py-1.5 rounded-xl text-[10px] font-bold border border-slate-200 bg-white text-slate-700">ইকোনমি</button>
                   <button type="button" onclick="setQuality('standard')" id="qual-standard"
-                    class="flex-1 py-1.5 rounded-xl text-[10px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE]">স্ট্যান্ডার্ড</button>
+                    class="flex-1 py-1.5 rounded-xl text-[10px] font-bold border border-[#C89348] bg-[#245345] text-white">স্ট্যান্ডার্ড</button>
                   <button type="button" onclick="setQuality('premium')" id="qual-premium"
                     class="flex-1 py-1.5 rounded-xl text-[10px] font-bold border border-slate-200 bg-white text-slate-700">প্রিমিয়াম</button>
                 </div>
@@ -2675,7 +2676,7 @@
               </div>
               <div class="flex gap-1.5 pt-0.5">
                 <button type="button" onclick="setBoundaryWall(false)" id="bound-no"
-                  class="flex-1 py-1 rounded-full text-[9.5px] font-bold border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE]">✓
+                  class="flex-1 py-1 rounded-full text-[9.5px] font-bold border border-[#C89348] bg-[#245345] text-white">✓
                   বাউন্ডারি ছাড়া</button>
                 <button type="button" onclick="setBoundaryWall(true)" id="bound-yes"
                   class="flex-1 py-1 rounded-full text-[9.5px] font-bold border border-slate-200 bg-white text-slate-700">বাউন্ডারি
@@ -3531,7 +3532,7 @@
             <span class="text-[11px] font-extrabold text-slate-800">📐 স্ট্রাকচার, কলাম গ্রিড ও 3D</span>
             <div class="flex gap-1">
               <button type="button" onclick="togglePreviewView('iso')" id="modalPrevBtn-iso"
-                class="px-1.5 py-0.5 rounded bg-[#10231E] text-[#F7E3BE] text-[9.5px] font-bold">স্কেলেটন</button>
+                class="px-1.5 py-0.5 rounded bg-[#245345] text-white text-[9.5px] font-bold">স্কেলেটন</button>
               <button type="button" onclick="togglePreviewView('grid')" id="modalPrevBtn-grid"
                 class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[9.5px] font-bold">গ্রিড</button>
               <button type="button" onclick="togglePreviewView('3d')" id="modalPrevBtn-3d"
@@ -4763,10 +4764,10 @@
     function pillActive(el, active) {
       if (!el) return;
       const clean = el.className
-        .replace(/border-slate-200|bg-white|text-slate-700|border-teal-700|bg-teal-700|text-white|border-\[#BA7E37\]|bg-\[#10231E\]|text-\[#F7E3BE\]|border-\[#DDD5C7\]|bg-\[#FFFDF9\]|text-\[#354842\]/g, '')
+        .replace(/border-slate-200|bg-white|text-slate-700|border-teal-700|bg-teal-700|text-white|border-\[#C89348\]|bg-\[#245345\]|text-white|border-\[#DDD5C7\]|bg-\[#FFFDF9\]|text-\[#354842\]/g, '')
         .replace(/\s+/g, ' ')
         .trim();
-      el.className = clean + ' ' + (active ? 'border-[#BA7E37] bg-[#10231E] text-[#F7E3BE]' : 'border-[#DDD5C7] bg-[#FFFDF9] text-[#354842]');
+      el.className = clean + ' ' + (active ? 'border-[#C89348] bg-[#245345] text-white' : 'border-[#DDD5C7] bg-[#FFFDF9] text-[#354842]');
     }
 
     function goBackCalcStep() {
@@ -4979,7 +4980,7 @@
         const b1 = document.getElementById('prevBtn-' + k);
         if (b1) b1.className = k === v ? 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#10231E] text-[#F5D7A6]' : 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-100 text-slate-600';
         const b2 = document.getElementById('modalPrevBtn-' + k);
-        if (b2) b2.className = k === v ? 'px-1.5 py-0.5 rounded bg-[#10231E] text-[#F7E3BE] text-[9.5px] font-bold' : 'px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[9.5px] font-bold';
+        if (b2) b2.className = k === v ? 'px-1.5 py-0.5 rounded bg-[#245345] text-white text-[9.5px] font-bold' : 'px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[9.5px] font-bold';
       });
       const is3d = v === '3d';
       document.getElementById('liveSvgContainer')?.classList.toggle('hidden', is3d);
