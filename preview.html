@@ -2156,49 +2156,47 @@
 
       <!-- ================= 2. CALCULATOR TAB (3-STEP WIZARD) ================= -->
       <div id="calculatorTab" class="hidden flex-1 flex flex-col bg-[#F6F2EA]">
-        <!-- Twilight Emerald Wizard Header (Matches Home Hero Palette) -->
+        <!-- Clean Twilight Emerald Wizard Header -->
         <div class="bg-gradient-to-br from-[#091411] via-[#10231E] to-[#091613] px-3.5 pt-3 pb-2.5 text-white space-y-2 border-b border-amber-500/20">
           <div class="flex justify-between items-center gap-2">
-            <div>
-              <h2 class="text-sm font-extrabold leading-tight">বাড়ির খরচ ক্যালকুলেটর</h2>
-              <p id="calcSubtitle" class="text-[10px] text-slate-400 mt-0.5">ধাপ ১ / ৩ — জমি ও কাঠামোর মাপ দিন</p>
-            </div>
             <div class="flex items-center gap-2">
-              <div class="flex bg-slate-800 rounded-lg p-0.5 text-[9px] font-bold">
-                <button type="button" onclick="setLengthUnit('ft')" id="lenUnit-ft"
-                  class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white">ft</button>
-                <button type="button" onclick="setLengthUnit('in')" id="lenUnit-in"
-                  class="px-1.5 py-0.5 rounded text-slate-300">in</button>
-                <button type="button" onclick="setLengthUnit('cm')" id="lenUnit-cm"
-                  class="px-1.5 py-0.5 rounded text-slate-300">cm</button>
-                <button type="button" onclick="setLengthUnit('mm')" id="lenUnit-mm"
-                  class="px-1.5 py-0.5 rounded text-slate-300">mm</button>
+              <button type="button" onclick="goBackCalcStep()" title="পিছনে যান"
+                class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 border border-amber-400/30 flex items-center justify-center text-amber-200 text-sm font-bold transition cursor-pointer shrink-0">
+                ←
+              </button>
+              <div>
+                <h2 class="text-sm font-extrabold leading-tight text-[#FCF9F2]">বাড়ির খরচ ক্যালকুলেটর</h2>
+                <p id="calcSubtitle" class="text-[10px] text-amber-200/75 mt-0.5">ধাপ ১ / ৩ — জমি ও কাঠামোর মাপ দিন</p>
               </div>
-              <span id="calcPercent" class="text-[11px] font-extrabold text-amber-400">৩৩%</span>
+            </div>
+            <div class="flex bg-[#162E27] border border-amber-500/20 rounded-lg p-0.5 text-[9px] font-bold shrink-0">
+              <button type="button" onclick="setLengthUnit('ft')" id="lenUnit-ft"
+                class="px-1.5 py-0.5 rounded bg-gradient-to-b from-[#E2AE67] to-[#BF8138] text-[#091411]">ft</button>
+              <button type="button" onclick="setLengthUnit('in')" id="lenUnit-in"
+                class="px-1.5 py-0.5 rounded text-slate-300">in</button>
+              <button type="button" onclick="setLengthUnit('cm')" id="lenUnit-cm"
+                class="px-1.5 py-0.5 rounded text-slate-300">cm</button>
+              <button type="button" onclick="setLengthUnit('mm')" id="lenUnit-mm"
+                class="px-1.5 py-0.5 rounded text-slate-300">mm</button>
             </div>
           </div>
 
-          <div class="flex gap-1.5 h-1">
-            <div id="prog-1" class="flex-1 bg-[#EA580C] rounded-full transition-all"></div>
-            <div id="prog-2" class="flex-1 bg-slate-700 rounded-full transition-all"></div>
-            <div id="prog-3" class="flex-1 bg-slate-700 rounded-full transition-all"></div>
-          </div>
-
-          <div class="flex bg-slate-800/90 rounded-xl p-1 gap-1">
+          <div class="flex bg-[#132923] border border-amber-500/15 rounded-xl p-1 gap-1">
             <button type="button" onclick="setStudioStep(1)" id="tab-step-1"
-              class="flex-1 py-1 px-1 text-[10px] font-bold rounded-lg bg-white text-slate-900 shadow-sm transition">
+              class="flex-1 py-1 px-1 text-[10px] font-extrabold rounded-lg bg-gradient-to-b from-[#E2AE67] to-[#BF8138] text-[#091411] shadow-sm transition">
               ১. জমি ও কাঠামো
             </button>
             <button type="button" onclick="setStudioStep(2)" id="tab-step-2"
-              class="flex-1 py-1 px-1 text-[10px] font-medium rounded-lg text-slate-400 hover:text-white transition">
+              class="flex-1 py-1 px-1 text-[10px] font-medium rounded-lg text-slate-300 hover:text-white transition">
               ২. প্ল্যান ও মান
             </button>
             <button type="button" onclick="setStudioStep(3)" id="tab-step-3"
-              class="flex-1 py-1 px-1 text-[10px] font-medium rounded-lg text-slate-400 hover:text-white transition">
+              class="flex-1 py-1 px-1 text-[10px] font-medium rounded-lg text-slate-300 hover:text-white transition">
               ৩. রেট ও রিপোর্ট
             </button>
           </div>
         </div>
+
 
         <!-- Compact Live Isometric Preview Strip -->
         <div class="bg-white border-b border-slate-200 px-3.5 py-2 shadow-xs z-10">
@@ -4744,32 +4742,29 @@
 
     function pillActive(el, active) {
       if (!el) return;
-      if (active) {
-        el.className = el.className
-          .replace(/border-slate-200|bg-white|text-slate-700/g, '')
-          .trim() + ' border-[#BA7E37] bg-[#10231E] text-[#F7E3BE]';
-      } else {
-        el.className = el.className
-          .replace(/border-teal-700|bg-teal-700|text-white/g, '')
-          .trim() + ' border-slate-200 bg-white text-slate-700';
-      }
+      const clean = el.className
+        .replace(/border-slate-200|bg-white|text-slate-700|border-teal-700|bg-teal-700|text-white|border-\[#BA7E37\]|bg-\[#10231E\]|text-\[#F7E3BE\]|border-\[#DDD5C7\]|bg-\[#FFFDF9\]|text-\[#354842\]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      el.className = clean + ' ' + (active ? 'border-[#BA7E37] bg-[#10231E] text-[#F7E3BE]' : 'border-[#DDD5C7] bg-[#FFFDF9] text-[#354842]');
+    }
+
+    function goBackCalcStep() {
+      const cur = studioState.step || 1;
+      if (cur > 1) setStudioStep(cur - 1);
+      else switchTab('home');
     }
 
     function setStudioStep(step) {
+      studioState.step = step;
       [1, 2, 3].forEach(s => {
         const panel = document.getElementById('studioStep' + s);
         if (panel) panel.classList.toggle('hidden', s !== step);
         const tab = document.getElementById('tab-step-' + s);
         if (tab) {
           tab.className = s === step
-            ? 'flex-1 py-1 px-1 text-[10px] font-bold rounded-lg bg-white text-slate-900 shadow-sm transition'
-            : 'flex-1 py-1 px-1 text-[10px] font-medium rounded-lg text-slate-400 hover:text-white transition';
-        }
-        const prog = document.getElementById('prog-' + s);
-        if (prog) {
-          prog.className = s <= step
-            ? 'flex-1 bg-[#EA580C] rounded-full transition-all'
-            : 'flex-1 bg-slate-700 rounded-full transition-all';
+            ? 'flex-1 py-1 px-1 text-[10px] font-extrabold rounded-lg bg-gradient-to-b from-[#E2AE67] to-[#BF8138] text-[#091411] shadow-sm transition'
+            : 'flex-1 py-1 px-1 text-[10px] font-medium rounded-lg text-slate-300 hover:text-white transition';
         }
       });
       const subs = {
