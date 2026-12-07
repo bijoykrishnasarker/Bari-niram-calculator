@@ -1201,47 +1201,65 @@
     }
 
     /* === NETLIFY HERO & BENTO KEYFRAMES === */
-@keyframes drawStroke {
+    @keyframes drawStroke {
   to {
     stroke-dashoffset: 0;
   }
+}
 
-@keyframes fadeInSoft {
+    @keyframes fadeInSoft {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes windowBloomIn {
+    @keyframes windowBloomIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes twilightBreath {
+    @keyframes twilightBreath {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.78; }
 }
 
-@keyframes compassSpin {
+    @keyframes compassSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-@keyframes nodeGlow {
+    @keyframes nodeGlow {
   0%, 100% { opacity: 0.25; }
   50% { opacity: 0.92; }
 }
 
-@keyframes ctaSheen {
+    @keyframes ctaSheen {
   0%, 62% {
     left: -75%;
     opacity: 0;
   }
+  68% {
+    opacity: 1;
+  }
+  92% {
+    left: 135%;
+    opacity: 0;
+  }
+  100% {
+    left: 135%;
+    opacity: 0;
+  }
+}
 
-@keyframes fadeLift {
+    @keyframes fadeLift {
   from {
     opacity: 0;
     transform: translateY(10px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
   </style>
 </head>
 
@@ -4263,17 +4281,16 @@
     }
 
     function isCurrentUserPremium() {
-      // TEMP: Payment gate commented out for testing
+      //       Pa      gate commented out for testing
       return true;
       /*
-      if (currentUserEmail === 'bijoysarker0171@gmail.com') return true;
+      if      entUserEmail === 'bijoysarker0171@gma      ') return true;
       if (!currentUserEmail) return false;
-      if (localStorage.getItem('premium_unlocked_' + currentUserEmail) === 'true') return true;
-      if (localStorage.getItem('is_premium_active') === 'true') return true;
-      try {
+      if (localStorage.getItem(      um_unlocked_' + currentUserEmail) === 'true') return true;
+      if (lo      rage.g        is_premium_active') === 'true') return t           try {
         const claims = getAdminPaymentClaims();
-        const approved = claims.some(c => (c.email === currentUserEmail || c.phone === currentUserEmail) && c.status === 'approved');
-        if (approved) return true;
+        const approved = claims.some(c => (c.email === currentUserEma        phone === currentUserEmail)      status === 'app      );
+        if       ved) return true;
       } catch (e) {}
       return false;
       */
