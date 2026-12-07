@@ -1465,6 +1465,19 @@
       color: #F7E3BE !important;
       border-color: #E2AE67 !important;
     }
+
+    body.dark-mode #calcWizardHeader {
+      background: #0D1E19 !important;
+      border-bottom-color: #1F3B32 !important;
+      color: #F5EFE4 !important;
+    }
+    body.dark-mode #calcWizardHeader h2 { color: #F5EFE4 !important; }
+    body.dark-mode #calcWizardHeader p { color: #A7B9B1 !important; }
+    body.dark-mode #calcWizardHeader > div:last-child,
+    body.dark-mode #calcWizardHeader .bg-\[\#EDE5D6\] {
+      background: #142B24 !important;
+      border-color: #214037 !important;
+    }
   </style>
 </head>
 
@@ -2156,46 +2169,47 @@
 
       <!-- ================= 2. CALCULATOR TAB (3-STEP WIZARD) ================= -->
       <div id="calculatorTab" class="hidden flex-1 flex flex-col bg-[#F6F2EA]">
-        <!-- Clean Twilight Emerald Wizard Header -->
-        <div class="bg-gradient-to-br from-[#091411] via-[#10231E] to-[#091613] px-3.5 pt-3 pb-2.5 text-white space-y-2 border-b border-amber-500/20">
+        <!-- Clean Editorial Ivory Wizard Header -->
+        <div id="calcWizardHeader" class="bg-[#FAF6EE] px-3.5 pt-2.5 pb-2.5 text-[#10231E] space-y-2 border-b border-[#E5DEC9]">
           <div class="flex justify-between items-center gap-2">
             <div class="flex items-center gap-2">
               <button type="button" onclick="goBackCalcStep()" title="পিছনে যান"
-                class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 border border-amber-400/30 flex items-center justify-center text-amber-200 text-sm font-bold transition cursor-pointer shrink-0">
+                class="w-7 h-7 rounded-full bg-[#EDE5D6] hover:bg-[#E2D7C3] border border-[#D4C8B4] flex items-center justify-center text-[#10231E] text-sm font-bold transition cursor-pointer shrink-0">
                 ←
               </button>
               <div>
-                <h2 class="text-sm font-extrabold leading-tight text-[#FCF9F2]">বাড়ির খরচ ক্যালকুলেটর</h2>
-                <p id="calcSubtitle" class="text-[10px] text-amber-200/75 mt-0.5">ধাপ ১ / ৩ — জমি ও কাঠামোর মাপ দিন</p>
+                <h2 class="text-sm font-extrabold leading-tight text-[#10231E]">বাড়ির খরচ ক্যালকুলেটর</h2>
+                <p id="calcSubtitle" class="text-[10px] text-[#607066] mt-0.5">ধাপ ১ / ৩ — জমি ও কাঠামোর মাপ দিন</p>
               </div>
             </div>
-            <div class="flex bg-[#162E27] border border-amber-500/20 rounded-lg p-0.5 text-[9px] font-bold shrink-0">
+            <div class="flex bg-[#EDE5D6] border border-[#D9CEBA] rounded-lg p-0.5 text-[9px] font-bold shrink-0">
               <button type="button" onclick="setLengthUnit('ft')" id="lenUnit-ft"
-                class="px-1.5 py-0.5 rounded bg-gradient-to-b from-[#E2AE67] to-[#BF8138] text-[#091411]">ft</button>
+                class="px-1.5 py-0.5 rounded bg-[#10231E] text-white">ft</button>
               <button type="button" onclick="setLengthUnit('in')" id="lenUnit-in"
-                class="px-1.5 py-0.5 rounded text-slate-300">in</button>
+                class="px-1.5 py-0.5 rounded text-[#5A6B64]">in</button>
               <button type="button" onclick="setLengthUnit('cm')" id="lenUnit-cm"
-                class="px-1.5 py-0.5 rounded text-slate-300">cm</button>
+                class="px-1.5 py-0.5 rounded text-[#5A6B64]">cm</button>
               <button type="button" onclick="setLengthUnit('mm')" id="lenUnit-mm"
-                class="px-1.5 py-0.5 rounded text-slate-300">mm</button>
+                class="px-1.5 py-0.5 rounded text-[#5A6B64]">mm</button>
             </div>
           </div>
 
-          <div class="flex bg-[#132923] border border-amber-500/15 rounded-xl p-1 gap-1">
+          <div class="flex bg-[#EDE5D6] border border-[#DCD1BE] rounded-xl p-1 gap-1">
             <button type="button" onclick="setStudioStep(1)" id="tab-step-1"
-              class="flex-1 py-1 px-1 text-[10px] font-extrabold rounded-lg bg-gradient-to-b from-[#E2AE67] to-[#BF8138] text-[#091411] shadow-sm transition">
+              class="flex-1 py-1 px-1 text-[10px] font-extrabold rounded-lg bg-[#10231E] text-white shadow-xs transition">
               ১. জমি ও কাঠামো
             </button>
             <button type="button" onclick="setStudioStep(2)" id="tab-step-2"
-              class="flex-1 py-1 px-1 text-[10px] font-medium rounded-lg text-slate-300 hover:text-white transition">
+              class="flex-1 py-1 px-1 text-[10px] font-semibold rounded-lg text-[#5A6B64] hover:text-[#10231E] transition">
               ২. প্ল্যান ও মান
             </button>
             <button type="button" onclick="setStudioStep(3)" id="tab-step-3"
-              class="flex-1 py-1 px-1 text-[10px] font-medium rounded-lg text-slate-300 hover:text-white transition">
+              class="flex-1 py-1 px-1 text-[10px] font-semibold rounded-lg text-[#5A6B64] hover:text-[#10231E] transition">
               ৩. রেট ও রিপোর্ট
             </button>
           </div>
         </div>
+
 
 
         <!-- Compact Live Isometric Preview Strip -->
@@ -4763,8 +4777,8 @@
         const tab = document.getElementById('tab-step-' + s);
         if (tab) {
           tab.className = s === step
-            ? 'flex-1 py-1 px-1 text-[10px] font-extrabold rounded-lg bg-gradient-to-b from-[#E2AE67] to-[#BF8138] text-[#091411] shadow-sm transition'
-            : 'flex-1 py-1 px-1 text-[10px] font-medium rounded-lg text-slate-300 hover:text-white transition';
+            ? 'flex-1 py-1 px-1 text-[10px] font-extrabold rounded-lg bg-[#10231E] text-white shadow-xs transition'
+            : 'flex-1 py-1 px-1 text-[10px] font-semibold rounded-lg text-[#5A6B64] hover:text-[#10231E] transition';
         }
       });
       const subs = {
@@ -4783,7 +4797,7 @@
       studioState.unit = u;
       ['ft', 'in', 'cm', 'mm'].forEach(k => {
         const b = document.getElementById('lenUnit-' + k);
-        if (b) b.className = k === u ? 'px-2 py-1 rounded-md bg-teal-600 text-white' : 'px-2 py-1 rounded-md text-slate-300';
+        if (b) b.className = k === u ? 'px-1.5 py-0.5 rounded bg-[#10231E] text-white' : 'px-1.5 py-0.5 rounded text-[#5A6B64]';
       });
       document.querySelectorAll('.unitLbl').forEach(el => el.innerText = u);
       updateDetailedCalculation();
