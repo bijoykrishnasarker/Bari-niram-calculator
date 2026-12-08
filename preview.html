@@ -1490,12 +1490,36 @@
       color: #F5EFE4 !important;
       border-color: #214037 !important;
     }
+    body.dark-mode #detailModal .text-slate-900,
+    body.dark-mode #detailModal .text-slate-800,
+    body.dark-mode #detailModal .text-slate-700,
     body.dark-mode #detailModal #detailModalProjectTitle,
     body.dark-mode #detailModal #modalBoqSection,
     body.dark-mode #detailModal #modalBoqSection *,
     body.dark-mode #detailModal #modalStagesList *,
     body.dark-mode #detailModal #modalInstallmentsList * {
       color: #F5EFE4 !important;
+    }
+    body.dark-mode #detailModal #modal3dSubBar {
+      background: #18342C !important;
+      border: 1px solid #2A4D42 !important;
+    }
+    body.dark-mode #detailModal #modal3dSubBar span {
+      color: #D7E3DD !important;
+    }
+    body.dark-mode #detailModal button.bg-slate-200 {
+      background: #0E201B !important;
+      color: #D7E3DD !important;
+      border: 1px solid #274A3F !important;
+    }
+    body.dark-mode #detailModal button.bg-slate-100 {
+      background: #17312A !important;
+      color: #F5EFE4 !important;
+      border: 1px solid #2A4D42 !important;
+    }
+    body.dark-mode #detailModal #modalSvgContainer {
+      background: #0B1915 !important;
+      border-color: #214037 !important;
     }
     body.dark-mode #detailModal #modalBoqSection,
     body.dark-mode #detailModal .bg-slate-50,
@@ -3559,7 +3583,7 @@
     <!-- Detailed Modal -->
     <div id="detailModal" class="hidden absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end">
       <div class="bg-white rounded-t-3xl p-4 w-full max-h-[90%] overflow-y-auto space-y-3 shadow-2xl no-scrollbar">
-        <div class="flex justify-between items-center pb-2 border-b border-slate-100 sticky top-0 bg-white z-10">
+        <div class="flex justify-between items-center -mx-4 -mt-4 px-4 pt-4 pb-2.5 border-b border-slate-100 sticky top-0 bg-white z-20">
           <span id="detailModalProjectTitle" class="text-sm font-extrabold text-slate-900">খরচের বিস্তারিত, ড্রয়িং ও
             BOQ</span>
           <button onclick="closeDetailModal()"
