@@ -4678,6 +4678,11 @@
         '৩টি': '3',
         '৪টি': '4',
         '✓ অটো': '✓ Auto',
+        'লিখন সরকার': 'Likhon Sarker',
+        'লিখন': 'Likhon',
+        'বিজয় সরকার': 'Bijoy Sarker',
+        'বিজয়': 'Bijoy',
+        'বিজয় কৃষ্ণ সরকার': 'Bijoy Krishna Sarker',
         'ঠিক আছে': 'OK'
       }
     };
@@ -4805,6 +4810,9 @@
       }
 
       applyLanguageToDOM();
+      if (typeof currentUserEmail !== 'undefined' && currentUserEmail && typeof syncUserDisplayUI === 'function') {
+        syncUserDisplayUI(currentUserEmail);
+      }
     }
 
     function applyLanguageToDOM() {
@@ -6581,10 +6589,10 @@
 
     function getUserDisplayName(email, explicitName) {
       const saved = (explicitName || localStorage.getItem('homexbd_user_name') || '').trim();
-      if (saved) return saved;
-      if (email === 'bijoysarker0171@gmail.com') return 'বিজয় সরকার';
-      if (email === 'likhonsarker0181@gmail.com') return 'লিখন সরকার';
-      return 'প্রোফাইল';
+      if (saved) return currentAppLang === 'en' ? translateBnToEn(saved) : saved;
+      if (email === 'bijoysarker0171@gmail.com') return currentAppLang === 'en' ? 'Bijoy Sarker' : 'বিজয় সরকার';
+      if (email === 'likhonsarker0181@gmail.com') return currentAppLang === 'en' ? 'Likhon Sarker' : 'লিখন সরকার';
+      return currentAppLang === 'en' ? 'Profile' : 'প্রোফাইল';
     }
 
     function syncUserDisplayUI(email, explicitName) {
@@ -6597,7 +6605,7 @@
       if (navEl) navEl.innerText = firstName;
       if (accNameEl) accNameEl.innerText = name;
       if (accEmailEl && email) accEmailEl.innerText = email;
-      if (editNameEl) editNameEl.value = localStorage.getItem('homexbd_user_name') || name;
+      if (editNameEl) editNameEl.value = name;
     }
 
     // Live Supabase Client Initialization
