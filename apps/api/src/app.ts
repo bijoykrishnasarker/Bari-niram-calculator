@@ -359,6 +359,14 @@ export function createApp(dependencies: ApiDependencies) {
     },
   );
 
+  app.delete('/v1/account', requireAuth, noStore, async (request, response) => {
+    const user = requireUser(request);
+    if (store.deleteAccount) {
+      await store.deleteAccount(user.id);
+    }
+    response.status(200).json({ deleted: true });
+  });
+
   app.get('/v1/me', requireAuth, noStore, async (request, response) => {
     const user = requireUser(request);
     const [entitlement, binding, latestPayment] = await Promise.all([

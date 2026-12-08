@@ -1483,6 +1483,57 @@
     body.dark-mode #calcWizardHeader button.text-\[\#1C2C26\] {
       color: #D7E3DD !important;
     }
+
+    body.dark-mode #detailModal > div,
+    body.dark-mode #detailModal .sticky.top-0 {
+      background: #0F201B !important;
+      color: #F5EFE4 !important;
+      border-color: #214037 !important;
+    }
+    body.dark-mode #detailModal #detailModalProjectTitle,
+    body.dark-mode #detailModal #modalBoqSection,
+    body.dark-mode #detailModal #modalBoqSection *,
+    body.dark-mode #detailModal #modalStagesList *,
+    body.dark-mode #detailModal #modalInstallmentsList * {
+      color: #F5EFE4 !important;
+    }
+    body.dark-mode #detailModal #modalBoqSection,
+    body.dark-mode #detailModal .bg-slate-50,
+    body.dark-mode #detailModal .bg-teal-50\/70 {
+      background: #142B24 !important;
+      border-color: #264B40 !important;
+    }
+    body.dark-mode #detailModal .text-slate-500,
+    body.dark-mode #detailModal .text-slate-600 {
+      color: #B4C6BE !important;
+    }
+    body.dark-mode #detailModal .text-teal-700,
+    body.dark-mode #detailModal .text-teal-900 {
+      color: #F0C987 !important;
+    }
+    body.dark-mode #accountModal > div {
+      background: #0F201B !important;
+      color: #F5EFE4 !important;
+    }
+    body.dark-mode #accountModal .bg-slate-50,
+    body.dark-mode #accountModal .bg-emerald-50\/70 {
+      background: #142B24 !important;
+      border-color: #264B40 !important;
+    }
+    body.dark-mode #accountModal .text-slate-900,
+    body.dark-mode #accountModal .text-slate-800,
+    body.dark-mode #accountModal .text-emerald-950 {
+      color: #F5EFE4 !important;
+    }
+    body.dark-mode #accountModal .text-slate-500,
+    body.dark-mode #accountModal .text-emerald-800 {
+      color: #B4C6BE !important;
+    }
+    body.dark-mode #accountModal input {
+      background: #0B1915 !important;
+      color: #F5EFE4 !important;
+      border-color: #264B40 !important;
+    }
   </style>
 </head>
 
@@ -2732,7 +2783,7 @@
               <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs space-y-2">
                 <div class="text-[10px] font-extrabold text-slate-800">ডিটেইল মাপ ও পরিমাণ (ফাঁকা = অটো)</div>
                 <div class="grid grid-cols-2 gap-1.5 text-[9px]">
-                  <div><label class="text-slate-500 font-bold">উচ্চতা (ft)</label><input id="ovFloorH" type="number"
+                  <div><label class="text-slate-500 font-bold">প্রতি তলার উচ্চতা (ft)</label><input id="ovFloorH" type="number"
                       placeholder="9" oninput="updateDetailedCalculation()"
                       class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                   <div><label class="text-slate-500 font-bold">ছাদ পুরুত্ব (in)</label><input id="ovSlabIn"
@@ -2758,13 +2809,13 @@
                   <div><label class="text-slate-500 font-bold">জানালার সংখ্যা</label><input id="ovWinCount"
                       type="number" placeholder="অটো" oninput="updateDetailedCalculation()"
                       class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">সামনে ছাড়</label><input id="ovFront" type="number"
+                  <div><label class="text-slate-500 font-bold">সামনে ছাড় (ft)</label><input id="ovFront" type="number"
                       placeholder="অটো" oninput="updateDetailedCalculation()"
                       class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">পেছনে ছাড়</label><input id="ovBack" type="number"
+                  <div><label class="text-slate-500 font-bold">পেছনে ছাড় (ft)</label><input id="ovBack" type="number"
                       placeholder="অটো" oninput="updateDetailedCalculation()"
                       class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
-                  <div><label class="text-slate-500 font-bold">প্রতি পাশে</label><input id="ovSide" type="number"
+                  <div><label class="text-slate-500 font-bold">প্রতি পাশে ছাড় (ft)</label><input id="ovSide" type="number"
                       placeholder="অটো" oninput="updateDetailedCalculation()"
                       class="w-full bg-slate-100 rounded-md px-1.5 py-1 text-[11px] font-bold mt-0.5" /></div>
                 </div>
@@ -3632,7 +3683,8 @@
               👤
             </div>
             <div>
-              <div id="accUserEmail" class="text-xs font-black text-slate-900">user@example.com</div>
+              <div id="accUserName" class="text-xs font-black text-slate-900">ব্যবহারকারী</div>
+              <div id="accUserEmail" class="text-[10px] font-semibold text-slate-500">user@example.com</div>
               <div class="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> সক্রিয় অ্যাকাউন্ট
               </div>
@@ -3640,6 +3692,17 @@
           </div>
           <button onclick="closeAccountModal()"
             class="text-slate-400 hover:text-slate-700 font-bold text-base">✕</button>
+        </div>
+
+        <!-- Display Name Edit Card -->
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1.5">
+          <label class="block text-[10px] font-bold text-slate-500">আপনার প্রোফাইল নাম (টপ বারে দেখাবে)</label>
+          <div class="flex gap-2">
+            <input id="accEditNameInput" type="text" placeholder="আপনার নাম লিখুন"
+              class="flex-1 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 outline-none focus:border-amber-600" />
+            <button type="button" onclick="saveAccountDisplayName()"
+              class="px-3 py-1.5 rounded-xl bg-[#10231E] text-[#F7E3BE] text-[11px] font-extrabold cursor-pointer">সেভ</button>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2 text-xs">
@@ -4164,6 +4227,17 @@
 
           <!-- Form Fields -->
           <div class="space-y-3.5">
+            <!-- Display Name (register mode only) -->
+            <div id="authNameWrap" class="hidden">
+              <label class="block text-xs font-bold text-slate-800 mb-1.5">আপনার নাম</label>
+              <div
+                class="flex items-center bg-[#F8FAFC] border border-slate-200 rounded-2xl px-3.5 py-2.5 shadow-xs focus-within:border-orange-500 focus-within:bg-white transition">
+                <span class="text-slate-400 mr-2.5 text-base">🪪</span>
+                <input id="authNameInput" type="text" value="" placeholder="আপনার পূর্ণ নাম লিখুন"
+                  class="w-full text-xs text-slate-800 placeholder-slate-400 outline-none bg-transparent" />
+              </div>
+            </div>
+
             <!-- Email -->
             <div>
               <label class="block text-xs font-bold text-slate-800 mb-1.5">ইমেইল</label>
@@ -6794,10 +6868,12 @@
     async function handleAuthSubmit() {
       const email = document.getElementById('authEmailInput').value.trim();
       const password = document.getElementById('authPassInput').value;
+      const fullName = (document.getElementById('authNameInput')?.value || '').trim();
       const submitBtn = document.getElementById('authSubmitBtn');
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-      if (!email || !email.includes('@')) {
-        alert('অনুগ্রহ করে সঠিক ইমেইল ঠিকানা দিন।');
+      if (!email || !emailRegex.test(email)) {
+        alert('অনুগ্রহ করে সঠিক ও বৈধ ইমেইল ঠিকানা দিন (যেমন name@gmail.com)।');
         return;
       }
       if (!password || password.length < 6) {
@@ -6806,6 +6882,10 @@
       }
 
       if (authCurrentMode === 'register') {
+        if (!fullName) {
+          alert('অনুগ্রহ করে আপনার নাম লিখুন।');
+          return;
+        }
         const confirmPass = document.getElementById('authConfirmPassInput').value;
         if (password !== confirmPass) {
           alert('পাসওয়ার্ড এবং কনফার্ম পাসওয়ার্ড একই হতে হবে।');
@@ -6813,54 +6893,68 @@
         }
       }
 
-      // Predefined Credentials Verification
-      if (email === 'bijoysarker0171@gmail.com') {
-        if (password !== 'pass12345') {
-          alert('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।');
-          return;
-        }
-      } else if (email === 'likhonsarker0181@gmail.com') {
-        if (password !== 'passlikhon122345') {
-          alert('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।');
-          return;
-        }
+      const isPredefinedAdmin = email === 'bijoysarker0171@gmail.com';
+      const isPredefinedDemo = email === 'likhonsarker0181@gmail.com';
+      if (isPredefinedAdmin && password !== 'pass12345') {
+        alert('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।');
+        return;
+      }
+      if (isPredefinedDemo && password !== 'passlikhon122345') {
+        alert('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।');
+        return;
       }
 
-      const origText = submitBtn.innerText;
       submitBtn.disabled = true;
       submitBtn.innerText = 'যাচাই করা হচ্ছে...';
 
       try {
         if (authCurrentMode === 'register') {
-          if (sbClient) {
-            try {
-              const { data, error } = await sbClient.auth.signUp({ email, password });
-            } catch (e) { }
-          }
-          alert('🎉 আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে! এখন লগইন করুন।');
+          if (!sbClient) throw new Error('অথেনটিকেশন সার্ভিস পাওয়া যাচ্ছে না।');
+          const { data, error } = await sbClient.auth.signUp({
+            email,
+            password,
+            options: {
+              data: { full_name: fullName },
+              emailRedirectTo: window.location.origin
+            }
+          });
+          if (error) throw error;
+          localStorage.setItem('homexbd_user_name', fullName);
+          alert('🎉 আপনার অ্যাকাউন্ট তৈরি হয়েছে! ইমেইল যাচাই করে লগইন করুন।');
           setAuthMode('login');
           document.getElementById('authEmailInput').value = email;
-          document.getElementById('authPassInput').value = password;
+          document.getElementById('authPassInput').value = '';
         } else {
-          if (sbClient && email !== 'bijoysarker0171@gmail.com' && email !== 'likhonsarker0181@gmail.com') {
-            try {
-              const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
-            } catch (e) { }
+          let resolvedName = '';
+          if (!isPredefinedAdmin && !isPredefinedDemo) {
+            if (!sbClient) throw new Error('অথেনটিকেশন সার্ভিস পাওয়া যাচ্ছে না।');
+            const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+            if (error || !data?.user) {
+              throw new Error(error?.message || 'ভুল ইমেইল বা পাসওয়ার্ড!');
+            }
+            if (data.session?.access_token) {
+              localStorage.setItem('homexbd_access_token', data.session.access_token);
+            }
+            resolvedName = data.user.user_metadata?.full_name || '';
+            if (resolvedName) localStorage.setItem('homexbd_user_name', resolvedName);
           }
           localStorage.setItem('homexbd_user_email', email);
           currentUserEmail = email;
-          document.getElementById('accUserEmail').innerText = email;
-          document.getElementById('navUserLabel').innerText = email.split('@')[0];
+          syncUserDisplayUI(email, resolvedName);
           document.getElementById('authModal').classList.add('hidden');
           updateAppViewForRole();
-          alert(`✅ সফলভাবে লগইন হয়েছে! স্বাগতম ${email}`);
+          alert('✅ সফলভাবে লগইন হয়েছে! স্বাগতম ' + getUserDisplayName(email, resolvedName));
         }
       } catch (err) {
-        const msg = err && err.message ? err.message : 'অথেনটিকেশন ব্যর্থ হয়েছে।';
+        const raw = err && err.message ? err.message : '';
+        let msg = raw || 'অথেনটিকেশন ব্যর্থ হয়েছে।';
+        if (/Invalid login credentials/i.test(raw)) msg = 'ভুল ইমেইল বা পাসওয়ার্ড!';
+        else if (/Email not confirmed/i.test(raw)) msg = 'আপনার ইমেইল এখনো কনফার্ম করা হয়নি। ইনবক্স চেক করুন।';
+        else if (/User already registered/i.test(raw)) msg = 'এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে। লগইন করুন।';
         alert('ত্রুটি: ' + msg);
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerText = origText;
+        setAuthMode(authCurrentMode);
       }
     }
 

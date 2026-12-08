@@ -59,6 +59,7 @@ export interface DataStore {
   ): Promise<SavedProject>;
   listProjects(userId: string): Promise<SavedProject[]>;
   deleteProject(userId: string, projectId: string): Promise<void>;
+  deleteAccount?(userId: string): Promise<void>;
   isAdmin(userId: string): Promise<boolean>;
   listPendingPayments(): Promise<AdminPaymentRequest[]>;
   approvePayment(

@@ -497,4 +497,15 @@ export class SupabaseDataStore implements DataStore {
 
     return mapPayment(data);
   }
+
+  async deleteAccount(userId: string): Promise<void> {
+    const { error } = await this.client.auth.admin.deleteUser(userId);
+    if (error) {
+      throw new ApiError(
+        500,
+        'ACCOUNT_DELETE_FAILED',
+        error.message || 'Could not delete account.',
+      );
+    }
+  }
 }
