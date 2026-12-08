@@ -4379,112 +4379,407 @@
 
     let currentAppLang = localStorage.getItem('homexbd_app_lang') || 'bn';
 
-    const i18nDict = {
+        const i18nDict = {
       en: {
-        'হিসাব শুরু করুন': 'Start Calculation',
+        'বাড়ি নির্মাণ ক্যালকুলেটর': 'House Cost Calculator',
+        'বাড়ির খরচ ক্যালকুলেটর': 'House Cost Calculator',
+        'অ্যাকাউন্ট': 'Account',
+        'প্রোফাইল': 'Profile',
+        'অ্যাডমিন প্যানেল': 'Admin Panel',
+        'লাইভ সিস্টেম কন্ট্রোল': 'Live System Control',
+        'বাজেট ও উপকরণ হিসাব': 'BUDGET & MATERIALS ESTIMATOR',
+        '১ মিনিটে': 'In 1 Minute',
+        'বাড়ির': 'Calculate',
+        'খরচ হিসাব করুন': 'House Cost',
         '১ মিনিটে বাড়ির খরচ হিসাব করুন': 'Calculate House Cost in 1 Minute',
-        'জমির মাপ ও তলা সংখ্যা দিয়ে তাৎক্ষণিক ম্যাটেরিয়াল ও বাজেট রিপোর্ট তৈরি করুন।': 'Instant material and budget report based on plot size and floor count.',
-        'আজকের বাজারদর (Live Rates)': 'Today\'s Market Rates (Live Rates)',
-        'দাম পরিবর্তন করুন': 'Change Rates',
-        'কুইক মিনি-ক্যালকুলেটর': 'Quick Mini-Calculators',
-        'ইটের হিসাব': 'Brick Calculation',
-        'ওয়াল ও গাঁথুনির ইট': 'Wall & brickwork',
+        'জমির মাপ ও তলা দিলেই রড, সিমেন্ট, ইট ও মোট বাজেটের সম্পূর্ণ হিসাব।': 'Enter plot size & floors for an instant rod, cement, brick & total budget estimate.',
+        'হিসাব শুরু করুন': 'Start Calculation',
+        'আজকের বাজারদর': "Today's Market Rates",
+        "আজকের বাজারদর (Live Rates)": "Today's Market Rates (Live Rates)",
+        'দেশব্যাপী গড় দর': 'Nationwide Avg.',
+        'সিমেন্ট': 'Cement',
+        'পিসিসি / ওপিসি': 'PCC / OPC',
+        '/ব্যাগ': '/bag',
+        'রড (৫০০ডব্লিউ)': 'Steel Rod (500W)',
+        'রড (MS Bar)': 'Steel Rod (MS Bar)',
+        'রড (500W)': 'Steel Rod (500W)',
+        'স্ট্যান্ডার্ড গ্রেড': 'Standard Grade',
+        '/টন': '/ton',
+        '১ নং ইট': '1st Class Brick',
+        'ইট (১ম শ্রেণি)': '1st Class Brick',
+        'পিকেট / অটো': 'Picket / Auto',
+        '/পিস': '/pc',
+        'মোটা বালু': 'Coarse Sand',
+        'ঢালাই মানের': 'Casting Grade',
+        '/সিএফটি': '/cft',
+        'সারা দেশের সাধারণ গড় দর': 'Average Market Rates Across Bangladesh',
+        'পূর্ণ তালিকা →': 'Full List →',
+        'পূর্ণ তালিকা দেখুন →': 'Full List →',
+        'ধাপভিত্তিক হিসাব': 'Stage Calculators',
+        'সব ক্যালকুলেটর': 'All Calculators',
+        'প্রয়োজনীয় হিসাব': 'ESSENTIAL TOOL',
         'ছাদ ঢালাই': 'Roof Casting',
-        'সিমেন্ট, বালু ও খোয়া': 'Cement, sand & stone',
-        'প্লাস্টার হিসাব': 'Plaster Calculation',
-        'ওয়াল প্লাস্টারের মসলা': 'Wall plaster mortar',
-        'রঙের হিসাব': 'Paint Calculation',
-        'ইন্টেরিয়র ও এক্সটেরিয়র': 'Interior & exterior',
-        'সাম্প্রতিক সেভ করা হিসাব': 'Recent Saved Calculations',
+        'সিমেন্ট, বালু, খোয়া ও রডের সঠিক অনুপাত': 'Exact cement, sand, stone & rebar ratio',
+        'রড': 'Rebar',
+        'বালু ও খোয়া': 'Sand & Stone',
+        'ইটের হিসাব': 'Brick Calc',
+        'দেয়াল ও গাঁথুনির ইট': 'Wall & masonry bricks',
+        'প্লাস্টারের হিসাব': 'Plaster Calc',
+        'প্লাস্টার হিসাব': 'Plaster Calc',
+        'দেয়ালের মসলা ও সিমেন্ট': 'Wall mortar & cement',
+        'রঙের হিসাব': 'Paint Calc',
+        'ভেতর ও বাইরের রঙ': 'Interior & exterior paint',
+        'আমার সংরক্ষিত হিসাব': 'My Saved Estimates',
+        'সব দেখুন': 'View All',
         'সব দেখুন (১)': 'View All (1)',
+        'আমার বাড়ি': 'My House',
+        'স্ট্যান্ডার্ড': 'Standard',
+        'ইকোনমি': 'Economy',
+        'প্রিমিয়াম': 'Premium',
+        'আনুমানিক বাজেট': 'Estimated Budget',
+        'কাঠামো': 'Structure',
+        'ফিনিশিং': 'Finishing',
+        'ইউটিলিটি': 'Utility',
+        'নির্মাণ নির্দেশিকা': 'CONSTRUCTION GUIDE',
+        'ধাপে ধাপে বাড়ি নির্মাণের সম্পূর্ণ গাইড': 'Complete Step-by-Step House Building Guide',
+        'মাটি পরীক্ষা ও ফাউন্ডেশন থেকে ফিনিশিং পর্যন্ত করণীয়': 'From soil testing & foundation to final finishing',
+        '১. জমি ও কাঠামো': '1. Land & Structure',
+        '২. প্ল্যান ও মান': '2. Plan & Quality',
+        '৩. রেট ও রিপোর্ট': '3. Rates & Report',
+        'মোট প্রায়': 'Est. Total',
+        'আইসোমেট্রিক': 'Isometric',
+        'কলাম গ্রিড': 'Column Grid',
+        'স্কেলেটন': 'Skeleton',
+        'গ্রিড': 'Grid',
+        '🧊 3D মডেল': '🧊 3D Model',
+        '⚡ সুপার ফাস্ট': '⚡ Super Fast',
+        '✓ 📋 ডিটেইল': '✓ 📋 Detailed',
+        'বাড়ির ধরন': 'Building Type',
+        '🏢 RCC বাড়ি': '🏢 RCC Building',
+        '🏠 ইট-ছাদ': '🏠 Brick Slab',
+        '🛖 টিনশেড': '🛖 Tin-Shed',
+        'কী দিয়ে শুরু করবেন': 'Start With',
+        '📐 বাড়ির মাপ': '📐 House Area',
+        '🗺️ জমির মাপ': '🗺️ Plot Size',
+        '🚪 শুধু রুম সংখ্যা': '🚪 Rooms Only',
+        '📂 অটোক্যাড (DXF)': '📂 AutoCAD (DXF)',
+        'প্রতি তলার বিল্ডিং এরিয়া (sft)': 'Per Floor Built-up Area (sft)',
+        'রুম সংখ্যা অনুযায়ী আনুমানিক মাপ': 'Estimated Area by Room Count',
+        'বেডরুম': 'Bedrooms',
+        'টয়লেট': 'Toilets',
+        'টয়লেট': 'Toilets',
+        'ড্রয়িং-ডাইনিং': 'Living-Dining',
+        'রান্নাঘর': 'Kitchen',
+        'বারান্দা': 'Veranda',
+        'অটোক্যাড প্ল্যান (.dxf) ফাইল দিন': 'Upload AutoCAD Plan (.dxf)',
+        'ফাইল আপলোড করলে বাউন্ডারি এরিয়া অটো হিসাব হবে।': 'Boundary area is auto-calculated on upload.',
+        '✓ ▭ আয়তাকার': '✓ ▭ Rectangular',
+        '⏢ চার পাশ অসমান': '⏢ Irregular 4-Side',
+        'ফার (FAR) নিয়ম': 'FAR Rule',
+        '✓ জায়গা+FAR': '✓ Setback+FAR',
+        'FAR ছাড়া': 'No FAR',
+        'পুরো জমিতে': 'Full Plot',
+        'এলাকা (কত জায়গা ছাড়তে হবে)': 'Zone (Setback Rule)',
+        '✓ সিটি / রাজউক': '✓ City / RAJUK',
+        'পৌরসভা': 'Municipality',
+        'গ্রাম / ইউনিয়ন': 'Village / Union',
+        'কয় তলা (সর্বোচ্চ ৩০)': 'Total Floors (Max 30)',
+        'পরবর্তী ধাপ: প্ল্যান ও নির্মাণের মান': 'Next: Plan & Quality →',
+        '← পূর্ববর্তী': '← Previous',
+        'পরবর্তী: রেট ও রিপোর্ট →': 'Next: Rates & Report →',
+        'মোট খরচ ও ড্রয়িং দেখুন ✓': 'View Cost & Drawings ✓',
+        'রিপোর্টে দাম দেখান': 'Show Prices in Report',
+        'বন্ধ করলে PDF, Word ও Excel থেকে দাম সরবে': 'Hide prices from PDF, Word & Excel when off',
+        'মালামালের পূর্ণ তালিকা': 'Full Material BOQ',
+        'সিমেন্ট, বালু, খোয়া, রড পরিমাণ × দাম দেখাবে': 'Show cement, sand, stone & steel qty × cost',
+        '📄 PDF ও Excel-এর হেডার, ফুটার ও স্বাক্ষর': '📄 PDF & Excel Header, Footer & Signature',
+        'লিখুন ▾': 'Edit ▾',
+        'ডিটেইল মাপ ও পরিমাণ (ফাঁকা = অটো)': 'Detail Dimensions & Quantities (Blank = Auto)',
+        'প্রতি তলার উচ্চতা (ft)': 'Floor Height (ft)',
+        'ছাদ পুরুত্ব (in)': 'Slab Thickness (in)',
+        'দরজার উচ্চতা (ft)': 'Door Height (ft)',
+        'দরজার প্রস্থ (ft)': 'Door Width (ft)',
+        'দরজার সংখ্যা': 'Door Count',
+        'জানালার উচ্চতা (ft)': 'Window Height (ft)',
+        'জানালার প্রস্থ (ft)': 'Window Width (ft)',
+        'জানালার সংখ্যা': 'Window Count',
+        'সামনে ছাড় (ft)': 'Front Setback (ft)',
+        'পেছনে ছাড় (ft)': 'Back Setback (ft)',
+        'প্রতি পাশে ছাড় (ft)': 'Side Setback (ft)',
+        'মেঝে টাইলস (sft)': 'Floor Tiles (sft)',
+        'দেয়াল টাইলস (sft)': 'Wall Tiles (sft)',
+        'থাই জানালা (sft)': 'Thai Window (sft)',
+        'গ্রিল (sft)': 'Grill (sft)',
+        'দাম ও লেবার নিজে বদলান (ফাঁকা = অটো রেট)': 'Customize Rates & Labor (Blank = Auto)',
+        'রিসেট': 'Reset',
+        'সিমেন্ট/ব্যাগ': 'Cement/Bag',
+        'রড/কেজি': 'Steel/Kg',
+        'ইট/পিস': 'Brick/Pc',
+        'সিলেট বালু': 'Sylhet Sand',
+        'লোকাল বালু': 'Local Sand',
+        'পাথর/খোয়া': 'Stone/Khoa',
+        'মেঝে টাইলস': 'Floor Tiles',
+        'দেয়াল টাইলস': 'Wall Tiles',
+        'রং ৳/sft': 'Paint ৳/sft',
+        'মেইন দরজা': 'Main Door',
+        'রুম দরজা': 'Room Door',
+        'টয়লেট দরজা': 'Toilet Door',
+        'থাই জানালা': 'Thai Window',
+        'গ্রিল ৳/sft': 'Grill ৳/sft',
+        'স্যানিটারি': 'Sanitary',
+        'সিভিল লেবার': 'Civil Labor',
+        'ইলেক. মাল': 'Elec. Mat.',
+        'প্লাম্ব. মাল': 'Plumb. Mat.',
+        'প্রতি লিফট ৳': 'Per Lift ৳',
+        'বেজমেন্ট (মাটির নিচে তলা, ০–১০)': 'Basement (Underground Floors, 0–10)',
+        'লিফট (৬ তলা বা বেশি)': 'Lift (6+ Floors)',
+        'লিফটের দাম ধরব না': 'Exclude Lift',
+        'লিফটের দাম ধরুন': 'Include Lift',
+        'পার্কিং ছাড়া': 'No Parking',
+        '🅿️ পার্কিংসহ': '🅿️ With Parking',
+        'মাটির অবস্থা (জানা না থাকলে মাঝারি)': 'Soil Condition (Medium if unknown)',
+        'শক্ত / উঁচু জমি': 'Hard / High Land',
+        'মাঝারি': 'Medium',
+        'নরম / ভরাট': 'Soft / Filled',
+        'ফাউন্ডেশন': 'Foundation',
+        'অটো': 'Auto',
+        'খোলা ফুটিং': 'Open Footing',
+        'ম্যাট': 'Mat',
+        'পাইল': 'Pile',
+        'নির্মাণের মান': 'Construction Quality',
+        'হিসাবে কী কী ধরবেন': 'Items to Include',
+        'সেপটিক ও পানির ট্যাংক': 'Septic & Water Tank',
+        'ইলেকট্রিক ওয়্যারিং': 'Electrical Wiring',
+        'প্লাম্বিং ও স্যানিটারি': 'Plumbing & Sanitary',
+        'টিউবওয়েল ও বিদ্যুৎ': 'Tubewell & Power',
+        'বাইরের কাজ (ড্রেন)': 'External Works',
+        'নকশা-ফি ও অপ্রত্যাশিত': 'Design & Contingency',
+        'সেভ করা প্রজেক্টসমূহ': 'Saved Projects',
+        'আপনার সংরক্ষিত বাড়ি নির্মাণের হিসাব ও রিপোর্ট': 'Your saved house cost estimates and reports',
+        'প্রজেক্টের নাম লিখুন...': 'Search project name...',
+        'এখনো কোনো প্রজেক্ট সেভ করা হয়নি।': 'No projects saved yet.',
+        'নির্মাণ গাইড ও ব্যবহারবিধি': 'Construction Guide & Usage',
+        'ইঞ্জিনিয়ারিং টিপস, খরচ কমানোর কৌশল ও ম্যাটেরিয়াল যাচাই গাইড': 'Engineering tips, cost-saving tricks & material checks',
+        'সবগুলো': 'All',
+        'ব্যবহারবিধি': 'How to Use',
+        'খরচ কমানোর টিপস': 'Cost Saving',
+        'ম্যাটেরিয়াল যাচাই': 'Materials',
+        'সম্পূর্ণ গাইড পড়ুন': 'Read Full Guide',
         'হোম': 'Home',
         'ক্যালকুলেটর': 'Calculator',
         'সেভড': 'Saved',
         'গাইড': 'Guide',
-        'অ্যাকাউন্ট': 'Account',
-        'কুইক ইটের হিসাব (৫ ইঞ্চি দেয়াল)': 'Quick Brick Calculation (5" Wall)',
-        'কুইক ছাদ ঢালাইয়ের হিসাব (৫ ইঞ্চি পুরু)': 'Quick Roof Casting Calculation (5" Slab)',
-        'কুইক প্লাস্টারের হিসাব': 'Quick Plaster Calculation',
-        'কুইক রঙের হিসাব': 'Quick Paint Calculation',
-        'ক্ষেত্রফল দিন (বর্গফুট / Sq.ft)': 'Enter Area (Sq.ft)',
-        'ঠিক আছে': 'OK',
+        'খরচের বিস্তারিত, ড্রয়িং ও BOQ': 'Cost Details, Drawings & BOQ',
+        'মোট আনুমানিক খরচ': 'Total Estimated Cost',
+        '📐 স্ট্রাকচার, কলাম গ্রিড ও 3D': '📐 Structure, Column Grid & 3D',
+        '👆 ড্র্যাগ করে ঘোরান ও জুম করুন (অটো ঘুরবে না)': '👆 Drag to rotate & zoom (no auto-rotate)',
+        '🦴 শুধু পিলার ও তলা': '🦴 Skeleton Only',
+        '🏢 সলিড': '🏢 Solid',
+        '🏗️ ধাপভিত্তিক খরচ (ফাউন্ডেশন থেকে রং)': '🏗️ Stage Breakdown (Foundation to Paint)',
+        '💳 কিস্তি (Installment) পরিকল্পনা': '💳 Installment Plan',
+        '🧱 মালামালের পূর্ণ তালিকা (BOQ)': '🧱 Full Material List (BOQ)',
+        '💾 প্রজেক্ট সেভ করুন': '💾 Save Project',
         'বন্ধ করুন': 'Close',
-        'বাড়ি নির্মাণ গাইডলাইন': 'Construction Guidelines',
-        'সেভ করা হিসাবসমূহ': 'Saved Calculations',
-        'বাড়ি নির্মাণের ধাপসমূহ': 'Steps of House Construction',
-        'মাটি পরীক্ষা ও ফাউন্ডেশন': 'Soil Test & Foundation',
-        'অনুমোদন ও রাজউক নিয়মাবলী': 'Approval & Building Codes',
-        'ম্যাটেরিয়াল কোয়ালিটি যাচাই': 'Material Quality Checklist',
-        'খরচ ১০% কমানোর উপায়': 'How to Save 10% Cost',
-        'বাচ্চাদের রুম, ডাইনিং ও লিভিং এর ডিজাইন আইডিয়া': 'Room, Dining & Living Design Ideas',
-        'বাড়ি নির্মাণের ধাপ': 'House Construction Steps',
-        'মাটি পরীক্ষা': 'Soil Testing',
-        'রাজউক নিয়মাবলী': 'Building Rules',
-        'কোয়ালিটি গাইড': 'Quality Guide',
-        'খরচ সাশ্রয়': 'Cost Saving',
-        'ইন্টেরিয়র গাইড': 'Interior Guide',
-        'পাসওয়ার্ড': 'Password',
-        'পাসওয়ার্ড নিশ্চিত করুন': 'Confirm Password',
-        'লগইন করুন': 'Log In',
+        'বিস্তারিত দেখুন →': 'View Details →',
+        'আজকের বাজারদর ও হিসাব': "Today's Rate & Quick Calc",
+        'দর পরিবর্তন করে ক্যালকুলেটরেও সেট করতে পারবেন।': 'Update rate here to sync with the calculator.',
+        'এই দর সেট করুন ✓': 'Apply This Rate ✓',
+        'লগইন': 'Log In',
         'নতুন অ্যাকাউন্ট': 'New Account',
+        'আপনার নাম': 'Your Name',
+        'আপনার পূর্ণ নাম লিখুন': 'Enter your full name',
+        'ইমেইল': 'Email',
+        'পাসওয়ার্ড': 'Password',
+        'আপনার পাসওয়ার্ড লিখুন': 'Enter your password',
+        'পাসওয়ার্ড নিশ্চিত করুন': 'Confirm Password',
+        'আবার পাসওয়ার্ড লিখুন': 'Re-enter password',
         'মনে রাখুন': 'Remember me',
         'পাসওয়ার্ড ভুলে গেছেন?': 'Forgot Password?',
-        'সিমেন্ট': 'Cement',
-        'রড (500W)': 'Steel Rod (500W)',
-        '১ নং ইট': '1st Class Brick',
-        'বালু (ভিটি)': 'Sand (Viti)',
-        '/ব্যাগ': '/bag',
-        '/টন': '/ton',
-        '/পিস': '/pc',
-        '/সিএফটি': '/cft',
-        'বর্গফুট': 'Sq.ft',
-        'কাঠা': 'Katha',
-        'শতাংশ': 'Decimal',
-        'ফ্লোর সংখ্যা': 'Number of Floors',
-        'ফাউন্ডেশন': 'Foundation',
-        'তলা': 'Floors',
-        'কোয়ালিটি / গ্রেড': 'Quality / Grade',
-        'ইকোনমি': 'Economy',
-        'স্ট্যান্ডার্ড': 'Standard',
-        'প্রিমিয়াম': 'Premium',
-        'লোকেশন': 'Location',
-        'ঢাকা বিভাগ': 'Dhaka Division',
-        'চট্টগ্রাম বিভাগ': 'Chattogram Division',
-        'অন্যান্য বিভাগ': 'Other Divisions',
-        'খরচের বিবরণী': 'Cost Breakdown',
-        'খরচের বিস্তারিত হিসাব': 'Detailed Cost Breakdown',
-        'মোট আনুমানিক খরচ': 'Total Estimated Cost',
-        'প্রজেক্ট সেভ করুন': 'Save Project',
-        'সার্চ করুন': 'Search...',
-        'এখনও কোনো হিসাব সেভ করা হয়নি।': 'No calculations saved yet.',
-        'গাইড পড়ুন': 'Read Guide',
+        'লগইন করুন': 'Log In',
+        'অ্যাকাউন্ট তৈরি করুন': 'Create Account',
+        'অথবা': 'OR',
+        'Google দিয়ে চালিয়ে যান': 'Continue with Google',
+        'ইট, বালু, সিমেন্ট ও রডের রিয়েল-টাইম হিসাব': 'Real-time brick, sand, cement & steel estimates',
+        'সক্রিয় অ্যাকাউন্ট': 'Active Account',
+        'আপনার প্রোফাইল নাম (টপ বারে দেখাবে)': 'Profile Name (shown in top bar)',
+        'আপনার নাম লিখুন': 'Enter your name',
+        'সেভ': 'Save',
+        'প্ল্যান স্ট্যাটাস': 'Plan Status',
         'ফ্রি প্ল্যান (Free)': 'Free Plan',
         'ডিভাইস স্ট্যাটাস': 'Device Status',
         'বাইন্ডেড (Active)': 'Bound (Active)',
-        'ফুল সিস্টেম অ্যাক্সেস': 'Full System Access',
-        'সুপার অ্যাডমিন (Admin)': 'Super Admin',
         'অ্যাপের ভাষা নির্বাচন করুন': 'Select App Language',
-        'বাংলা নাকি English?': 'Bangla or English?'
+        'বাংলা নাকি English?': 'Bangla or English?',
+        '🏠 বাড়ি নির্মাণ হিসাব অ্যাপ': '🏠 House Cost Estimator App',
+        'আপনার অ্যাকাউন্ট দিয়ে হিসাব সংরক্ষণ, রিপোর্ট তৈরি ও যে কোনো সময় ডাটা ক্লাউডে সুরক্ষিত থাকবে।': 'Save estimates, generate reports & keep your data safe anytime.',
+        '🚪 লগআউট করুন': '🚪 Log Out',
+        '🗑️ অ্যাকাউন্ট ডিলিট করুন': '🗑️ Delete Account',
+        'কোম্পানি / ইঞ্জিনিয়ারের নাম': 'Company / Engineer Name',
+        'ক্লায়েন্টের নাম ও ঠিকানা': 'Client Name & Address',
+        'ফুটার নোট / স্বাক্ষর পদবি': 'Footer Note / Signatory Title',
+        'ব্যবহারকারী': 'User',
+        'প্রতি তলায় কয়টা পরিবার/ফ্ল্যাট': 'Flats / Families per Floor',
+        'প্ল্যানে কয়টা ঘর? (ফাঁকা = অটো)': 'Rooms per Flat? (Blank = Auto)',
+        'কলাম সংখ্যা': 'Column Count',
+        '🏛️ ছাদ, পার্কিং, বেজমেন্ট ও লিফট': '🏛️ Slab, Parking, Basement & Lift',
+        'ছাদের ধরন': 'Roof Type',
+        'ছাদ ঢালাইসহ': 'With RCC Slab',
+        'ছাদ ছাড়া': 'No RCC Slab',
+        'নিচতলায় গাড়ি পার্কিং': 'Ground Floor Parking',
+        '🧱 মাটি, ফাউন্ডেশন ও নির্মাণের মান': '🧱 Soil, Foundation & Quality',
+        'ফাউন্ডেশন ও কলাম ডিটেইল (ফাঁকা = অটো)': 'Foundation & Column Details (Blank = Auto)',
+        'কলামের ফাঁক (ft)': 'Column Span (ft)',
+        'ফুটিং মাপ (ft)': 'Footing Size (ft)',
+        'ভবিষ্যতে আরও তলা': 'Future Extra Floors',
+        'ম্যাটের পুরুত্ব (in)': 'Mat Thickness (in)',
+        'পাইলের সংখ্যা': 'Pile Count',
+        'পাইলের দৈর্ঘ্য (ft)': 'Pile Length (ft)',
+        'পাইল ৳/rft': 'Pile ৳/rft',
+        '✓ বাউন্ডারি ছাড়া': '✓ No Boundary Wall',
+        'বাউন্ডারি ওয়ালসহ': 'With Boundary Wall',
+        'RCC-তে যান': 'Switch to RCC',
+        'ইটের দেয়াল বা টিনশেডে বেজমেন্ট আর ২ তলার বেশি হয় না। বেশি তলা লাগলে RCC বাড়ি বেছে নিন, মাপ আগের মতোই থাকবে।': 'Brick-slab or tin-shed does not support basement or >2 floors. Switch to RCC for more floors.',
+        '১-মিনিট ক্যালকুলেটর ব্যবহারের সঠিক নিয়মাবলী': 'How to Use the 1-Minute Calculator',
+        'কীভাবে জমির মাপ (কাঠা/শতাংশ/বর্গফুট) এবং ফাউন্ডেশন সেট করে নির্ভুল এস্টিমেট বের করবেন।': 'How to enter plot size (Katha/Decimal/Sq.ft) and foundation for an accurate estimate.',
+        'বাড়ি নির্মাণে খরচ কমানোর ১০টি কার্যকরী উপায় (Bonus Guide)': '10 Effective Ways to Reduce Construction Cost',
+        'কাঠামোর মজবুতি ঠিক রেখেও ১৫-২০% পর্যন্ত নির্মাণ খরচ সাশ্রয় করার ইন্টেলিজেন্ট কৌশল।': 'Smart techniques to save 15-20% cost without compromising structural strength.',
+        'ভালো মানের ইট, রড ও সিমেন্ট চেনার সহজ উপায়': 'How to Identify Quality Brick, Steel & Cement',
+        'নির্মাণ সাইটে মালামাল নামানোর আগে যে পরীক্ষাগুলো অবশ্যই নিজে করে নেবেন।': 'Essential on-site quality checks before unloading materials.',
+        'ফাউন্ডেশন ও ছাদ ঢালাইয়ের গুরুত্বপূর্ণ সতর্কতা': 'Critical Foundation & Slab Casting Tips',
+        'ছাদ ঢালাই ও কিউরিংয়ের সময় সামান্য ভুলের কারণে ভবিষ্যতে ছাদ চুঁইয়ে পানি পড়তে পারে।': 'Prevent roof leakage with proper casting and curing practices.',
+        '২ মিনিট পাঠ': '2 min read',
+        '৩ মিনিট পাঠ': '3 min read',
+        '৪ মিনিট পাঠ': '4 min read',
+        'মোট ইট লাগবে:': 'Total Bricks Needed:',
+        'সিমেন্ট লাগবে:': 'Cement Needed:',
+        'আনুমানিক ইটের দাম:': 'Estimated Brick Cost:',
+        'বালু লাগবে:': 'Sand Needed:',
+        'খোয়া/পাথর লাগবে:': 'Stone / Khoa Needed:',
+        'চিকন বালু লাগবে:': 'Fine Sand Needed:',
+        'সিলার/প্রাইমার:': 'Sealer / Primer:',
+        'প্লাস্টিক পেইন্ট (২ কোট):': 'Plastic Paint (2 Coats):',
+        'কুইক ছাদ ঢালাইয়ের হিসাব (৫ ইঞ্চি পুরু)': 'Quick Roof Casting Calc (5" Slab)',
+        'কুইক প্লাস্টারের হিসাব': 'Quick Plaster Calc',
+        'কুইক রঙের হিসাব': 'Quick Paint Calc',
+        'গাইড শিরোনাম': 'Guide Title',
+        'শর্তাবলী': 'Terms',
+        'গোপনীয়তা নীতিতে': 'Privacy Policy',
+        'সম্মত হচ্ছেন।': '',
+        'চালিয়ে যাওয়ার মাধ্যমে আপনি আমাদের': 'By continuing, you agree to our',
+        'ও': 'and',
+        'উত্তর বাহু': 'North Side',
+        'দক্ষিণ বাহু': 'South Side',
+        'পূর্ব বাহু': 'East Side',
+        'পশ্চিম বাহু': 'West Side',
+        'কর্ণ (ঐচ্ছিক)': 'Diagonal (Optional)',
+        'ফ্ল্যাট': 'Flats',
+        'ঠিক আছে': 'OK'
       }
     };
 
+    const enPhrasePairs = [
+      ['ধাপ ১ / ৩ — জমি ও কাঠামোর মাপ দিন', 'Step 1 / 3 — Land & Structure'],
+      ['ধাপ ২ / ৩ — প্ল্যান ও নির্মাণের মান', 'Step 2 / 3 — Plan & Quality'],
+      ['ধাপ ৩ / ৩ — বাজারদর ও রিপোর্ট', 'Step 3 / 3 — Rates & Report'],
+      ['মোট ক্ষেত্রফল:', 'Total Area:'],
+      ['প্রতি তলায়', 'per floor'],
+      ['মোট বিল্ডিং এরিয়া', 'total built-up'],
+      ['জমির দৈর্ঘ্য', 'Plot Length'],
+      ['জমির প্রস্থ', 'Plot Width'],
+      ['উত্তর বাহু', 'North Side'],
+      ['দক্ষিণ বাহু', 'South Side'],
+      ['পূর্ব বাহু', 'East Side'],
+      ['পশ্চিম বাহু', 'West Side'],
+      ['কর্ণ (ঐচ্ছিক)', 'Diagonal (Opt.)'],
+      ['মাটির ওপরে', 'Above Ground'],
+      ['বেজমেন্ট', 'Basement'],
+      ['টি বেজমেন্ট', 'Basements'],
+      ['নিচতলা পার্কিং', 'Ground Parking'],
+      ['আইসোমেট্রিক:', 'Isometric:'],
+      ['ফাউন্ডেশন থেকে ছাদ', 'Foundation to Roof'],
+      ['১. ফাউন্ডেশন', '1. Foundation'],
+      ['১ক. বেজমেন্ট নির্মাণ', '1a. Basement Construction'],
+      ['২. কলাম, বিম ও ছাদ (স্ট্রাকচার)', '2. Columns, Beams & Slab (Structure)'],
+      ['৩. ইটের গাঁথুনি ও প্লাস্টার', '3. Brickwork & Plaster'],
+      ['৪. দরজা, জানালা ও গ্রিল', '4. Doors, Windows & Grill'],
+      ['৫. টাইলস ও ফ্লোর ফিনিশিং', '5. Tiles & Floor Finishing'],
+      ['৬. ইলেকট্রিক ওয়্যারিং', '6. Electrical Wiring'],
+      ['৭. প্লাম্বিং ও স্যানিটারি', '7. Plumbing & Sanitary'],
+      ['৮. রং ও ফাইনাল ফিনিশিং', '8. Painting & Final Finishing'],
+      ['৯. ট্যাংক, বাউন্ডারি ও অন্যান্য', '9. Tank, Boundary & Misc.'],
+      ['১ম কিস্তি: শুরু ও ফাউন্ডেশন', '1st Installment: Start & Foundation'],
+      ['২য় কিস্তি: কলাম, বিম ও ছাদ', '2nd Installment: Structure & Slab'],
+      ['৩য় কিস্তি: গাঁথুনি ও প্লাস্টার', '3rd Installment: Brickwork & Plaster'],
+      ['৪র্থ কিস্তি: টাইলস, ইলেকট্রিক ও প্লাম্বিং', '4th Installment: Tiles, Elec & Plumb'],
+      ['৫ম কিস্তি: রং ও হ্যান্ডওভার', '5th Installment: Paint & Handover'],
+      ['সিমেন্ট (পিসিসি / ওপিসি)', 'Cement (PCC / OPC)'],
+      ['রড ৫০০ডব্লিউ (স্ট্যান্ডার্ড গ্রেড)', 'Steel 500W (Standard Grade)'],
+      ['১ নং ইট (পিকেট / অটো)', '1st Class Brick (Picket / Auto)'],
+      ['মোটা বালু (ঢালাই মানের)', 'Coarse Sand (Casting Grade)'],
+      ['সিলেট বালু', 'Sylhet Sand'],
+      ['লোকাল বালু', 'Local Sand'],
+      ['পাথর / খোয়া', 'Stone / Khoa'],
+      ['মেঝের টাইলস', 'Floor Tiles'],
+      ['দেয়ালের টাইলস', 'Wall Tiles'],
+      ['রং (মাল+মজুরি)', 'Paint (Mat.+Labor)'],
+      ['সিমেন্ট', 'Cement'],
+      ['রড (MS Bar)', 'Steel Rod (MS Bar)'],
+      ['ইট (১ম শ্রেণি)', '1st Class Brick'],
+      ['আজ সংরক্ষিত', 'Saved Today'],
+      ['বর্গফুট', 'Sq.ft'],
+      ['ইউনিট', 'Units'],
+      ['ফ্ল্যাট', 'Flats'],
+      ['বেড', 'Beds'],
+      ['টয়লেট', 'Toilets'],
+      ['টয়লেট', 'Toilets'],
+      ['রান্নাঘর', 'Kitchen'],
+      ['বারান্দা', 'Veranda'],
+      ['কলাম', 'Cols'],
+      ['তলা', 'Floors'],
+      ['ফাউন্ডেশন', 'Foundation'],
+      ['ফুটিং', 'Footing'],
+      ['ম্যাট', 'Mat'],
+      ['পাইল', 'Pile'],
+      ['ব্যাগ', 'Bags'],
+      ['বস্তা', 'Bags'],
+      ['কেজি', 'Kg'],
+      ['পিস', 'Pcs'],
+      ['সিএফটি', 'CFT'],
+      ['লিটার', 'Liters'],
+      ['লাখ', 'Lakh'],
+      ['কোটি', 'Crore'],
+      ['পরিমাণ', 'Quantity'],
+      ['দর', 'Rate'],
+      ['মোট খরচ', 'Total Cost'],
+      ['(নেই)', '(None)'],
+      ['অটো', 'Auto'],
+      ['ছাদসহ', 'With Roof'],
+      ['ইট-দেয়াল', 'Brick Wall'],
+      ['মিনিট পাঠ', 'min read'],
+      ['জন', 'Users'],
+    ].sort((a, b) => b[0].length - a[0].length);
+
+    const bnToEnDigitMap = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+    function translateBnToEn(str) {
+      if (!str) return str;
+      const trimmed = str.trim();
+      if (i18nDict.en[trimmed]) {
+        return str.replace(trimmed, i18nDict.en[trimmed]);
+      }
+      let out = str;
+      for (const [bn, en] of enPhrasePairs) {
+        if (out.includes(bn)) out = out.split(bn).join(en);
+      }
+      out = out.replace(/[০-৯]/g, d => bnToEnDigitMap[d] || d);
+      return out;
+    }
+
     let originalTextNodes = new Map();
+    let originalPlaceholders = new Map();
 
     function setAppLanguage(lang) {
       currentAppLang = lang;
       localStorage.setItem('homexbd_app_lang', lang);
-
-      const btnBn = document.getElementById('langBtnBn');
-      const btnEn = document.getElementById('langBtnEn');
-      if (btnBn && btnEn) {
-        if (lang === 'en') {
-          btnEn.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#10231E] text-[#F5D7A6] shadow-xs transition';
-          btnBn.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full text-slate-500 hover:text-slate-800 transition';
-        } else {
-          btnBn.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#10231E] text-[#F5D7A6] shadow-xs transition';
-          btnEn.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full text-slate-500 hover:text-slate-800 transition';
-        }
-      }
 
       const accBtnBn = document.getElementById('accLangBtnBn');
       const accBtnEn = document.getElementById('accLangBtnEn');
@@ -4492,12 +4787,12 @@
       const checkEn = document.getElementById('accLangCheckEn');
       if (accBtnBn && accBtnEn) {
         if (lang === 'en') {
-          accBtnEn.className = 'flex items-center justify-between px-3 py-2.5 rounded-xl border border-blue-900 bg-blue-900 text-white font-extrabold text-xs shadow-sm transition-all';
+          accBtnEn.className = 'flex items-center justify-between px-3 py-2.5 rounded-xl border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] font-extrabold text-xs shadow-sm transition-all';
           accBtnBn.className = 'flex items-center justify-between px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-xs hover:bg-slate-100 transition-all';
           if (checkEn) checkEn.classList.remove('hidden');
           if (checkBn) checkBn.classList.add('hidden');
         } else {
-          accBtnBn.className = 'flex items-center justify-between px-3 py-2.5 rounded-xl border border-blue-900 bg-blue-900 text-white font-extrabold text-xs shadow-sm transition-all';
+          accBtnBn.className = 'flex items-center justify-between px-3 py-2.5 rounded-xl border border-[#BA7E37] bg-[#10231E] text-[#F7E3BE] font-extrabold text-xs shadow-sm transition-all';
           accBtnEn.className = 'flex items-center justify-between px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-xs hover:bg-slate-100 transition-all';
           if (checkBn) checkBn.classList.remove('hidden');
           if (checkEn) checkEn.classList.add('hidden');
@@ -4509,168 +4804,30 @@
 
     function applyLanguageToDOM() {
       const isEn = currentAppLang === 'en';
+      document.documentElement.lang = isEn ? 'en' : 'bn';
 
-      calculateQuickBricks();
-      calculateQuickRoof();
-      calculateQuickPlaster();
-      calculateQuickPaint();
+      if (typeof calculateQuickBricks === 'function') calculateQuickBricks();
+      if (typeof calculateQuickRoof === 'function') calculateQuickRoof();
+      if (typeof calculateQuickPlaster === 'function') calculateQuickPlaster();
+      if (typeof calculateQuickPaint === 'function') calculateQuickPaint();
 
-      const walker = document.createTreeWalker(
-        document.body,
-        NodeFilter.SHOW_TEXT,
-        null,
-        false
-      );
-
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
       let node;
-      while (node = walker.nextNode()) {
+      while ((node = walker.nextNode())) {
+        const parentTag = node.parentElement ? node.parentElement.tagName : '';
+        if (parentTag === 'SCRIPT' || parentTag === 'STYLE') continue;
         const text = node.nodeValue.trim();
         if (!text) continue;
-
-        if (!originalTextNodes.has(node)) {
-          originalTextNodes.set(node, node.nodeValue);
-        }
-
-        const original = originalTextNodes.get(node);
-        const originalTrimmed = original.trim();
-
-        if (isEn) {
-          if (i18nDict.en[originalTrimmed]) {
-            node.nodeValue = original.replace(originalTrimmed, i18nDict.en[originalTrimmed]);
-          }
-        } else {
-          node.nodeValue = original;
-        }
+        if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+        const orig = originalTextNodes.get(node);
+        node.nodeValue = isEn ? translateBnToEn(orig) : orig;
       }
-    }
 
-    function toBnDigits(num) {
-      if (currentAppLang === 'en') {
-        return String(num);
-      }
-      const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-      return String(num).replace(/[0-9]/g, d => bn[d]);
-    }
-
-    function calculateQuickBricks() {
-      const input = document.getElementById('brickAreaInput');
-      const sqft = parseFloat(input?.value || '1000') || 0;
-      const bricks = Math.round(sqft * 5);
-      const cement = Math.round(sqft * 0.03);
-      const cost = Math.round(bricks * 12);
-
-      const countEl = document.getElementById('qbBrickCount');
-      const cementEl = document.getElementById('qbCementBags');
-      const costEl = document.getElementById('qbBrickCost');
-
-      const isEn = currentAppLang === 'en';
-      if (countEl) countEl.innerText = (isEn ? bricks.toLocaleString('en-US') + ' pcs' : toBnDigits(bricks) + ' পিস');
-      if (cementEl) cementEl.innerText = (isEn ? cement + ' bags' : toBnDigits(cement) + ' বস্তা');
-      if (costEl) costEl.innerText = '৳' + (isEn ? cost.toLocaleString('en-US') : toBnDigits(cost.toLocaleString('en-IN')));
-    }
-
-    function calculateQuickRoof() {
-      const input = document.getElementById('roofAreaInput');
-      const sqft = parseFloat(input?.value || '1000') || 0;
-      const cement = Math.round(sqft * 0.085);
-      const sand = Math.round(sqft * 0.22);
-      const stone = Math.round(sqft * 0.44);
-
-      const cementEl = document.getElementById('qrCementBags');
-      const sandEl = document.getElementById('qrSandCft');
-      const stoneEl = document.getElementById('qrStoneCft');
-
-      const isEn = currentAppLang === 'en';
-      if (cementEl) cementEl.innerText = (isEn ? cement + ' bags' : toBnDigits(cement) + ' বস্তা');
-      if (sandEl) sandEl.innerText = (isEn ? sand + ' cft' : toBnDigits(sand) + ' সিএফটি');
-      if (stoneEl) stoneEl.innerText = (isEn ? stone + ' cft' : toBnDigits(stone) + ' সিএফটি');
-    }
-
-    function calculateQuickPlaster() {
-      const input = document.getElementById('plasterAreaInput');
-      const sqft = parseFloat(input?.value || '1000') || 0;
-      const cement = Math.round(sqft * 0.018);
-      const sand = Math.round(sqft * 0.07);
-
-      const cementEl = document.getElementById('qpCementBags');
-      const sandEl = document.getElementById('qpSandCft');
-
-      const isEn = currentAppLang === 'en';
-      if (cementEl) cementEl.innerText = (isEn ? cement + ' bags' : toBnDigits(cement) + ' বস্তা');
-      if (sandEl) sandEl.innerText = (isEn ? sand + ' cft' : toBnDigits(sand) + ' সিএফটি');
-    }
-
-    function calculateQuickPaint() {
-      const input = document.getElementById('paintAreaInput');
-      const sqft = parseFloat(input?.value || '1000') || 0;
-      const primer = Math.round(sqft * 0.009);
-      const paint = Math.round(sqft * 0.012);
-
-      const primerEl = document.getElementById('qptPrimerLiters');
-      const paintEl = document.getElementById('qptPaintLiters');
-
-      const isEn = currentAppLang === 'en';
-      if (primerEl) primerEl.innerText = (isEn ? primer + ' Liters' : toBnDigits(primer) + ' লিটার');
-      if (paintEl) paintEl.innerText = (isEn ? paint + ' Liters' : toBnDigits(paint) + ' লিটার');
-    }
-
-    function isCurrentUserPremium() {
-      //       Pa      gate commented out for testing
-      return true;
-      /*
-      if      entUserEmail === 'bijoysarker0171@gma      ') return true;
-      if (!currentUserEmail) return false;
-      if (localStorage.getItem(      um_unlocked_' + currentUserEmail) === 'true') return true;
-      if (lo      rage.g        is_premium_active') === 'true') return t           try {
-        const claims = getAdminPaymentClaims();
-        const approved = claims.some(c => (c.email === currentUserEma        phone === currentUserEmail)      status === 'app      );
-        if       ved) return true;
-      } catch (e) {}
-      return false;
-      */
-    }
-
-    function openServicePromptModal(title, desc) {
-      const modal = document.getElementById('serviceAccessPromptModal');
-      const titleEl = document.getElementById('servicePromptTitle');
-      const descEl = document.getElementById('servicePromptDesc');
-      if (titleEl && title) titleEl.innerText = title + ' ব্যবহার করতে ৯৯ টাকা দিয়ে কিনতে হবে';
-      if (descEl && desc) descEl.innerText = desc;
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeServicePromptModal() {
-      const modal = document.getElementById('serviceAccessPromptModal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function proceedToPaymentFromPrompt() {
-      closeServicePromptModal();
-      openPremiumModal();
-    }
-
-    function handleStartCalculationClick() {
-      if (!isCurrentUserPremium()) {
-        openServicePromptModal('১ মিনিটে বাড়ির খরচ হিসাব', 'সম্পূর্ণ বাড়ির খরচ হিসাব ও পুঙ্খানুপুঙ্খ ম্যাটেরিয়াল রিপোর্ট তৈরি করতে মাত্র ৯৯ টাকা দিয়ে আজীবনের জন্য কিনতে হবে।');
-        return;
-      }
-      switchTab('calculator');
-    }
-
-    function handleMiniAccess(type, serviceName) {
-      if (!isCurrentUserPremium()) {
-        openServicePromptModal(serviceName, `"${serviceName}" সার্ভিসটি ব্যবহার করতে মাত্র ৯৯ টাকা দিয়ে আজীবনের জন্য কিনতে হবে।`);
-        return;
-      }
-      openMini(type);
-    }
-
-    function handleNavCalculatorClick() {
-      if (!isCurrentUserPremium()) {
-        openServicePromptModal('সম্পূর্ণ বাড়ি নির্মাণ ক্যালকুলেটর', 'ক্যালকুলেটরের সকল ফিচার, ম্যাটেরিয়াল ব্রেকডাউন ও সেভ সুবিধা পেতে মাত্র ৯৯ টাকা দিয়ে কিনতে হবে।');
-        return;
-      }
-      switchTab('calculator');
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+        if (!originalPlaceholders.has(el)) originalPlaceholders.set(el, el.getAttribute('placeholder') || '');
+        const origPh = originalPlaceholders.get(el);
+        el.setAttribute('placeholder', isEn ? translateBnToEn(origPh) : origPh);
+      });
     }
 
     function updateServiceLockBadges() {
@@ -4680,8 +4837,7 @@
         if (isPrem) heroLock.classList.add('hidden');
         else heroLock.classList.remove('hidden');
       }
-      const badges = document.querySelectorAll('.service-lock-badge');
-      badges.forEach(b => {
+      document.querySelectorAll('.service-lock-badge').forEach(b => {
         if (isPrem) b.classList.add('hidden');
         else b.classList.remove('hidden');
       });
@@ -5774,6 +5930,7 @@
 
       const bBar = document.getElementById('bottomBarTotal');
       if (bBar) bBar.innerText = showPrices ? '৳ ' + totalCost.toLocaleString('bn-BD') : 'দাম গোপন করা হয়েছে';
+      if (currentAppLang === 'en') setTimeout(() => applyLanguageToDOM(), 0);
       const mTotal = document.getElementById('modalTotal');
       if (mTotal) mTotal.innerText = showPrices ? '৳ ' + totalCost.toLocaleString('bn-BD') : 'দাম গোপন (শুধু পরিমাণ)';
       const mMeta = document.getElementById('modalMetaRight');
@@ -7458,6 +7615,7 @@
       savedProjects.unshift(newProj);
       localStorage.setItem('homexbd_saved_projects_v2', JSON.stringify(savedProjects));
       renderSavedProjects();
+    if (currentAppLang === 'en') applyLanguageToDOM();
       closeDetailModal();
       switchTab('saved');
       alert('✅ প্রজেক্টটি সফলভাবে সেভ হয়েছে! "সেভড" ট্যাবে দেখতে পাবেন।');
