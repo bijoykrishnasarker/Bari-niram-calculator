@@ -4810,9 +4810,6 @@
       }
 
       applyLanguageToDOM();
-      if (typeof currentUserEmail !== 'undefined' && currentUserEmail && typeof syncUserDisplayUI === 'function') {
-        syncUserDisplayUI(currentUserEmail);
-      }
     }
 
     function applyLanguageToDOM() {
@@ -4843,6 +4840,10 @@
         const origPh = originalPlaceholders.get(el);
         el.setAttribute('placeholder', isEn ? translateBnToEn(origPh) : origPh);
       });
+
+      if (typeof currentUserEmail !== 'undefined' && currentUserEmail && typeof syncUserDisplayUI === 'function') {
+        syncUserDisplayUI(currentUserEmail);
+      }
     }
 
     function toBnDigits(num) {
@@ -6589,10 +6590,11 @@
 
     function getUserDisplayName(email, explicitName) {
       const saved = (explicitName || localStorage.getItem('homexbd_user_name') || '').trim();
-      if (saved) return currentAppLang === 'en' ? translateBnToEn(saved) : saved;
-      if (email === 'bijoysarker0171@gmail.com') return currentAppLang === 'en' ? 'Bijoy Sarker' : 'বিজয় সরকার';
-      if (email === 'likhonsarker0181@gmail.com') return currentAppLang === 'en' ? 'Likhon Sarker' : 'লিখন সরকার';
-      return currentAppLang === 'en' ? 'Profile' : 'প্রোফাইল';
+      const isEn = typeof currentAppLang !== 'undefined' && currentAppLang === 'en';
+      if (saved) return isEn && typeof translateBnToEn === 'function' ? translateBnToEn(saved) : saved;
+      if (email === 'bijoysarker0171@gmail.com') return isEn ? 'Bijoy Sarker' : 'বিজয় সরকার';
+      if (email === 'likhonsarker0181@gmail.com') return isEn ? 'Likhon Sarker' : 'লিখন সরকার';
+      return isEn ? 'Profile' : 'প্রোফাইল';
     }
 
     function syncUserDisplayUI(email, explicitName) {
@@ -6605,7 +6607,7 @@
       if (navEl) navEl.innerText = firstName;
       if (accNameEl) accNameEl.innerText = name;
       if (accEmailEl && email) accEmailEl.innerText = email;
-      if (editNameEl) editNameEl.value = name;
+      if (editNameEl) editNameEl.value = localStorage.getItem('homexbd_user_name') || name;
     }
 
     // Live Supabase Client Initialization
