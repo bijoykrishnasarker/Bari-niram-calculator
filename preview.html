@@ -4830,6 +4830,135 @@
       });
     }
 
+    function toBnDigits(num) {
+      if (currentAppLang === 'en') {
+        return String(num);
+      }
+      const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/[0-9]/g, d => bn[d]);
+    }
+
+    function calculateQuickBricks() {
+      const input = document.getElementById('brickAreaInput');
+      const sqft = parseFloat(input?.value || '1000') || 0;
+      const bricks = Math.round(sqft * 5);
+      const cement = Math.round(sqft * 0.03);
+      const cost = Math.round(bricks * 12);
+
+      const countEl = document.getElementById('qbBrickCount');
+      const cementEl = document.getElementById('qbCementBags');
+      const costEl = document.getElementById('qbBrickCost');
+
+      const isEn = currentAppLang === 'en';
+      if (countEl) countEl.innerText = (isEn ? bricks.toLocaleString('en-US') + ' pcs' : toBnDigits(bricks) + ' পিস');
+      if (cementEl) cementEl.innerText = (isEn ? cement + ' bags' : toBnDigits(cement) + ' বস্তা');
+      if (costEl) costEl.innerText = '৳' + (isEn ? cost.toLocaleString('en-US') : toBnDigits(cost.toLocaleString('en-IN')));
+    }
+
+    function calculateQuickRoof() {
+      const input = document.getElementById('roofAreaInput');
+      const sqft = parseFloat(input?.value || '1000') || 0;
+      const cement = Math.round(sqft * 0.085);
+      const sand = Math.round(sqft * 0.22);
+      const stone = Math.round(sqft * 0.44);
+
+      const cementEl = document.getElementById('qrCementBags');
+      const sandEl = document.getElementById('qrSandCft');
+      const stoneEl = document.getElementById('qrStoneCft');
+
+      const isEn = currentAppLang === 'en';
+      if (cementEl) cementEl.innerText = (isEn ? cement + ' bags' : toBnDigits(cement) + ' বস্তা');
+      if (sandEl) sandEl.innerText = (isEn ? sand + ' cft' : toBnDigits(sand) + ' সিএফটি');
+      if (stoneEl) stoneEl.innerText = (isEn ? stone + ' cft' : toBnDigits(stone) + ' সিএফটি');
+    }
+
+    function calculateQuickPlaster() {
+      const input = document.getElementById('plasterAreaInput');
+      const sqft = parseFloat(input?.value || '1000') || 0;
+      const cement = Math.round(sqft * 0.018);
+      const sand = Math.round(sqft * 0.07);
+
+      const cementEl = document.getElementById('qpCementBags');
+      const sandEl = document.getElementById('qpSandCft');
+
+      const isEn = currentAppLang === 'en';
+      if (cementEl) cementEl.innerText = (isEn ? cement + ' bags' : toBnDigits(cement) + ' বস্তা');
+      if (sandEl) sandEl.innerText = (isEn ? sand + ' cft' : toBnDigits(sand) + ' সিএফটি');
+    }
+
+    function calculateQuickPaint() {
+      const input = document.getElementById('paintAreaInput');
+      const sqft = parseFloat(input?.value || '1000') || 0;
+      const primer = Math.round(sqft * 0.009);
+      const paint = Math.round(sqft * 0.012);
+
+      const primerEl = document.getElementById('qptPrimerLiters');
+      const paintEl = document.getElementById('qptPaintLiters');
+
+      const isEn = currentAppLang === 'en';
+      if (primerEl) primerEl.innerText = (isEn ? primer + ' Liters' : toBnDigits(primer) + ' লিটার');
+      if (paintEl) paintEl.innerText = (isEn ? paint + ' Liters' : toBnDigits(paint) + ' লিটার');
+    }
+
+    function isCurrentUserPremium() {
+      //       Pa      gate commented out for testing
+      return true;
+      /*
+      if      entUserEmail === 'bijoysarker0171@gma      ') return true;
+      if (!currentUserEmail) return false;
+      if (localStorage.getItem(      um_unlocked_' + currentUserEmail) === 'true') return true;
+      if (lo      rage.g        is_premium_active') === 'true') return t           try {
+        const claims = getAdminPaymentClaims();
+        const approved = claims.some(c => (c.email === currentUserEma        phone === currentUserEmail)      status === 'app      );
+        if       ved) return true;
+      } catch (e) {}
+      return false;
+      */
+    }
+
+    function openServicePromptModal(title, desc) {
+      const modal = document.getElementById('serviceAccessPromptModal');
+      const titleEl = document.getElementById('servicePromptTitle');
+      const descEl = document.getElementById('servicePromptDesc');
+      if (titleEl && title) titleEl.innerText = title + ' ব্যবহার করতে ৯৯ টাকা দিয়ে কিনতে হবে';
+      if (descEl && desc) descEl.innerText = desc;
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeServicePromptModal() {
+      const modal = document.getElementById('serviceAccessPromptModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function proceedToPaymentFromPrompt() {
+      closeServicePromptModal();
+      openPremiumModal();
+    }
+
+    function handleStartCalculationClick() {
+      if (!isCurrentUserPremium()) {
+        openServicePromptModal('১ মিনিটে বাড়ির খরচ হিসাব', 'সম্পূর্ণ বাড়ির খরচ হিসাব ও পুঙ্খানুপুঙ্খ ম্যাটেরিয়াল রিপোর্ট তৈরি করতে মাত্র ৯৯ টাকা দিয়ে আজীবনের জন্য কিনতে হবে।');
+        return;
+      }
+      switchTab('calculator');
+    }
+
+    function handleMiniAccess(type, serviceName) {
+      if (!isCurrentUserPremium()) {
+        openServicePromptModal(serviceName, `"${serviceName}" সার্ভিসটি ব্যবহার করতে মাত্র ৯৯ টাকা দিয়ে আজীবনের জন্য কিনতে হবে।`);
+        return;
+      }
+      openMini(type);
+    }
+
+    function handleNavCalculatorClick() {
+      if (!isCurrentUserPremium()) {
+        openServicePromptModal('সম্পূর্ণ বাড়ি নির্মাণ ক্যালকুলেটর', 'ক্যালকুলেটরের সকল ফিচার, ম্যাটেরিয়াল ব্রেকডাউন ও সেভ সুবিধা পেতে মাত্র ৯৯ টাকা দিয়ে কিনতে হবে।');
+        return;
+      }
+      switchTab('calculator');
+    }
+
     function updateServiceLockBadges() {
       const isPrem = isCurrentUserPremium();
       const heroLock = document.getElementById('heroLockBadge');
@@ -4837,7 +4966,8 @@
         if (isPrem) heroLock.classList.add('hidden');
         else heroLock.classList.remove('hidden');
       }
-      document.querySelectorAll('.service-lock-badge').forEach(b => {
+      const badges = document.querySelectorAll('.service-lock-badge');
+      badges.forEach(b => {
         if (isPrem) b.classList.add('hidden');
         else b.classList.remove('hidden');
       });
