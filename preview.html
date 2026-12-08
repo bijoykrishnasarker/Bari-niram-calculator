@@ -4673,6 +4673,11 @@
         'পশ্চিম বাহু': 'West Side',
         'কর্ণ (ঐচ্ছিক)': 'Diagonal (Optional)',
         'ফ্ল্যাট': 'Flats',
+        '১টি': '1',
+        '২টি': '2',
+        '৩টি': '3',
+        '৪টি': '4',
+        '✓ অটো': '✓ Auto',
         'ঠিক আছে': 'OK'
       }
     };
@@ -4762,11 +4767,11 @@
     const bnToEnDigitMap = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
     function translateBnToEn(str) {
       if (!str) return str;
-      const trimmed = str.trim();
-      if (i18nDict.en[trimmed]) {
-        return str.replace(trimmed, i18nDict.en[trimmed]);
+      const normalized = str.replace(/\s+/g, ' ').trim();
+      if (i18nDict.en[normalized]) {
+        return i18nDict.en[normalized];
       }
-      let out = str;
+      let out = normalized;
       for (const [bn, en] of enPhrasePairs) {
         if (out.includes(bn)) out = out.split(bn).join(en);
       }
@@ -4818,7 +4823,9 @@
         if (parentTag === 'SCRIPT' || parentTag === 'STYLE') continue;
         const text = node.nodeValue.trim();
         if (!text) continue;
-        if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+        if (!originalTextNodes.has(node) || (isEn && /[\u0980-\u09FF]/.test(node.nodeValue))) {
+          originalTextNodes.set(node, node.nodeValue);
+        }
         const orig = originalTextNodes.get(node);
         node.nodeValue = isEn ? translateBnToEn(orig) : orig;
       }
@@ -5188,7 +5195,7 @@
       const pcts = { 1: '৩৩%', 2: '৬৬%', 3: '১০০%' };
       const subEl = document.getElementById('calcSubtitle');
       const pctEl = document.getElementById('calcPercent');
-      if (subEl) subEl.innerText = subs[step];
+      if (subEl) subEl.innerText = currentAppLang === 'en' ? translateBnToEn(subs[step]) : subs[step];
       if (pctEl) pctEl.innerText = pcts[step];
     }
 
