@@ -4308,7 +4308,7 @@
                 <input type="checkbox" checked class="accent-[#EA580C] w-4 h-4 rounded cursor-pointer" />
                 <span class="text-xs font-bold text-slate-800 ml-2">মনে রাখুন</span>
               </label>
-              <button onclick="alert('আপনার ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হবে।')"
+              <button id="authForgotBtn" type="button" onclick="handleForgotPassword()"
                 class="text-xs font-bold text-[#EA580C] hover:underline">
                 পাসওয়ার্ড ভুলে গেছেন?
               </button>
@@ -4361,6 +4361,35 @@
       </div>
     </div>
 
+    <!-- Reset Password Modal -->
+    <div id="resetPasswordModal"
+      class="hidden fixed inset-0 z-[130] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-slate-200 p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-black text-slate-900">নতুন পাসওয়ার্ড সেট করুন</h3>
+          <button type="button" onclick="closeResetPasswordModal()"
+            class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm flex items-center justify-center hover:bg-slate-200">✕</button>
+        </div>
+        <p class="text-xs text-slate-600 mb-4 leading-relaxed">আপনার অ্যাকাউন্টের জন্য কমপক্ষে ৬ অক্ষরের নতুন পাসওয়ার্ড লিখুন।</p>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">নতুন পাসওয়ার্ড</label>
+            <input id="resetNewPassInput" type="password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">কনফার্ম পাসওয়ার্ড</label>
+            <input id="resetConfirmPassInput" type="password" minlength="6" placeholder="পাসওয়ার্ড আবার লিখুন"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <button id="resetPassSubmitBtn" type="button" onclick="submitResetPassword()"
+            class="w-full bg-[#EA580C] hover:bg-[#d94e07] text-white font-black text-sm py-3 rounded-2xl shadow-lg shadow-orange-500/25 transition mt-1">
+            পাসওয়ার্ড আপডেট করুন
+          </button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -4378,6 +4407,12 @@
         const i18nDict = {
       en: {
         'বাড়ি নির্মাণ ক্যালকুলেটর': 'House Cost Calculator',
+        'নতুন পাসওয়ার্ড সেট করুন': 'Set New Password',
+        'আপনার অ্যাকাউন্টের জন্য কমপক্ষে ৬ অক্ষরের নতুন পাসওয়ার্ড লিখুন।': 'Enter a new password of at least 6 characters for your account.',
+        'নতুন পাসওয়ার্ড': 'New Password',
+        'কনফার্ম পাসওয়ার্ড': 'Confirm Password',
+        'পাসওয়ার্ড আপডেট করুন': 'Update Password',
+        'পাসওয়ার্ড আবার লিখুন': 'Re-enter password',
         'বাড়ির খরচ ক্যালকুলেটর': 'House Cost Calculator',
         'অ্যাকাউন্ট': 'Account',
         'প্রোফাইল': 'Profile',
@@ -6622,6 +6657,133 @@
       }
     } catch (e) {
       console.warn('Supabase initialization fallback:', e);
+    }
+
+    function openResetPasswordModal() {
+      const modal = document.getElementById('resetPasswordModal');
+      if (!modal) return;
+      const newPassEl = document.getElementById('resetNewPassInput');
+      const confirmPassEl = document.getElementById('resetConfirmPassInput');
+      if (newPassEl) newPassEl.value = '';
+      if (confirmPassEl) confirmPassEl.value = '';
+      modal.classList.remove('hidden');
+      const authModal = document.getElementById('authModal');
+      if (authModal) authModal.classList.add('hidden');
+    }
+
+    function closeResetPasswordModal() {
+      const modal = document.getElementById('resetPasswordModal');
+      if (modal) modal.classList.add('hidden');
+      if (!localStorage.getItem('homexbd_user_email')) {
+        const authModal = document.getElementById('authModal');
+        if (authModal) authModal.classList.remove('hidden');
+      }
+    }
+
+    async function handleForgotPassword() {
+      const emailInput = document.getElementById('authEmailInput');
+      let email = (emailInput?.value || '').trim();
+      if (!email) {
+        const entered = prompt('পাসওয়ার্ড রিসেট করতে আপনার নিবন্ধিত ইমেইল ঠিকানা লিখুন:');
+        if (!entered) return;
+        email = entered.trim();
+        if (emailInput) emailInput.value = email;
+      }
+
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailRegex.test(email)) {
+        alert('অনুগ্রহ করে সঠিক ও বৈধ ইমেইল ঠিকানা দিন (যেমন name@gmail.com)।');
+        return;
+      }
+
+      if (!sbClient || !sbClient.auth) {
+        alert('অথেনটিকেশন সার্ভিস পাওয়া যাচ্ছে না।');
+        return;
+      }
+
+      const forgotBtn = document.getElementById('authForgotBtn');
+      const origText = forgotBtn ? forgotBtn.innerText : 'পাসওয়ার্ড ভুলে গেছেন?';
+      if (forgotBtn) {
+        forgotBtn.disabled = true;
+        forgotBtn.innerText = 'পাঠানো হচ্ছে...';
+      }
+
+      try {
+        const { error } = await sbClient.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin
+        });
+        if (error) {
+          const msg = String(error.message || '').toLowerCase();
+          if (msg.includes('rate limit') || msg.includes('after') || msg.includes('seconds')) {
+            throw new Error('অনেকবার চেষ্টা করা হয়েছে, অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।');
+          }
+          throw error;
+        }
+        alert('✅ আপনার ইমেইলে (' + email + ') পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে। ইনবক্স বা Spam ফোল্ডার চেক করুন।');
+      } catch (err) {
+        alert('পাসওয়ার্ড রিসেট ইমেইল পাঠানো যায়নি: ' + (err?.message || 'অজানা ত্রুটি'));
+      } finally {
+        if (forgotBtn) {
+          forgotBtn.disabled = false;
+          forgotBtn.innerText = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'Forgot Password?' : origText;
+        }
+      }
+    }
+
+    async function submitResetPassword() {
+      const newPass = document.getElementById('resetNewPassInput')?.value || '';
+      const confirmPass = document.getElementById('resetConfirmPassInput')?.value || '';
+      const btn = document.getElementById('resetPassSubmitBtn');
+
+      if (!newPass || newPass.length < 6) {
+        alert('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+        return;
+      }
+      if (newPass !== confirmPass) {
+        alert('নতুন পাসওয়ার্ড এবং কনফার্ম পাসওয়ার্ড একই হতে হবে।');
+        return;
+      }
+      if (!sbClient || !sbClient.auth) {
+        alert('অথেনটিকেশন সার্ভিস পাওয়া যাচ্ছে না।');
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'আপডেট হচ্ছে...';
+      }
+
+      try {
+        const { data, error } = await sbClient.auth.updateUser({ password: newPass });
+        if (error) throw error;
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        document.getElementById('resetPasswordModal')?.classList.add('hidden');
+        alert('🎉 আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে! এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।');
+        if (typeof setAuthMode === 'function') setAuthMode('login');
+        const emailInput = document.getElementById('authEmailInput');
+        if (emailInput && data?.user?.email) emailInput.value = data.user.email;
+        document.getElementById('authModal')?.classList.remove('hidden');
+      } catch (err) {
+        alert('পাসওয়ার্ড আপডেট করা যায়নি: ' + (err?.message || 'লিংকটির মেয়াদ শেষ হতে পারে, আবার চেষ্টা করুন।'));
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'Update Password' : 'পাসওয়ার্ড আপডেট করুন';
+        }
+      }
+    }
+
+    if (sbClient && sbClient.auth && typeof sbClient.auth.onAuthStateChange === 'function') {
+      sbClient.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          openResetPasswordModal();
+        }
+      });
+    }
+    if (window.location.hash && window.location.hash.includes('type=recovery')) {
+      setTimeout(openResetPasswordModal, 150);
     }
 
     let currentUserEmail = localStorage.getItem('homexbd_user_email');
