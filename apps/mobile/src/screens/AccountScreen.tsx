@@ -142,7 +142,7 @@ export function AccountScreen({
                     : styles.deviceBadgeTextUnbound,
                 ]}
               >
-                {account?.deviceBound ? 'সংযুক্ত (Bound)' : 'সংযুক্ত নয়'}
+                {account?.deviceBound ? 'ভেরিফাইড (Verified)' : 'সংযুক্ত নয়'}
               </Text>
             </View>
           </View>
