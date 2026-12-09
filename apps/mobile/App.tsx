@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  BackHandler,
   Modal,
   Pressable,
   SafeAreaView,
@@ -64,6 +65,29 @@ function MainApp() {
   useEffect(() => {
     void refreshAccount();
   }, [auth.session?.access_token]);
+
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (showAdminModal) {
+        setShowAdminModal(false);
+        return true;
+      }
+      if (showAccountModal) {
+        setShowAccountModal(false);
+        return true;
+      }
+      if (showPremiumModal) {
+        setShowPremiumModal(false);
+        return true;
+      }
+      if (tab !== 'home') {
+        setTab('home');
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [tab, showAdminModal, showAccountModal, showPremiumModal]);
 
   const premium = account?.entitlement.plan === 'premium';
   const isAdmin =

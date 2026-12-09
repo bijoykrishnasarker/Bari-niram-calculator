@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
+  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -8,6 +10,7 @@ import {
 } from 'react-native';
 
 import { useAuth } from '../auth/AuthContext';
+import { mobileConfig } from '../config';
 import { apiRequest } from '../lib/api';
 import { errorMessage, formatBdt } from '../lib/format';
 import type { AccountSummary } from '../types';
@@ -290,12 +293,55 @@ export function AccountScreen({
           </View>
         )}
 
+        {/* Privacy Policy Link */}
+        <Pressable
+          onPress={() => {
+            const base = mobileConfig.apiUrl || 'https://bari-niram-calculator.vercel.app';
+            void Linking.openURL(`${base}/privacy`);
+          }}
+          style={styles.privacyBtn}
+        >
+          <Text style={styles.privacyBtnText}>📄 প্রাইভেসি নীতিমালা (Privacy Policy)</Text>
+        </Pressable>
+
         {/* Logout Button */}
         <Pressable
           onPress={() => void auth.signOut()}
           style={styles.logoutBtn}
         >
           <Text style={styles.logoutBtnText}>লগআউট করুন</Text>
+        </Pressable>
+
+        {/* Delete Account Button */}
+        <Pressable
+          onPress={() => {
+            Alert.alert(
+              'অ্যাকাউন্ট ডিলিট করুন',
+              'আপনি কি নিশ্চিতভাবে আপনার অ্যাকাউন্ট ও সব ডেটা স্থায়ীভাবে ডিলিট করতে চান?',
+              [
+                { text: 'বাতিল', style: 'cancel' },
+                {
+                  text: 'ডিলিট করুন',
+                  style: 'destructive',
+                  onPress: async () => {
+                    try {
+                      await apiRequest('/v1/account', {
+                        method: 'DELETE',
+                        authenticated: true,
+                      });
+                      await auth.signOut();
+                      onClose?.();
+                    } catch (err) {
+                      setError(errorMessage(err));
+                    }
+                  },
+                },
+              ],
+            );
+          }}
+          style={styles.deleteAccountBtn}
+        >
+          <Text style={styles.deleteAccountBtnText}>🗑️ অ্যাকাউন্ট ডিলিট করুন (Delete Account)</Text>
         </Pressable>
       </ScrollView>
     </View>
@@ -585,5 +631,29 @@ const styles = StyleSheet.create({
     color: '#1E3A8A',
     fontSize: 11,
     fontWeight: '900',
+  },
+  privacyBtn: {
+    backgroundColor: '#F1F5F9',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+  },
+  privacyBtnText: {
+    color: '#0F172A',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  deleteAccountBtn: {
+    backgroundColor: '#DC2626',
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  deleteAccountBtnText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '800',
   },
 });

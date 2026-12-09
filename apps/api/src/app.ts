@@ -287,6 +287,49 @@ export function createApp(dependencies: ApiDependencies) {
     response.json({ status: 'ok' });
   });
 
+  app.get(['/privacy', '/privacy-policy'], (_request, response) => {
+    response.set('Cache-Control', 'public, max-age=3600');
+    response.type('html').send(`<!DOCTYPE html>
+<html lang="bn">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy — বাড়ি নির্মাণ ক্যালকুলেটর</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;padding:0 18px;line-height:1.7;color:#10231E;background:#FAF6EE;">
+  <h1 style="color:#091411;">Privacy Policy — বাড়ি নির্মাণ ক্যালকুলেটর</h1>
+  <p><strong>Effective Date:</strong> December 2026</p>
+  <p><strong>বাড়ি নির্মাণ ক্যালকুলেটর</strong> (Bari Nirman Calculator) একটি প্রারম্ভিক বাড়ি নির্মাণ খরচ ও উপকরণ হিসাব করার অ্যাপ।</p>
+  <h2>১. আমরা কী তথ্য সংগ্রহ করি</h2>
+  <ul>
+    <li><strong>অ্যাকাউন্ট তথ্য:</strong> সাইনআপ ও লগইনের জন্য আপনার ইমেইল ও প্রোফাইল নাম।</li>
+    <li><strong>সংরক্ষিত প্রজেক্ট:</strong> আপনি নিজে সেভ করলে আপনার হিসাব ও প্রজেক্ট ডেটা।</li>
+  </ul>
+  <h2>২. তথ্যের ব্যবহার</h2>
+  <p>আপনার তথ্য শুধুমাত্র অ্যাকাউন্ট লগইন, ক্লাউড সিঙ্ক ও আপনার হিসাব সংরক্ষণের জন্য ব্যবহৃত হয়। কোনো তৃতীয় পক্ষের কাছে ব্যক্তিগত তথ্য বিক্রি করা হয় না।</p>
+  <h2>৩. অ্যাকাউন্ট ও ডেটা মুছে ফেলা (Account Deletion)</h2>
+  <p>আপনি অ্যাপের ভেতরের <strong>Account → Delete Account</strong> বাটনের মাধ্যমে অথবা <a href="/delete-account">/delete-account</a> পেজের নির্দেশনা অনুসরণ করে যেকোনো সময় আপনার অ্যাকাউন্ট ও সব ডেটা স্থায়ীভাবে মুছে ফেলতে পারবেন।</p>
+  <p>যোগাযোগ: <a href="mailto:bijoysarker0171@gmail.com">bijoysarker0171@gmail.com</a></p>
+</body>
+</html>`);
+  });
+
+  app.get('/delete-account', (_request, response) => {
+    response.set('Cache-Control', 'public, max-age=3600');
+    response.type('html').send(`<!DOCTYPE html>
+<html lang="bn">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delete Account — বাড়ি নির্মাণ ক্যালকুলেটর</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;padding:0 18px;line-height:1.7;color:#10231E;background:#FAF6EE;">
+  <h1 style="color:#091411;">অ্যাকাউন্ট ও ডেটা ডিলিট (Delete Account)</h1>
+  <p><strong>বাড়ি নির্মাণ ক্যালকুলেটর</strong> অ্যাপ থেকে আপনার অ্যাকাউন্ট ও সংরক্ষিত সব তথ্য স্থায়ীভাবে মুছে ফেলার ২টি উপায়:</p>
+  <h2>উপায় ১: অ্যাপের ভেতর থেকে (তাৎক্ষণিক)</h2>
+  <ol>
+    <li>অ্যাপে লগইন করুন।</li>
+    <li>উপরের ডান কোণায় <strong>অ্যাকাউন্ট / প্রোফাইল</strong> বাটনে ট্যাপ করুন।</li>
+    <li>নিচের <strong>অ্যাকাউন্ট ডিলিট করুন (Delete Account)</strong> বাটনে ট্যাপ করে নিশ্চিত করুন।</li>
+  </ol>
+  <h2>উপায় ২: ইমেইলের মাধ্যমে রিকোয়েস্ট</h2>
+  <p>আপনার রেজিস্টার্ড ইমেইল থেকে <strong>Account Deletion Request</strong> লিখে পাঠান: <a href="mailto:bijoysarker0171@gmail.com">bijoysarker0171@gmail.com</a>। ৭ কার্যদিবসের মধ্যে আপনার অ্যাকাউন্ট ও সব প্রজেক্ট ডেটা সম্পূর্ণভাবে মুছে ফেলা হবে।</p>
+</body>
+</html>`);
+  });
+
   app.get('/v1/config', publicLimiter, (request, response) => {
     const validNumber = /^(?:\+?8801\d{9}|01\d{9})$/.test(
       config.bKashAccountNumber,
