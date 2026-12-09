@@ -4329,7 +4329,7 @@
             </div>
 
             <!-- Google Social Login -->
-            <button onclick="alert('Google সাইন ইন: Supabase OAuth কনফিগারেশন সক্রিয় করার পর এটি কাজ করবে।')"
+            <button id="authGoogleBtn" type="button" onclick="handleGoogleLogin()"
               class="w-full bg-white border border-slate-200 hover:bg-slate-50 text-[#0F172A] font-bold text-xs py-3 rounded-2xl flex items-center justify-center gap-2.5 shadow-xs transition">
               <svg class="w-4 h-4" viewBox="0 0 24 24">
                 <path fill="#4285F4"
@@ -6775,10 +6775,57 @@
       }
     }
 
+    async function handleGoogleLogin() {
+      if (!sbClient || !sbClient.auth) {
+        alert('অথেনটিকেশন সার্ভিস পাওয়া যাচ্ছে না।');
+        return;
+      }
+      const btn = document.getElementById('authGoogleBtn');
+      const prevHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Google-এ সংযুক্ত হচ্ছে...</span>';
+      }
+      try {
+        const { error } = await sbClient.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: window.location.origin }
+        });
+        if (error) throw error;
+      } catch (err) {
+        const msg = String(err?.message || '').toLowerCase();
+        if (msg.includes('not enabled') || msg.includes('unsupported provider')) {
+          alert('Supabase Dashboard → Authentication → Providers → Google এখনো চালু করা হয়নি।');
+        } else {
+          alert('Google লগইন শুরু করা যায়নি: ' + (err?.message || 'অজানা ত্রুটি'));
+        }
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = prevHtml;
+        }
+      }
+    }
+
     if (sbClient && sbClient.auth && typeof sbClient.auth.onAuthStateChange === 'function') {
-      sbClient.auth.onAuthStateChange((event) => {
+      sbClient.auth.onAuthStateChange((event, session) => {
         if (event === 'PASSWORD_RECOVERY') {
           openResetPasswordModal();
+          return;
+        }
+        if (event === 'SIGNED_IN' && session && session.user && session.user.email) {
+          if (window.location.hash && window.location.hash.includes('type=recovery')) return;
+          const email = session.user.email;
+          const metaName = (session.user.user_metadata && (session.user.user_metadata.full_name || session.user.user_metadata.name)) || '';
+          currentUserEmail = email;
+          localStorage.setItem('homexbd_user_email', email);
+          if (metaName) localStorage.setItem('homexbd_user_name', metaName);
+          document.getElementById('authModal')?.classList.add('hidden');
+          if (typeof syncUserDisplayUI === 'function') syncUserDisplayUI(email);
+          if (typeof updateAppViewForRole === 'function') updateAppViewForRole();
+          else if (typeof updateAdminUI === 'function') updateAdminUI();
+          if (window.location.hash && window.location.hash.includes('access_token') && window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
         }
       });
     }
