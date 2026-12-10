@@ -6870,28 +6870,54 @@
       }
     }
 
+    function applySupabaseSession(session) {
+      if (!session || !session.user || !session.user.email) return;
+      if (window.location.hash && window.location.hash.includes('type=recovery')) return;
+      const email = session.user.email;
+      const metaName = (session.user.user_metadata && (session.user.user_metadata.full_name || session.user.user_metadata.name)) || '';
+      currentUserEmail = email;
+      localStorage.setItem('homexbd_user_email', email);
+      if (session.access_token) localStorage.setItem('homexbd_access_token', session.access_token);
+      if (metaName) localStorage.setItem('homexbd_user_name', metaName);
+      document.getElementById('authModal')?.classList.add('hidden');
+      if (typeof syncUserDisplayUI === 'function') syncUserDisplayUI(email, metaName);
+      if (typeof updateAppViewForRole === 'function') updateAppViewForRole();
+      else if (typeof updateAdminUI === 'function') updateAdminUI();
+      if ((window.location.hash && (window.location.hash.includes('access_token') || window.location.hash.includes('refresh_token'))) ||
+          (window.location.search && window.location.search.includes('code='))) {
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', window.location.pathname);
+        }
+      }
+    }
+
+    (function checkOAuthUrlError() {
+      const raw = (window.location.hash ? window.location.hash.slice(1) : '') + '&' + (window.location.search ? window.location.search.slice(1) : '');
+      const params = new URLSearchParams(raw);
+      const errDesc = params.get('error_description') || params.get('error');
+      if (errDesc) {
+        setTimeout(() => alert('লগইন ত্রুটি: ' + errDesc), 200);
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', window.location.pathname);
+        }
+      }
+    })();
+
     if (sbClient && sbClient.auth && typeof sbClient.auth.onAuthStateChange === 'function') {
       sbClient.auth.onAuthStateChange((event, session) => {
         if (event === 'PASSWORD_RECOVERY') {
           openResetPasswordModal();
           return;
         }
-        if (event === 'SIGNED_IN' && session && session.user && session.user.email) {
-          if (window.location.hash && window.location.hash.includes('type=recovery')) return;
-          const email = session.user.email;
-          const metaName = (session.user.user_metadata && (session.user.user_metadata.full_name || session.user.user_metadata.name)) || '';
-          currentUserEmail = email;
-          localStorage.setItem('homexbd_user_email', email);
-          if (metaName) localStorage.setItem('homexbd_user_name', metaName);
-          document.getElementById('authModal')?.classList.add('hidden');
-          if (typeof syncUserDisplayUI === 'function') syncUserDisplayUI(email);
-          if (typeof updateAppViewForRole === 'function') updateAppViewForRole();
-          else if (typeof updateAdminUI === 'function') updateAdminUI();
-          if (window.location.hash && window.location.hash.includes('access_token') && window.history && typeof window.history.replaceState === 'function') {
-            window.history.replaceState(null, '', window.location.pathname + window.location.search);
-          }
+        if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') && session) {
+          applySupabaseSession(session);
         }
       });
+      if (typeof sbClient.auth.getSession === 'function') {
+        sbClient.auth.getSession().then(({ data }) => {
+          if (data && data.session) applySupabaseSession(data.session);
+        }).catch(() => {});
+      }
     }
     if (window.location.hash && window.location.hash.includes('type=recovery')) {
       setTimeout(openResetPasswordModal, 150);
@@ -7595,13 +7621,15 @@
 
       const isPredefinedAdmin = email === 'bijoysarker0171@gmail.com';
       const isPredefinedDemo = email === 'likhonsarker0181@gmail.com';
-      if (isPredefinedAdmin && password !== 'pass12345') {
-        alert('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।');
-        return;
-      }
-      if (isPredefinedDemo && password !== 'passlikhon122345') {
-        alert('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।');
-        return;
+      if (authCurrentMode === 'login') {
+        if (isPredefinedAdmin && password !== 'pass12345') {
+          alert('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।');
+          return;
+        }
+        if (isPredefinedDemo && password !== 'passlikhon122345') {
+          alert('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।');
+          return;
+        }
       }
 
       submitBtn.disabled = true;
@@ -7619,7 +7647,15 @@
             }
           });
           if (error) throw error;
+          if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+            throw new Error('এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে। লগইন করুন।');
+          }
           localStorage.setItem('homexbd_user_name', fullName);
+          if (data && data.session) {
+            applySupabaseSession(data.session);
+            alert('🎉 আপনার অ্যাকাউন্ট তৈরি হয়েছে এবং লগইন সম্পন্ন হয়েছে!');
+            return;
+          }
           alert('🎉 আপনার অ্যাকাউন্ট তৈরি হয়েছে! ইমেইল যাচাই করে লগইন করুন।');
           setAuthMode('login');
           document.getElementById('authEmailInput').value = email;

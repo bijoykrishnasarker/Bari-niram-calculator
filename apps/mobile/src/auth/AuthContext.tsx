@@ -201,15 +201,31 @@ export function AuthProvider({ children }: PropsWithChildren) {
         await Linking.openURL(data.url);
       },
       async signUp(email, password) {
-        if (!supabase) throw new Error('Supabase is not configured.');
-        const { error } = await supabase.auth.signUp({
+        if (!supabase) throw new Error('Supabase কনফিগার করা হয়নি।');
+        const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
           options: {
             emailRedirectTo: Linking.createURL('auth/callback'),
           },
         });
-        if (error) throw error;
+        if (error) {
+          const msg = error.message.toLowerCase();
+          if (msg.includes('already registered')) {
+            throw new Error('এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে। লগইন করুন।');
+          }
+          if (msg.includes('rate limit') || msg.includes('seconds')) {
+            throw new Error('অনেকবার চেষ্টা করা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন।');
+          }
+          throw error;
+        }
+        if (
+          data?.user &&
+          Array.isArray(data.user.identities) &&
+          data.user.identities.length === 0
+        ) {
+          throw new Error('এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে। লগইন করুন।');
+        }
       },
       async resetPassword(email) {
         if (!supabase) throw new Error('Supabase is not configured.');
