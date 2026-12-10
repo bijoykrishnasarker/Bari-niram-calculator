@@ -1,13 +1,18 @@
 {
   "expo": {
-    "name": "বাড়ি নির্মাণ ক্যালকুলেটর",
+    "name": "নির্মাণ ক্যালকুলেটর",
     "slug": "homexbd-house-calculator",
     "version": "0.1.0",
     "orientation": "portrait",
+    "icon": "./assets/icon.png",
     "scheme": "homexbd",
     "userInterfaceStyle": "light",
     "android": {
       "package": "com.homexbd.calculator",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#091411"
+      },
       "softwareKeyboardLayoutMode": "resize"
     },
     "ios": {

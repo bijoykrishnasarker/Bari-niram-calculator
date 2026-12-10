@@ -92,12 +92,17 @@ export function AuthScreen({
     }
   }
 
-  function handleGoogleLogin() {
-    Alert.alert(
-      'Google সাইন ইন',
-      'Google OAuth কনফিগারেশন সক্রিয় করার জন্য Supabase ড্যাশবোর্ডে Google Credentials প্রদান করুন।',
-      [{ text: 'ঠিক আছে' }],
-    );
+  async function handleGoogleLogin() {
+    setBusy(true);
+    setError(null);
+    setMessage(null);
+    try {
+      await auth.signInWithGoogle();
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -158,7 +163,7 @@ export function AuthScreen({
           </View>
 
           {/* Titles */}
-          <Text style={styles.heroTitle}>বাড়ি নির্মাণ ক্যালকুলেটর</Text>
+          <Text style={styles.heroTitle}>নির্মাণ ক্যালকুলেটর</Text>
           <Text style={styles.heroSubtitle}>
             আপনার স্বপ্নের বাড়ির নির্ভুল খরচ হিসাব করুন
           </Text>
