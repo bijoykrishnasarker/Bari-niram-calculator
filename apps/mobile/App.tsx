@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   BackHandler,
   Modal,
+  Platform,
   Pressable,
   SafeAreaView,
   ScrollView,
@@ -347,7 +348,11 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  safeArea: { backgroundColor: colors.white, flex: 1 },
+  safeArea: {
+    backgroundColor: colors.white,
+    flex: 1,
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0,
+  },
   loading: {
     alignItems: 'center',
     backgroundColor: colors.background,

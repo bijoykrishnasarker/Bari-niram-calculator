@@ -1621,14 +1621,33 @@
       color: #F5EFE4 !important;
       border-color: #264B40 !important;
     }
+
+    /* Full-phone responsive layout for all screen sizes */
+    @media (max-width: 639px) {
+      #customerBrandBar {
+        padding-top: max(12px, env(safe-area-inset-top));
+      }
+      #customerNavBar {
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+      }
+    }
+    @media (max-width: 359px) {
+      #customerBrandBar {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+      #customerNavBar button span {
+        font-size: 9px !important;
+      }
+    }
   </style>
 </head>
 
-<body class="bg-slate-200 flex items-center justify-center min-h-screen p-4 select-none">
+<body class="bg-slate-200 flex items-center justify-center min-h-[100dvh] p-0 sm:p-4 select-none overflow-x-hidden">
 
   <!-- Mobile Frame -->
   <div id="mobileAppFrame"
-    class="w-full max-w-sm bg-[#F8FAFC] rounded-[40px] shadow-2xl border-4 border-slate-800 overflow-hidden flex flex-col h-[780px] relative">
+    class="w-full max-w-full sm:max-w-sm bg-[#F8FAFC] rounded-none sm:rounded-[40px] shadow-none sm:shadow-2xl border-0 sm:border-4 border-slate-800 overflow-hidden flex flex-col h-[100dvh] sm:h-[min(780px,92dvh)] relative">
 
     <!-- Top Brand Header Bar -->
     <div id="customerBrandBar"
@@ -1701,7 +1720,7 @@
     </div>
 
     <!-- Scrollable Screen Content -->
-    <div id="screenContainer" class="flex-1 overflow-y-auto no-scrollbar relative flex flex-col">
+    <div id="screenContainer" class="flex-1 min-h-0 overflow-y-auto no-scrollbar relative flex flex-col">
 
       <!-- ================= 1. HOME SCREEN ================= -->
       <div id="homeTab" class="p-0 flex-1">
